@@ -26,6 +26,7 @@
     "primevue": "4.0.0",
     "swiper": "^11.1.15",
     "three": "0.183.0",
+    "three-mesh-bvh": "0.9.18",
     "vue": "3.4.29",
     "vue-router": "4.3.3"
   },

@@ -12,6 +12,26 @@ images: [
 documentation: "https://wirenboard.com/wiki/Wiren_Board_8.5"
 meta: "Powerful universal freely PLC in industrial design"
 keywords: "controller for automation, wiren board, dispatching, PLC on Linux, PLC"
+hotspots: [
+  { "position": [-0.08676, 0.03174, 0.09602], "view": "case", "title": "Power 9–48 V", "text": "The supply voltage range from 9 to 48 volts helps integrate the controller into an existing automation panel." },
+  { "position": [-0.08609, 0.0268, 0.08139], "view": "case", "title": "2 × Ethernet", "text": "2 × Ethernet 10/100." },
+  { "position": [-0.08588, 0.03145, 0.04324], "view": "case", "title": "Mod Out 1", "text": "All four slots for MOD1…MOD4 modules have terminal block outputs and allow the installation of WBE2 and WBE2R expansion modules." },
+  { "position": [-0.08588, 0.03145, 0.03165], "view": "case", "title": "Mod Out 2", "text": "All four slots for MOD1…MOD4 modules have terminal block outputs and allow the installation of WBE2 and WBE2R expansion modules." },
+  { "position": [-0.08588, 0.03145, 0.02023], "view": "case", "title": "Mod Out 3", "text": "All four slots for MOD1…MOD4 modules have terminal block outputs and allow the installation of WBE2 and WBE2R expansion modules." },
+  { "position": [-0.08588, 0.03145, 0.00864], "view": "case", "title": "Mod Out 4", "text": "All four slots for MOD1…MOD4 modules have terminal block outputs and allow the installation of WBE2 and WBE2R expansion modules." },
+  { "position": [-0.06154, 0.05786, 0.09342], "view": "case", "title": "Status LED", "text": "" },
+  { "position": [-0.04976, 0.05786, 0.09746], "view": "case", "title": "1 × MicroSD", "text": "MicroSD slot, up to 60 MB/s." },
+  { "position": [-0.03578, 0.05786, 0.09629], "view": "case", "title": "4G modem (2 × SIM)", "text": "4G (LTE) modem for two SIM cards in nano SIM format, as an extension module." },
+  { "position": [-0.01243, 0.03292, 0.06435], "view": "case", "title": "4 × AI/DI/DO", "text": "4 × digital/analog open collector inputs/outputs." },
+  { "position": [-0.01089, 0.01935, 0.08014], "view": "case", "title": "Wi-Fi/BLE", "text": "Wi-Fi 802.11n (AP, client), two bands 2.4 and 5 GHz. Bluetooth 4.2 + BLE." },
+  { "position": [-0.01171, 0.01982, 0.08717], "view": "case", "title": "USB-C: Debug console + network", "text": "The Debug Console and Debug Network functions are combined in a single USB-C connector." },
+  { "position": [-0.0104, 0.02492, 0.09847], "view": "case", "title": "USB Host", "text": "1 × USB Host." },
+  { "position": [-0.01243, 0.03292, 0.04512], "view": "case", "title": "5V out", "text": "" },
+  { "position": [-0.01243, 0.03292, 0.03834], "view": "case", "title": "1-Wire", "text": "2 × 1-Wire/digital inputs." },
+  { "position": [-0.01243, 0.03292, 0.03047], "view": "case", "title": "V out", "text": "" },
+  { "position": [-0.0123, 0.03176, 0.02248], "view": "case", "title": "2 × RS-485", "text": "2 × RS-485." },
+  { "position": [-0.04816, 0.01658, 0.0003], "normal": [0, 0, -1], "view": "case", "title": "I/O module connector", "text": "" }
+]
 ---
 ::product
 #description

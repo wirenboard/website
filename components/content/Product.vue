@@ -82,7 +82,7 @@ const getPriceWithCurrencyIcon = (price: number) => {
           <Model3D
             :class="['product-model', { 'product-model--shown': modelReady, 'product-model--alone': !data.cover }]"
             :src="modelUrl" :nocase-src="model.nocase ? nocaseUrl : ''" :orbit="model.orbit"
-            :orientation="model.orientation" :alt="product?.name" @ready="modelReady = true"
+            :orientation="model.orientation" :hotspots="data.hotspots" :alt="product?.name" @ready="modelReady = true"
           />
         </ClientOnly>
       </div>
