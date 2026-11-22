@@ -59,7 +59,10 @@ onMounted(async () => {
       camera-orbit="120deg 45deg auto"
       exposure="0.7" touch-action="pan-y" :class="['model3d-viewer', { 'model3d-viewer--hidden': view !== 'case' }]"
       @load="emit('ready'); follow(nocaseViewer, caseViewer)"
-    />
+    >
+      <!-- No progress bar: the model loads unseen under the cover, and the bar would flash on its own later on -->
+      <div slot="progress-bar" />
+    </model-viewer>
     <!-- The case-less model takes the camera of the larger one, so its limits of distance and field of view are
          raised: by default they follow its own size. Relative, since the camera's near plane is a thousandth of the
          farthest distance allowed. No interaction prompt: hidden, it would keep swinging the model and its angle. -->
@@ -69,7 +72,9 @@ onMounted(async () => {
       interaction-prompt="none"
       exposure="0.7" touch-action="pan-y" :class="['model3d-viewer', { 'model3d-viewer--hidden': view !== 'nocase' }]"
       @load="follow(nocaseViewer, caseViewer)"
-    />
+    >
+      <div slot="progress-bar" />
+    </model-viewer>
     <!-- allowEmpty off: a click on the active option must not reset the view, even for a moment. -->
     <div v-if="nocaseSrc" class="model3d-switch">
       <SelectButton v-model="view" :options="options as any" optionLabel="label" optionValue="value" :allowEmpty="false" />
