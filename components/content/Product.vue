@@ -22,28 +22,23 @@ const config = useRuntimeConfig();
 const modelUrl = config.public.modelsUrl ? `${config.public.modelsUrl}/${slug}.glb` : '';
 // The same device without its case, optional.
 const nocaseUrl = config.public.modelsUrl ? `${config.public.modelsUrl}/${slug}.nocase.glb` : '';
-const hasModel = ref(false);
-const hasNocase = ref(false);
+// <slug>.json beside the files, uploaded after them: {nocase, orbit?, orientation?}. The models are uploaded
+// separately from the site, so it is the only way to know there is one, and how to show the device when its
+// catalogue photo shows it otherwise than the default view.
+const model = ref<{ nocase: boolean; orbit?: string; orientation?: string } | null>(null);
 // The cover stays until the model has loaded under it, then fades into it.
 const modelReady = ref(false);
 
-const exists = async (url: string) => {
-  try {
-    return (await fetch(url, { method: 'HEAD' })).ok;
-  } catch {
-    return false;
-  }
-};
-
-// The models are uploaded separately from the site, so their presence is only known by asking the bucket.
-// Both answers are awaited before the viewer appears, so the case switch does not pop in under it later.
 onMounted(async () => {
   if (!modelUrl) {
     return;
   }
-  const found = await exists(modelUrl);
-  hasNocase.value = found && await exists(nocaseUrl);
-  hasModel.value = found;
+  try {
+    const answer = await fetch(`${config.public.modelsUrl}/${slug}.json`);
+    model.value = answer.ok ? await answer.json() : null;
+  } catch {
+    model.value = null;
+  }
 });
 
 const invTotal = computed(() => {
@@ -83,10 +78,11 @@ const getPriceWithCurrencyIcon = (price: number) => {
           quality="80"
           loading="lazy"
         />
-        <ClientOnly v-if="hasModel">
+        <ClientOnly v-if="model">
           <Model3D
             :class="['product-model', { 'product-model--shown': modelReady, 'product-model--alone': !data.cover }]"
-            :src="modelUrl" :nocase-src="hasNocase ? nocaseUrl : ''" :alt="product?.name" @ready="modelReady = true"
+            :src="modelUrl" :nocase-src="model.nocase ? nocaseUrl : ''" :orbit="model.orbit"
+            :orientation="model.orientation" :alt="product?.name" @ready="modelReady = true"
           />
         </ClientOnly>
       </div>

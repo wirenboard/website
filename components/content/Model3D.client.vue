@@ -1,7 +1,12 @@
 <script setup lang="ts">
 import SelectButton from '~/components/SelectButton.vue';
 
-defineProps<{ src: string; nocaseSrc?: string; alt?: string; }>();
+withDefaults(defineProps<{ src: string; nocaseSrc?: string; alt?: string; orbit?: string; orientation?: string; }>(), {
+  // From above the front, the label readable and the terminals towards the viewer: the default front view shows
+  // DIN-rail devices end-on. A device the catalogue photo shows otherwise brings its own (the model's <slug>.json).
+  orbit: '120deg 45deg auto',
+  orientation: '0deg 0deg 0deg',
+});
 // ready: the model with its case is loaded, the page may show it in place of its cover
 const emit = defineEmits<{ ready: [] }>();
 const { t } = useI18n();
@@ -51,12 +56,11 @@ onMounted(async () => {
 
 <template>
   <div class="model3d">
-    <!-- From above the front, the label readable and the terminals towards the viewer: the default front view
-         shows DIN-rail devices end-on. Exposure 0.7 matches the catalogue photos: at 1 the white case burns out.
-         Zoom is off so the mouse wheel over the header scrolls the page instead of zooming the model. -->
+    <!-- Exposure 0.7 matches the catalogue photos: at 1 the white case burns out. Zoom is off so the mouse wheel
+         over the header scrolls the page instead of zooming the model. -->
     <model-viewer
       ref="caseViewer" :src="src" :alt="alt" loading="eager" camera-controls disable-zoom
-      camera-orbit="120deg 45deg auto"
+      :camera-orbit="orbit" :orientation="orientation"
       exposure="0.7" touch-action="pan-y" :class="['model3d-viewer', { 'model3d-viewer--hidden': view !== 'case' }]"
       @load="emit('ready'); follow(nocaseViewer, caseViewer)"
     >
@@ -68,7 +72,7 @@ onMounted(async () => {
          farthest distance allowed. No interaction prompt: hidden, it would keep swinging the model and its angle. -->
     <model-viewer
       v-if="nocaseSrc" ref="nocaseViewer" :src="nocaseSrc" :alt="alt" loading="eager" camera-controls disable-zoom
-      camera-orbit="120deg 45deg auto" max-camera-orbit="auto auto 1000%" max-field-of-view="90deg"
+      :camera-orbit="orbit" :orientation="orientation" max-camera-orbit="auto auto 1000%" max-field-of-view="90deg"
       interaction-prompt="none"
       exposure="0.7" touch-action="pan-y" :class="['model3d-viewer', { 'model3d-viewer--hidden': view !== 'nocase' }]"
       @load="follow(nocaseViewer, caseViewer)"
