@@ -24,6 +24,8 @@ const modelUrl = config.public.modelsUrl ? `${config.public.modelsUrl}/${slug}.g
 const nocaseUrl = config.public.modelsUrl ? `${config.public.modelsUrl}/${slug}.nocase.glb` : '';
 const hasModel = ref(false);
 const hasNocase = ref(false);
+// The cover stays until the model has loaded under it, then fades into it.
+const modelReady = ref(false);
 
 const exists = async (url: string) => {
   try {
@@ -70,13 +72,10 @@ const getPriceWithCurrencyIcon = (price: number) => {
       </div>
 
       <div class="product-coverWrapper">
-        <ClientOnly v-if="hasModel">
-          <Model3D :src="modelUrl" :nocase-src="hasNocase ? nocaseUrl : ''" :alt="product?.name" />
-        </ClientOnly>
         <NuxtImg
-          v-else-if="data.cover"
+          v-if="data.cover"
           :src="data.cover"
-          class="product-cover"
+          :class="['product-cover', { 'product-cover--gone': modelReady }]"
           :alt="product?.title"
           width="552"
           sizes="xs:100vw sm:50vw lg:552px"
@@ -84,6 +83,12 @@ const getPriceWithCurrencyIcon = (price: number) => {
           quality="80"
           loading="lazy"
         />
+        <ClientOnly v-if="hasModel">
+          <Model3D
+            :class="['product-model', { 'product-model--shown': modelReady, 'product-model--alone': !data.cover }]"
+            :src="modelUrl" :nocase-src="hasNocase ? nocaseUrl : ''" :alt="product?.name" @ready="modelReady = true"
+          />
+        </ClientOnly>
       </div>
     </div>
 
@@ -280,7 +285,38 @@ const getPriceWithCurrencyIcon = (price: number) => {
 }
 
 .product-coverWrapper {
+  position: relative;
   height: inherit;
+}
+
+/* Faded out, still in place: its box stays the model's, so nothing below moves. */
+.product-cover--gone {
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+/* The model loads over the cover, unseen, and fades in once it is ready. */
+.product-model {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s;
+}
+
+.product-model--shown {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* A product without a cover: the model holds a box of its own. */
+.product-model--alone {
+  position: relative;
+  height: 480px;
+
+  @media (max-width: 768px) {
+    height: 320px;
+  }
 }
 
 .product-cover {
