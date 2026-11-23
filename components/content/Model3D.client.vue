@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import SelectButton from '~/components/SelectButton.vue';
+import type { Vector3 } from 'three';
 import type { Occluder } from '~/common/modelOcclusion';
 
-// hotspots: points on the model with a description, each in metres in the model file's own frame (before the
-// orientation turn); normal is the way the point faces, up by default; view is the one view the point belongs to — a
-// part under the case is a point of the case-less view, a button or terminal on the case one of the view with it —
-// both views when absent
+// hotspots: points on the model with a description, each in metres from the middle of the model with its case (its
+// bounding box), along the model file's axes (before the orientation turn); normal is the way the point faces, up by
+// default; view is the one view the point belongs to — a part under the case is a point of the case-less view, a
+// button or terminal on the case one of the view with it — both views when absent
 type Kind = 'case' | 'nocase';
 type Hotspot = { position: number[]; normal?: number[]; title: string; text?: string; view?: Kind };
 
@@ -67,7 +68,11 @@ watch(view, (now) => {
 // module with its libraries is loaded only for a page that has points.
 const root = ref<HTMLElement | null>(null);
 const occlusion = shallowRef<typeof import('~/common/modelOcclusion') | null>(null);
-const points = computed(() => (occlusion.value ? occlusion.value.placeHotspots(props.hotspots, props.orientation) : []));
+// the middle of the model with its case, which both viewers' points are given from
+const centre = shallowRef<Vector3 | null>(null);
+const points = computed(() => (occlusion.value && centre.value
+  ? occlusion.value.placeHotspots(props.hotspots, props.orientation, centre.value)
+  : []));
 const shown = reactive<Record<Kind, boolean[]>>({ case: [], nocase: [] });
 const occluders: Partial<Record<Kind, Occluder>> = {};
 const pending: Partial<Record<Kind, boolean>> = {};
@@ -118,6 +123,9 @@ const buildOccluders = async () => {
     }
     await whenLoaded(viewer);
     occluders[kind] = await occlusion.value.loadOccluder(url, props.orientation);
+    if (kind === 'case') {
+      centre.value = occluders.case!.centre;
+    }
     update(kind);
   }
 };
@@ -204,9 +212,11 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown));
 <template>
   <div ref="root" class="model3d">
     <!-- Exposure 0.7 matches the catalogue photos: at 1 the white case burns out. Zoom is off so the mouse wheel
-         over the header scrolls the page instead of zooming the model. -->
+         over the header scrolls the page instead of zooming the model. Tap is off: model-viewer moves the turning
+         point to a clicked part and zooms all the way out on a click beside the model, and a click is what closes a
+         point's description; the case-less viewer, allowed ten times farther, shrank the device to a dot. -->
     <model-viewer
-      ref="caseViewer" :src="src" :alt="alt" loading="eager" camera-controls disable-zoom
+      ref="caseViewer" :src="src" :alt="alt" loading="eager" camera-controls disable-zoom disable-tap
       :camera-orbit="orbit" :orientation="orientation"
       exposure="0.7" touch-action="pan-y" :class="['model3d-viewer', { 'model3d-viewer--hidden': view !== 'case' }]"
       @load="emit('ready'); follow(nocaseViewer, caseViewer)"
@@ -227,7 +237,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown));
          farthest distance allowed. No interaction prompt: hidden, it would keep swinging the model and its angle. -->
     <model-viewer
       v-if="nocaseSrc" ref="nocaseViewer" :src="nocaseSrc" :alt="alt" loading="eager" camera-controls disable-zoom
-      :camera-orbit="orbit" :orientation="orientation" max-camera-orbit="auto auto 1000%" max-field-of-view="90deg"
+      disable-tap :camera-orbit="orbit" :orientation="orientation" max-camera-orbit="auto auto 1000%" max-field-of-view="90deg"
       interaction-prompt="none"
       exposure="0.7" touch-action="pan-y" :class="['model3d-viewer', { 'model3d-viewer--hidden': view !== 'nocase' }]"
       @load="follow(nocaseViewer, caseViewer)"

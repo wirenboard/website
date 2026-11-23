@@ -1,13 +1,15 @@
 // Which of a model's points the camera sees: a ray from the camera to the point against a BVH of the model's own
 // triangles. Loaded with a dynamic import() only by a page that has points, so three-mesh-bvh and the loaders stay
 // out of the main bundle.
-import { BufferGeometry, DoubleSide, Euler, Float32BufferAttribute, Quaternion, Ray, Vector3 } from 'three';
+import { Box3, BufferGeometry, DoubleSide, Euler, Float32BufferAttribute, Quaternion, Ray, Vector3 } from 'three';
 import type { Mesh } from 'three';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshBVH } from 'three-mesh-bvh';
 
 export interface Occluder {
+  // the middle of the file's bounding box, in the file's own frame (before the orientation turn)
+  centre: Vector3;
   // P, N and C are in the frame the hotspots live in (see placeHotspots); N is a unit vector
   visible: (point: Vector3, normal: Vector3, camera: Vector3) => boolean;
 }
@@ -21,15 +23,18 @@ const orientationQuaternion = (orientation: string) => {
   return new Quaternion().setFromEuler(new Euler(pitch, yaw, roll, 'YXZ'));
 };
 
-// model-viewer hangs hotspots on the node above the turned model, not on the model: a point given in the file's own
-// frame has to be turned by the same quaternion to land where it was meant.
+// A point is given from the middle of the model with its case, since the file's origin moves between revisions of
+// a model (WB-MSW v.4 once had it in the middle, then in a corner of its case). model-viewer hangs hotspots on the
+// node above the turned model, not on the model: the point in the file's frame is turned by the same quaternion to
+// land where it was meant.
 export const placeHotspots = (
   hotspots: { position: number[]; normal?: number[] }[],
   orientation: string,
+  centre: Vector3,
 ) => {
   const q = orientationQuaternion(orientation);
   return hotspots.map((h) => ({
-    position: new Vector3(...h.position).applyQuaternion(q),
+    position: new Vector3(...h.position).add(centre).applyQuaternion(q),
     normal: new Vector3(...(h.normal || [0, 1, 0])).applyQuaternion(q).normalize(),
   }));
 };
@@ -51,8 +56,10 @@ export const loadOccluder = async (url: string, orientation: string): Promise<Oc
   const gltf = await new GLTFLoader().setDRACOLoader(draco).loadAsync(url);
   draco.dispose();
 
-  // The triangles go into the BVH where the viewer shows them: turned, and in world coordinates.
   const root = gltf.scene;
+  root.updateMatrixWorld(true);
+  const centre = new Box3().setFromObject(root, true).getCenter(new Vector3());
+  // The triangles go into the BVH where the viewer shows them: turned, and in world coordinates.
   root.quaternion.copy(orientationQuaternion(orientation));
   root.updateMatrixWorld(true);
   const positions: number[] = [];
@@ -82,6 +89,7 @@ export const loadOccluder = async (url: string, orientation: string): Promise<Oc
   const ray = new Ray();
   const toPoint = new Vector3();
   return {
+    centre,
     visible: (point, normal, camera) => {
       toPoint.subVectors(point, camera);
       // the point's side of the surface faces away from the camera

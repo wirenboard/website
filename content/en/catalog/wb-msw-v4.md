@@ -19,13 +19,13 @@ documentation: "https://wirenboard.com/wiki/WB-MSW_v.4_Modbus_Sensor"
 meta: "RS-485, Modbus RTU Hybrid wall-mounted sensor"
 keywords: "RS-485, Modbus RTU"
 hotspots: [
-  { "position": [0.00012, -0.00659, -0.00037], "view": "nocase", "title": "Motion sensor", "text": "Movement: up to 8 m, angle up to 120°. Fast Modbus delivers motion sensor events to the controller instantly." },
-  { "position": [-0.00024, -0.00561, -0.00853], "view": "nocase", "title": "IR receiver", "text": "Records signals from IR remote controls of household devices; the sensor's memory stores up to 80 IR commands." },
-  { "position": [-0.0061, -0.00204, -0.00215], "view": "nocase", "title": "Indicator LEDs", "text": "Two-color indication controlled via Modbus." },
-  { "position": [0.03079, -0.00864, -0.0293], "view": "nocase", "title": "Buzzer", "text": "Controlled buzzer." },
-  { "position": [0.01704, -0.00389, -0.02477], "view": "nocase", "title": "Pluggable terminal blocks", "text": "Supply voltage 9 to 28 VDC, RS-485 interface, Modbus RTU." },
-  { "position": [0.01989, -0.00222, 0.02576], "view": "nocase", "title": "CO₂ sensor", "text": "Non-dispersive infrared (NDIR) sensor: 400…10000 ppm, error 100 ppm + 5% of the measured value." },
-  { "position": [-0.0292, -0.00198, 0.02274], "view": "nocase", "title": "Temperature and humidity sensor", "text": "Temperature −40…+80 °C (±0.5 °C), humidity 0…95% (±3%); sensor heating for operation in high humidity." }
+  { "position": [0.00015, -0.00034, -0.0004], "view": "nocase", "title": "Motion sensor", "text": "Movement: up to 8 m, angle up to 120°. Fast Modbus delivers motion sensor events to the controller instantly." },
+  { "position": [-0.00021, 0.00064, -0.00856], "view": "nocase", "title": "IR receiver", "text": "Records signals from IR remote controls of household devices; the sensor's memory stores up to 80 IR commands." },
+  { "position": [-0.00608, 0.00421, -0.00217], "view": "nocase", "title": "Indicator LEDs", "text": "Two-color indication controlled via Modbus." },
+  { "position": [0.03082, -0.00239, -0.02933], "view": "nocase", "title": "Buzzer", "text": "Controlled buzzer." },
+  { "position": [0.01707, 0.00236, -0.0248], "view": "nocase", "title": "Pluggable terminal blocks", "text": "Supply voltage 9 to 28 VDC, RS-485 interface, Modbus RTU." },
+  { "position": [0.01992, 0.00403, 0.02574], "view": "nocase", "title": "CO₂ sensor", "text": "Non-dispersive infrared (NDIR) sensor: 400…10000 ppm, error 100 ppm + 5% of the measured value." },
+  { "position": [-0.02917, 0.00427, 0.02271], "view": "nocase", "title": "Temperature and humidity sensor", "text": "Temperature −40…+80 °C (±0.5 °C), humidity 0…95% (±3%); sensor heating for operation in high humidity." }
 ]
 ---
 ::product
