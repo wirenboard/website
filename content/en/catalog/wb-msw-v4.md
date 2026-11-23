@@ -19,13 +19,13 @@ documentation: "https://wirenboard.com/wiki/WB-MSW_v.4_Modbus_Sensor"
 meta: "RS-485, Modbus RTU Hybrid wall-mounted sensor"
 keywords: "RS-485, Modbus RTU"
 hotspots: [
-  { "position": [0.00015, -0.00034, -0.0004], "view": "nocase", "title": "Motion sensor", "text": "Movement: up to 8 m, angle up to 120°. Fast Modbus delivers motion sensor events to the controller instantly." },
-  { "position": [-0.00021, 0.00064, -0.00856], "view": "nocase", "title": "IR receiver", "text": "Records signals from IR remote controls of household devices; the sensor's memory stores up to 80 IR commands." },
+  { "position": [0.0, 0.00418, -0.00025], "view": "nocase", "title": "Motion sensor", "text": "Movement: up to 8 m, angle up to 120°. Fast Modbus delivers motion sensor events to the controller instantly." },
+  { "position": [-0.00385, -0.0009, -0.00838], "view": "nocase", "title": "IR receiver", "text": "Records signals from IR remote controls of household devices; the sensor's memory stores up to 80 IR commands." },
   { "position": [-0.00608, 0.00421, -0.00217], "view": "nocase", "title": "Indicator LEDs", "text": "Two-color indication controlled via Modbus." },
-  { "position": [0.03082, -0.00239, -0.02933], "view": "nocase", "title": "Buzzer", "text": "Controlled buzzer." },
+  { "position": [0.01651, 0.00061, -0.01067], "view": "nocase", "title": "Buzzer", "text": "Controlled buzzer." },
   { "position": [0.01707, 0.00236, -0.0248], "view": "nocase", "title": "Pluggable terminal blocks", "text": "Supply voltage 9 to 28 VDC, RS-485 interface, Modbus RTU." },
   { "position": [0.01992, 0.00403, 0.02574], "view": "nocase", "title": "CO₂ sensor", "text": "Non-dispersive infrared (NDIR) sensor: 400…10000 ppm, error 100 ppm + 5% of the measured value." },
-  { "position": [-0.02917, 0.00427, 0.02271], "view": "nocase", "title": "Temperature and humidity sensor", "text": "Temperature −40…+80 °C (±0.5 °C), humidity 0…95% (±3%); sensor heating for operation in high humidity." }
+  { "position": [-0.0315, -0.00711, -0.03226], "normal": [0, -1, 0], "view": "nocase", "title": "Temperature and humidity sensor", "text": "Temperature −40…+80 °C (±0.5 °C), humidity 0…95% (±3%); sensor heating for operation in high humidity." }
 ]
 ---
 ::product
