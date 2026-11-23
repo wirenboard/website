@@ -14,7 +14,7 @@ meta: "Powerful universal freely PLC in industrial design"
 keywords: "controller for automation, wiren board, dispatching, PLC on Linux, PLC"
 hotspots: [
   { "position": [-0.03953, 0.00272, 0.04266], "view": "case", "title": "Power 9–48 V", "text": "The supply voltage range from 9 to 48 volts helps integrate the controller into an existing automation panel." },
-  { "position": [-0.03886, -0.00222, 0.02803], "view": "case", "title": "2 × Ethernet", "text": "2 × Ethernet 10/100." },
+  { "position": [-0.03886, -0.00425, 0.02803], "view": "case", "title": "2 × Ethernet", "text": "2 × Ethernet 10/100." },
   { "position": [-0.03865, 0.00243, -0.01012], "view": "case", "title": "Mod Out 1", "text": "All four slots for MOD1…MOD4 modules have terminal block outputs and allow the installation of WBE2 and WBE2R expansion modules." },
   { "position": [-0.03865, 0.00243, -0.02171], "view": "case", "title": "Mod Out 2", "text": "All four slots for MOD1…MOD4 modules have terminal block outputs and allow the installation of WBE2 and WBE2R expansion modules." },
   { "position": [-0.03865, 0.00243, -0.03313], "view": "case", "title": "Mod Out 3", "text": "All four slots for MOD1…MOD4 modules have terminal block outputs and allow the installation of WBE2 and WBE2R expansion modules." },
