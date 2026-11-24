@@ -175,6 +175,9 @@ const closePopup = () => {
   openIndex.value = null;
 };
 const toggleHotspot = (index: number) => {
+  // A click on a point is the model taken in hand, yet model-viewer counts only a drag as such: its interaction
+  // prompt would keep swinging the model under the open description. Off for good, as a drag would turn it off.
+  viewerOf(view.value).interactionPrompt = 'none';
   openIndex.value = openIndex.value === index ? null : index;
   layoutPopup();
 };
