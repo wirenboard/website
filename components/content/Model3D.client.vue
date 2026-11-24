@@ -133,25 +133,51 @@ const buildOccluders = async () => {
 // The description: one circle for both viewers, showing the point of the one in sight. It opens from the dot
 // towards the middle of the box, with its close button on the dot.
 const openIndex = ref<number | null>(null);
-const popupBox = ref<{ d: number; left: number; top: number; closeLeft: number; closeTop: number } | null>(null);
+const popupBox = ref<{
+  d: number; k: number; width: number; left: number; top: number; closeLeft: number; closeTop: number;
+} | null>(null);
 const current = computed(() => (openIndex.value === null ? null : props.hotspots[openIndex.value]));
 const popupStyle = computed(() => ({
-  '--d': `${popupBox.value!.d}px`,
+  '--k': popupBox.value!.k,
   width: `${popupBox.value!.d}px`,
   height: `${popupBox.value!.d}px`,
   transform: `translate(${popupBox.value!.left}px, ${popupBox.value!.top}px)`,
 }));
 const closeStyle = computed(() => ({ left: `${popupBox.value!.closeLeft}px`, top: `${popupBox.value!.closeTop}px` }));
 
+// The circle fits its text: the text is laid out unseen at each width tried, and the block with the shortest
+// diagonal wins, as that diagonal plus a margin on each side is the circle's diameter. Done once on opening.
+const measure = ref<HTMLElement | null>(null);
+const TEXT_MARGIN = 28;
+let fitted = { d: 0, width: 0 };
+const fitText = () => {
+  const el = measure.value!;
+  let best = { diagonal: Infinity, width: 0 };
+  for (let width = 120; width <= 280; width += 10) {
+    el.style.width = `${width}px`;
+    // a word wider than the line sticks out sideways, past the block the diagonal is taken of; the widest is the
+    // fallback
+    if (el.scrollWidth > width && width < 280) {
+      continue;
+    }
+    const diagonal = Math.hypot(width, el.offsetHeight);
+    if (diagonal < best.diagonal) {
+      best = { diagonal, width };
+    }
+  }
+  fitted = { d: best.diagonal + 2 * TEXT_MARGIN, width: best.width };
+};
+
 const layoutPopup = () => {
   const hotspot = openIndex.value === null ? null : viewerOf(view.value)?.queryHotspot(`hotspot-${openIndex.value}`);
-  if (!hotspot || !root.value) {
+  if (!hotspot || !root.value || !fitted.d) {
     return;
   }
   const w = root.value.clientWidth;
   const h = root.value.clientHeight;
-  // fits a phone's box too
-  const d = Math.max(0, Math.min(340, w - 16, h - 16));
+  // a box too small for the circle, a phone's, shrinks it with its text and margins
+  const k = Math.min(1, Math.max(0, Math.min(340, w - 16, h - 16)) / fitted.d);
+  const d = fitted.d * k;
   const ax = hotspot.canvasPosition.x;
   const ay = hotspot.canvasPosition.y;
   let dx = w / 2 - ax;
@@ -168,17 +194,23 @@ const layoutPopup = () => {
   ex = (ex / toDot) * (d / 2) + d / 2 - 22;
   ey = (ey / toDot) * (d / 2) + d / 2 - 22;
   popupBox.value = {
-    d, left: Math.round(cx - d / 2), top: Math.round(cy - d / 2), closeLeft: Math.round(ex), closeTop: Math.round(ey),
+    d, k, width: fitted.width * k,
+    left: Math.round(cx - d / 2), top: Math.round(cy - d / 2), closeLeft: Math.round(ex), closeTop: Math.round(ey),
   };
 };
 const closePopup = () => {
   openIndex.value = null;
 };
-const toggleHotspot = (index: number) => {
+const toggleHotspot = async (index: number) => {
   // A click on a point is the model taken in hand, yet model-viewer counts only a drag as such: its interaction
   // prompt would keep swinging the model under the open description. Off for good, as a drag would turn it off.
   viewerOf(view.value).interactionPrompt = 'none';
   openIndex.value = openIndex.value === index ? null : index;
+  if (openIndex.value !== null) {
+    // the unseen copy of the text shows the new point's once the DOM is updated
+    await nextTick();
+    fitText();
+  }
   layoutPopup();
 };
 const onKeydown = (e: KeyboardEvent) => {
@@ -259,6 +291,13 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown));
       <button class="model3d-popup-close" type="button" :aria-label="t('close')" :style="closeStyle" @click.stop="closePopup">
         ×
       </button>
+      <div class="model3d-popup-text" :style="{ width: `${popupBox.width}px` }">
+        <h3>{{ current.title }}</h3>
+        <p v-if="current.text">{{ current.text }}</p>
+      </div>
+    </div>
+    <!-- The open point's text laid out unseen at full size, to fit the circle to it -->
+    <div v-if="current" ref="measure" class="model3d-popup-text model3d-popup-measure" aria-hidden="true">
       <h3>{{ current.title }}</h3>
       <p v-if="current.text">{{ current.text }}</p>
     </div>
@@ -325,7 +364,8 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown));
   100% { box-shadow: 0 0 0 0 rgba(142, 36, 170, 0); }
 }
 
-/* The description: a circle, its size --d set by the component; the text scales with it (22px and 15px at 340px). */
+/* The description: a circle sized by the component to its text, which sits in the middle; --k shrinks the text with
+   the circle in a box too small for it. */
 .model3d-popup {
   position: absolute;
   left: 0;
@@ -335,22 +375,42 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown));
   border-radius: 50%;
   background: #8e24aa;
   color: #fff;
-  padding: calc(var(--d) * 0.206) calc(var(--d) * 0.135) calc(var(--d) * 0.118) calc(var(--d) * 0.153);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
 }
 
-.model3d-popup h3 {
-  margin: 0 0 calc(var(--d) * 0.035);
-  font-size: calc(var(--d) * 0.065);
+.model3d-popup-text {
+  flex: none;
+}
+
+.model3d-popup-text h3 {
+  margin: 0 0 calc(12px * var(--k, 1));
+  font-size: calc(22px * var(--k, 1));
   line-height: 1.15;
   text-transform: uppercase;
   letter-spacing: 0.02em;
 }
 
-.model3d-popup p {
+/* a point without text: the title alone, in the middle */
+.model3d-popup-text h3:last-child {
+  margin-bottom: 0;
+}
+
+.model3d-popup-text p {
   margin: 0;
-  font-size: calc(var(--d) * 0.044);
+  font-size: calc(15px * var(--k, 1));
   line-height: 1.4;
+}
+
+/* the open point's text at full size, unseen, measured to fit the circle */
+.model3d-popup-measure {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .model3d-popup-close {
