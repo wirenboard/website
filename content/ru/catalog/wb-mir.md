@@ -16,6 +16,12 @@ documentation: "https://wirenboard.com/wiki/WB-MIR_v3_-_Modbus_IR_Remote_Control
 meta: "Устройство ИК-управления с  RS-485, Modbus RTU"
 keywords: "RS-485, Modbus RTU"
 use_cases: ["abrom_module_house", "greenery_city"]
+hotspots: [
+  { "position": [-0.0155, 0.00457, -0.004], "normal": [0, 1, 0], "view": "case", "title": "Разъём ИК-передатчика", "text": "Разъём 3.5 мм для выносного ИК-передатчика из комплекта." },
+  { "position": [-0.0065, 0.00811, 0.004], "normal": [0, 1, 0], "view": "case", "title": "Вход 1-Wire", "text": "До 20 датчиков температуры DS18B20; вход можно использовать как «сухой контакт»." },
+  { "position": [0.01, 0.00736, 0.004], "normal": [0, 1, 0], "view": "case", "title": "Питание 9–28 В", "text": "Напряжение питания 9…28 В постоянного тока." },
+  { "position": [0.01, 0.00736, -0.0037], "normal": [0, 1, 0], "view": "case", "title": "RS-485, Modbus RTU", "text": "RS-485, Modbus RTU. Быстрый Modbus мгновенно доставляет нажатия в контроллер." }
+]
 ---
 ::product
 #description

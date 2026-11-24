@@ -16,6 +16,10 @@ keywords: "Модуль KNX для Wiren Board 6…8"
 video: [
   ["https://peertube.wirenboard.com/video-playlists/embed/6623c76e-1abe-4728-959c-f5dde919d80c?playlistPosition=9"]
 ]
+hotspots: [
+  { "position": [0, 0.00296, 0.01], "normal": [0, 1, 0], "title": "Интерфейс KNX", "text": "Подключает контроллер к шине." },
+  { "position": [0.0058, -0.00471, -0.0062], "normal": [0, -1, 0], "title": "Wiren Board 6…8", "text": "Совместим с контроллерами Wiren Board 6…8." }
+]
 ---
 ::product
 #description

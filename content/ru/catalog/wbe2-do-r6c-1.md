@@ -11,6 +11,10 @@ documentation: "https://wirenboard.com/wiki/index.php/Wiren_Board_6:_%D0%9C%D0%B
 video: [
   ["https://peertube.wirenboard.com/video-playlists/embed/6623c76e-1abe-4728-959c-f5dde919d80c?playlistPosition=9"]
 ]
+hotspots: [
+  { "position": [0, 0.01292, 0], "normal": [0, 1, 0], "title": "Реле SPDT 2 А", "text": "Переключающий контакт: до 2 А при 230 В AC или 30 В DC." },
+  { "position": [-0.001, -0.00692, 0.003], "normal": [0, -1, 0], "title": "Wiren Board 6…8", "text": "Совместим с контроллерами Wiren Board 6…8." }
+]
 ---
 ::product
 #description

@@ -19,6 +19,11 @@ video: [
   ["https://www.youtube.com/embed/f9zvU900sPI"],
   ["https://www.youtube.com/embed/d_olK15Xhkw"]
 ]
+hotspots: [
+  { "position": [0, 0.00467, 0.023], "normal": [0, 1, 0], "title": "RS-485, Modbus RTU", "text": "Карта добавляет в контроллер Danfoss интерфейс RS-485 с протоколом Modbus RTU." },
+  { "position": [0, 0.00519, -0.033], "normal": [0, 1, 0], "title": "TTL-разъём", "text": "Подключается к контроллеру Danfoss через штатный TTL-разъём, шлейф в комплекте. Совместим с ERC 211, ERC 213, ERC 214." },
+  { "position": [0, -4e-05, -0.005], "normal": [0, 1, 0], "title": "Вместо 191U0021", "text": "Можно использовать вместо оригинальной сетевой карты Danfoss 191U0021." }
+]
 ---
 ::product
 #description

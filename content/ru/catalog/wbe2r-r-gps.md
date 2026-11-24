@@ -12,6 +12,10 @@ keywords: "Модуль расширения GPS/Glonass для Wiren Board 6…
 video: [
   ["https://peertube.wirenboard.com/video-playlists/embed/6623c76e-1abe-4728-959c-f5dde919d80c?playlistPosition=9"]
 ]
+hotspots: [
+  { "position": [-0.0096, -0.00195, 0.0042], "normal": [0, -1, 0], "title": "GPS/ГЛОНАСС", "text": "Определение координат и сигнал точного времени." },
+  { "position": [-0.0131, 0.0001, -0.0076], "normal": [0, -1, 0], "title": "Внешняя антенна", "text": "Разъём для внешней антенны." }
+]
 ---
 ::product
 #description

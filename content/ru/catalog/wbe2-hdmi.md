@@ -17,6 +17,11 @@ images: [
 documentation: "https://wirenboard.com/wiki/WBE2-HDMI_v.1_HDMI_Extension_Module"
 meta: "Модуль расширения WBE2-HDMI для Wiren Board 8.5"
 keywords: "Модуль расширения WBE2-HDMI для Wiren Board 8.5"
+hotspots: [
+  { "position": [-0.0044, -0.00194, 0.008], "normal": [0, -1, 0], "title": "Micro-HDMI, 4K", "text": "До 4K при 30 fps со звуком. Кабель Micro-HDMI — HDMI в комплекте." },
+  { "position": [0.0034, -0.00404, -0.0021], "normal": [0, -1, 0], "title": "Слот MOD4", "text": "Совместим с Wiren Board 8.5 с ревизии 8.5.2E, слот MOD4." },
+  { "position": [-0.0094, -0.00104, -0.011], "normal": [0, -1, 0], "title": "Подключение", "text": "При заказе с контроллером модуль подключают и настраивают на производстве." }
+]
 ---
 ::product
 #description

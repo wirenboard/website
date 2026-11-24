@@ -12,6 +12,10 @@ keywords: "Модуль резервного питания на ионисто�
 video: [
   ["https://peertube.wirenboard.com/video-playlists/embed/6623c76e-1abe-4728-959c-f5dde919d80c?playlistPosition=9"]
 ]
+hotspots: [
+  { "position": [-0.024, -0.01131, 0.0055], "normal": [0, -1, 0], "title": "До 2 минут", "text": "Ионисторы держат контроллер до 2 минут, работают от −40 до +85 °C и не возгораются." },
+  { "position": [-0.047, 0.00253, -0.011], "normal": [0, -1, 0], "title": "Для Wiren Board 7…8.4", "text": "Совместим с контроллерами Wiren Board 7…8.4." }
+]
 ---
 ::product
 #description

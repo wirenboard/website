@@ -12,6 +12,12 @@ keywords: "Модем сети 4G"
 video: [
   ["https://peertube.wirenboard.com/video-playlists/embed/6623c76e-1abe-4728-959c-f5dde919d80c?playlistPosition=9"]
 ]
+hotspots: [
+  { "position": [-0.0028, 0, 0.0135], "normal": [0, 1, 0], "title": "2 × nano-SIM", "text": "Две nano-SIM, работают попеременно." },
+  { "position": [0.026, 0.00139, -0.0029], "normal": [0, 1, 0], "title": "Антенна SMA", "text": "Угловая антенна SMA в комплекте." },
+  { "position": [0.0055, -0.00629, -0.0045], "normal": [0, -1, 0], "title": "LTE Cat4, 150 Мбит/с", "text": "До 150 Мбит/с на приём и 50 Мбит/с на передачу." },
+  { "position": [-0.026, 0.00338, -0.0165], "normal": [0, 1, 0], "title": "Для WB 6.7–6.9 и 7.2–7.3", "text": "Ставится внутрь Wiren Board 6.7…6.9 и 7.2…7.3." }
+]
 ---
 ::product
 #description

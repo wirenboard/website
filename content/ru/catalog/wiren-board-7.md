@@ -20,6 +20,20 @@ keywords: "Wiren Board, контроллер, ПЛК, PLC, автоматиза�
 video: [
   ["https://peertube.wirenboard.com/video-playlists/embed/6623c76e-1abe-4728-959c-f5dde919d80c"]
 ]
+hotspots: [
+  { "position": [-0.0395, 0.00275, 0.0427], "normal": [0, 1, 0], "view": "case", "title": "Питание 9–48 В", "text": "Диапазон питания от 9 до 48 вольт." },
+  { "position": [-0.04, -0.00433, 0.022], "normal": [0, 1, 0], "view": "case", "title": "2 × Ethernet", "text": "2 × Ethernet 10/100." },
+  { "position": [0.034, -0.00409, 0.0454], "normal": [0, 1, 0], "view": "case", "title": "USB Host", "text": "USB Host." },
+  { "position": [0.0355, -0.00986, 0.0275], "normal": [0, 1, 0], "view": "case", "title": "Wi-Fi/Bluetooth", "text": "Wi-Fi 802.11n (AP, client) и Bluetooth 4.0." },
+  { "position": [0.0355, 0.0039, -0.0377], "normal": [0, 1, 0], "view": "case", "title": "2 × RS-485, CAN", "text": "2 × RS-485 и CAN." },
+  { "position": [0.0355, 0.0039, -0.0153], "normal": [0, 1, 0], "view": "case", "title": "2 × 1-Wire", "text": "2 × 1-Wire/дискретные входы." },
+  { "position": [0.0355, 0.0039, 0.0108], "normal": [0, 1, 0], "view": "case", "title": "4 × AI/DI/DO", "text": "4 × дискретные/аналоговые входы/выходы «открытый коллектор»." },
+  { "position": [-0.003, -0.01571, 0.043], "normal": [0, 1, 0], "view": "nocase", "title": "MicroSD", "text": "Слот для MicroSD" },
+  { "position": [-0.026, -0.00929, -0.0345], "normal": [0, 1, 0], "view": "nocase", "title": "Модули расширения", "text": "Добавляют KNX, OpenTherm и eBUS, Z-Wave и Zigbee." },
+  { "position": [-0.022, -0.00929, 0.0405], "normal": [0, 1, 0], "view": "nocase", "title": "Модем 4G", "text": "4G (LTE) модем на две nano-SIM." },
+  { "position": [-0.025, -0.00929, 0.0205], "normal": [0, 1, 0], "view": "nocase", "title": "PoE", "text": "Питание по сетевому кабелю: PoE 802.3af, 802.3at или Passive PoE." },
+  { "position": [-0.0075, -0.01254, 0], "normal": [0, 1, 0], "view": "nocase", "title": "Cortex A7, 4 ядра", "text": "4 ядра 1.2 ГГц, 1 Гбайт RAM и 8 Гбайт флеш; по заказу — 2 Гбайт RAM и eMMC 64 Гбайт." }
+]
 ---
 ::product
 #description

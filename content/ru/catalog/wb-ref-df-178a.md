@@ -17,6 +17,11 @@ video: [
   ["https://peertube.wirenboard.com/videos/embed/68c5da1d-17fc-41f6-82b9-9a591f3e4cc2"],
   ["https://peertube.wirenboard.com/videos/embed/629d95d8-7ce8-4bad-83ad-7718ececeb98"]
 ]
+hotspots: [
+  { "position": [0, 0.00467, -0.023], "normal": [0, 1, 0], "title": "RS-485, Modbus RTU", "text": "Карта добавляет в контроллер Danfoss интерфейс RS-485 с протоколом Modbus RTU." },
+  { "position": [0.0035, 0.0025, 0.0275], "normal": [0, 1, 0], "title": "Штатный разъём", "text": "Ставится в штатный разъём контроллера. Совместим с EKC 202D, EKC 202B и EKC 204A1 / AK-CC 210." },
+  { "position": [-0.003, -0.00108, 0.003], "normal": [0, 1, 0], "title": "Вместо EKA 178A", "text": "Можно использовать вместо оригинальной сетевой карты ModBus EKA 178A (084B8564)." }
+]
 ---
 ::product
 #description

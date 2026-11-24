@@ -16,6 +16,10 @@ keywords: "Zigbee, zigbe , zigbi, зигби, варенборд зигби, в�
 video: [
   ["https://peertube.wirenboard.com/video-playlists/embed/6623c76e-1abe-4728-959c-f5dde919d80c?playlistPosition=9"]
 ]
+hotspots: [
+  { "position": [-0.009, -0.00255, -0.0017], "normal": [0, -1, 0], "title": "Zigbee для Sprut.hub", "text": "Zigbee-модуль с лицензией на Sprut.hub." },
+  { "position": [0.006, -0.00455, 0.0037], "normal": [0, -1, 0], "title": "Wiren Board 6…8", "text": "Совместим с контроллерами Wiren Board 6…8." }
+]
 ---
 ::product
 #description

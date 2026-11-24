@@ -13,6 +13,10 @@ keywords: "резервное питание, контроллеры Wiren Board
 video: [
   ["https://peertube.wirenboard.com/video-playlists/embed/6623c76e-1abe-4728-959c-f5dde919d80c?playlistPosition=9"]
 ]
+hotspots: [
+  { "position": [-0.001, -0.01132, 0.005], "normal": [0, -1, 0], "title": "До 5 часов", "text": "Контроллер работает от аккумулятора до 5 часов." },
+  { "position": [-0.047, 0.00303, -0.011], "normal": [0, -1, 0], "title": "Для Wiren Board 8.4", "text": "Совместим с контроллерами Wiren Board 8.4." }
+]
 ---
 ::product
 #description

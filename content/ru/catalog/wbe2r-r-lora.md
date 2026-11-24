@@ -13,6 +13,11 @@ keywords: "LoRa, Wiren Board 6…8"
 video: [
   ["https://peertube.wirenboard.com/video-playlists/embed/6623c76e-1abe-4728-959c-f5dde919d80c?playlistPosition=9"]
 ]
+hotspots: [
+  { "position": [-0.0094, 0.00492, 0.0005], "normal": [0, 1, 0], "title": "LoRa 869,125 МГц", "text": "Связь с несколькими устройствами Wiren Board LoRa одновременно, например с WB-MSW-LORA v.4." },
+  { "position": [-0.0049, 0.00307, -0.0103], "normal": [0, 1, 0], "title": "Антенна в комплекте", "text": "Антенна идёт в комплекте." },
+  { "position": [0.0059, -0.00492, 0.0053], "normal": [0, -1, 0], "title": "Wiren Board 6…8", "text": "Совместим с контроллерами Wiren Board 6…8." }
+]
 ---
 ::product
 #description

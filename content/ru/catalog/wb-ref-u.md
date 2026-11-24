@@ -15,6 +15,11 @@ video: [
   ["https://peertube.wirenboard.com/videos/embed/68c5da1d-17fc-41f6-82b9-9a591f3e4cc2"],
   ["https://peertube.wirenboard.com/videos/embed/629d95d8-7ce8-4bad-83ad-7718ececeb98"]
 ]
+hotspots: [
+  { "position": [0, 0.00467, 0.023], "normal": [0, 1, 0], "title": "RS-485, Modbus RTU", "text": "Карта добавляет в контроллеры Carel и Eliwell (Televis) интерфейс RS-485 с протоколом Modbus RTU." },
+  { "position": [0, 0.00519, -0.033], "normal": [0, 1, 0], "title": "Штатный разъём", "text": "Подключается к холодильному контроллеру через штатный разъём, шлейф в комплекте." },
+  { "position": [-0.0015, 0.00149, -0.007], "normal": [0, 1, 0], "title": "Carel и Eliwell", "text": "Совместим с контроллерами Carel BASIC, EASY, μRack, μC2SE, µC2, µGEO и Eliwell ID 974 LX, ID 985 LX, ID PLUS 961, ID PLUS 974." }
+]
 ---
 ::product
 #description

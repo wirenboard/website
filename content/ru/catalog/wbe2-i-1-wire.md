@@ -11,6 +11,9 @@ keywords: "Модуль расширения «1-Wire» для Wiren Board 6…8
 video: [
   ["https://peertube.wirenboard.com/video-playlists/embed/6623c76e-1abe-4728-959c-f5dde919d80c?playlistPosition=9"]
 ]
+hotspots: [
+  { "position": [0.0069, -0.00445, 0], "normal": [0, -1, 0], "title": "Порт 1-Wire", "text": "Дополнительный порт, совместим с контроллерами Wiren Board 6…8." }
+]
 ---
 ::product
 #description

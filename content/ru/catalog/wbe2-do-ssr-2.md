@@ -12,6 +12,10 @@ keywords: "«сухой контакт» (оптореле)"
 video: [
   ["https://peertube.wirenboard.com/video-playlists/embed/6623c76e-1abe-4728-959c-f5dde919d80c?playlistPosition=9"]
 ]
+hotspots: [
+  { "position": [-0.013, -0.00064, -0.0008], "normal": [0, -1, 0], "title": "2 × оптореле", "text": "Два оптореле с общим контактом: до 400 мА и 40 В DC." },
+  { "position": [0.0069, -0.00404, 0], "normal": [0, -1, 0], "title": "Wiren Board 6…8", "text": "Совместим с контроллерами Wiren Board 6…8." }
+]
 ---
 ::product
 #description

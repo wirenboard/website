@@ -8,6 +8,10 @@ images: [
   ["wb-msgr/wb-msgr-2.png"],
   ["wb-msgr/wb-msgr-3.png"]
 ]
+hotspots: [
+  { "position": [-0.01, 0.00985, 0.011], "normal": [0, 1, 0], "title": "Реле 3 А, 230 В", "text": "Встроенное реле: 1 канал, 3 А, 230 VAC." },
+  { "position": [0.0002, 0.0014, -0.033], "normal": [0, 1, 0], "title": "Питание 9–24 В, RS-485", "text": "Напряжение питания от 9 до 24 VDC, интерфейс RS-485, Modbus RTU." }
+]
 ---
 ::product
 #description

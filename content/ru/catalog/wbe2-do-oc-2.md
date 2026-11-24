@@ -9,6 +9,10 @@ images: [
 ]
 meta: "Модуль расширения WBE2-DO-OC-2"
 keywords: "Модуль расширения WBE2-DO-OC-2"
+hotspots: [
+  { "position": [-0.0054, 0.00422, 0.0005], "normal": [0, 1, 0], "title": "2 × открытый коллектор", "text": "Два выхода «открытый коллектор»: ток до 1 А, 30 V DC." },
+  { "position": [0.0058, -0.00422, 0], "normal": [0, -1, 0], "title": "Wiren Board 6 и 7", "text": "Совместим с контроллерами Wiren Board 6 и 7." }
+]
 ---
 ::product
 #description

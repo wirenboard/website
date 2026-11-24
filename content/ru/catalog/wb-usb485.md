@@ -13,6 +13,14 @@ images: [
 documentation: "https://wirenboard.com/wiki/WB-USB485_v.1_Interface_Converter"
 meta: "Преобразователь интерфейса USB-RS-485"
 keywords: "преобразователь интерфейса, USB-RS485, WB-USB485, USB-RS-485, RS485"
+hotspots: [
+  { "position": [-0.0355, 0.00555, 0.0035], "normal": [0, 1, 0], "view": "case", "title": "Выход 12 В", "text": "Встроенный источник питания 12 В до 400 мА." },
+  { "position": [-0.0355, 0.00555, -0.0034], "normal": [0, 1, 0], "view": "case", "title": "RS-485", "text": "Настройка и прошивка Modbus-устройств Wiren Board и любой протокол на шине RS-485." },
+  { "position": [0.032, 0.00369, 0], "normal": [0, 1, 0], "view": "case", "title": "USB без драйверов", "text": "Драйверы не нужны в последних версиях Windows, Linux, MacOS и Android." },
+  { "position": [0.011, 0.00147, -0.0083], "normal": [0, 1, 0], "view": "nocase", "title": "Индикаторы Rx и Tx", "text": "Показывают наличие обмена на шине RS-485." },
+  { "position": [-0.014, 0.00081, 0.0085], "normal": [0, 1, 0], "view": "nocase", "title": "Питание и перегрузка", "text": "Индикатор питания и перегрузки по току." },
+  { "position": [-0.016, 0.00259, 0], "normal": [0, 1, 0], "view": "nocase", "title": "Защита до 30 В", "text": "Защита от короткого замыкания и случайной подачи напряжения до 30 В." }
+]
 ---
 ::product
 #description

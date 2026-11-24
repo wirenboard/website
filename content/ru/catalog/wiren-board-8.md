@@ -17,24 +17,8 @@ video: [
   ["https://peertube.wirenboard.com/video-playlists/embed/6623c76e-1abe-4728-959c-f5dde919d80c"]
 ]
 hotspots: [
-  { "position": [-0.03953, 0.00272, 0.04266], "view": "case", "title": "Питание 9–48 В", "text": "Диапазон напряжений питания от 9 до 48 вольт помогает встроить контроллер в уже существующий щит автоматизации." },
-  { "position": [-0.03886, -0.00425, 0.02803], "view": "case", "title": "2 × Ethernet", "text": "2 × Ethernet 10/100." },
-  { "position": [-0.03865, 0.00243, -0.01012], "view": "case", "title": "Mod Out 1", "text": "Все четыре слота для модулей MOD1…MOD4 имеют выводы на клеммники и позволяют устанавливать модули расширения WBE2 и WBE2R." },
-  { "position": [-0.03865, 0.00243, -0.02171], "view": "case", "title": "Mod Out 2", "text": "Все четыре слота для модулей MOD1…MOD4 имеют выводы на клеммники и позволяют устанавливать модули расширения WBE2 и WBE2R." },
-  { "position": [-0.03865, 0.00243, -0.03313], "view": "case", "title": "Mod Out 3", "text": "Все четыре слота для модулей MOD1…MOD4 имеют выводы на клеммники и позволяют устанавливать модули расширения WBE2 и WBE2R." },
-  { "position": [-0.03865, 0.00243, -0.04472], "view": "case", "title": "Mod Out 4", "text": "Все четыре слота для модулей MOD1…MOD4 имеют выводы на клеммники и позволяют устанавливать модули расширения WBE2 и WBE2R." },
-  { "position": [-0.01431, 0.02884, 0.04006], "view": "case", "title": "Status LED", "text": "" },
-  { "position": [-0.00253, 0.02884, 0.0441], "view": "case", "title": "1 × MicroSD", "text": "Слот для MicroSD, до 60 Мбайт/с." },
-  { "position": [0.01145, 0.02884, 0.04293], "view": "case", "title": "Модем 4G (2 × SIM)", "text": "4G (LTE) модем на две SIM-карты формата nano SIM — модулем расширения." },
-  { "position": [0.0348, 0.0039, 0.01099], "view": "case", "title": "4 × AI/DI/DO", "text": "4 × дискретные/аналоговые входы/выходы «открытый коллектор»." },
-  { "position": [0.03634, -0.00967, 0.02678], "view": "case", "title": "Wi-Fi/BLE", "text": "Wi-Fi 802.11n (AP, client), два диапазона 2.4 и 5 ГГц. Bluetooth 4.2 + BLE." },
-  { "position": [0.03552, -0.0092, 0.03381], "view": "case", "title": "USB-C: Debug console + network", "text": "Функции Debug Console и Debug Network объединены в одном разъёме USB-C." },
-  { "position": [0.03683, -0.0041, 0.04511], "view": "case", "title": "USB Host", "text": "1 × USB Host." },
-  { "position": [0.0348, 0.0039, -0.00824], "view": "case", "title": "5V out", "text": "" },
-  { "position": [0.0348, 0.0039, -0.01502], "view": "case", "title": "1-Wire", "text": "2 × 1-Wire/дискретные входы." },
-  { "position": [0.0348, 0.0039, -0.02289], "view": "case", "title": "V out", "text": "" },
-  { "position": [0.03493, 0.00274, -0.03088], "view": "case", "title": "2 × RS-485", "text": "2 × RS-485." },
-  { "position": [-0.00093, -0.01244, -0.05306], "normal": [0, 0, -1], "view": "case", "title": "Разъём для модуля ввода-вывода", "text": "" }
+  { "position": [-0.03953, 0.00272, 0.04266], "normal": [0, 1, 0], "view": "case", "title": "Питание 9–48 В", "text": "Диапазон питания от 9 до 48 вольт." },
+  { "position": [-0.03886, -0.00425, 0.02803], "normal": [0, 1, 0], "view": "case", "title": "2 × Ethernet", "text": "2 × Ethernet 10/100." }
 ]
 ---
 ::product

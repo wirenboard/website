@@ -13,6 +13,18 @@ images: [
 documentation: "https://wirenboard.com/wiki/Wiren_Board_6"
 meta: "Контроллер для автоматизации Wiren Board 6"
 keywords: "Контроллер для автоматизации Wiren Board 6"
+hotspots: [
+  { "position": [-0.0395, 0.00275, 0.0427], "normal": [0, 1, 0], "view": "case", "title": "Питание 9–48 В", "text": "Диапазон питания от 9 до 48 вольт." },
+  { "position": [-0.04, -0.00396, 0.022], "normal": [0, 1, 0], "view": "case", "title": "2 × Ethernet", "text": "2 × Ethernet 10/100." },
+  { "position": [0.035, -0.00409, 0.0413], "normal": [0, 1, 0], "view": "case", "title": "2 × USB Host", "text": "2 × USB Host." },
+  { "position": [0.0335, -0.00966, 0.0255], "normal": [0, 1, 0], "view": "case", "title": "Wi-Fi/Bluetooth", "text": "Wi-Fi 802.11n (AP, client) и Bluetooth 4.0." },
+  { "position": [0.0355, 0.0039, -0.0377], "normal": [0, 1, 0], "view": "case", "title": "2 × RS-485, CAN", "text": "2 × RS-485 и CAN." },
+  { "position": [0.0355, 0.0039, -0.0153], "normal": [0, 1, 0], "view": "case", "title": "2 × 1-Wire", "text": "2 × 1-Wire/дискретные входы." },
+  { "position": [0.0355, 0.0039, 0.0108], "normal": [0, 1, 0], "view": "case", "title": "4 × AI/DI/DO", "text": "4 × дискретные/аналоговые входы/выходы «открытый коллектор»." },
+  { "position": [-0.026, -0.00929, -0.0345], "normal": [0, 1, 0], "view": "nocase", "title": "Модули расширения", "text": "Добавляют KNX, OpenTherm и eBUS, Z-Wave и Zigbee." },
+  { "position": [-0.022, -0.00929, 0.0395], "normal": [0, 1, 0], "view": "nocase", "title": "Модем 4G (2 × SIM)", "text": "Модем NBIoT / 2G / 3G / 4G (LTE) на две nano-SIM." },
+  { "position": [0.0195, -0.00929, -0.046], "normal": [0, 1, 0], "view": "nocase", "title": "Резервное питание", "text": "Без сети контроллер, его модули и устройства на 5Vout, Vout и USB работают от модуля WBMZ." }
+]
 ---
 ::product
 #description

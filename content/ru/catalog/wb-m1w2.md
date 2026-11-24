@@ -22,6 +22,13 @@ video: [
   ["https://peertube.wirenboard.com/videos/embed/629d95d8-7ce8-4bad-83ad-7718ececeb98"]
 ]
 use_cases: ["zhelezno", "techsensor_module_cafe", "rekota_hotel_vertical"]
+hotspots: [
+  { "position": [-0.0057, 0.00811, 0.0039], "normal": [0, 1, 0], "view": "case", "title": "2 входа 1-Wire", "text": "2 универсальных входа для датчиков 1-Wire или кнопок и концевиков. До 40 датчиков DS18B20, по 20 на каждый вход." },
+  { "position": [-0.0057, 0.00721, -0.0056], "normal": [0, 1, 0], "view": "case", "title": "Выход 5 В", "text": "Выход 5 В для питания датчиков." },
+  { "position": [0.012, 0.00736, 0.0039], "normal": [0, 1, 0], "view": "case", "title": "Питание 9–28 В", "text": "Напряжение питания: 9…28 В." },
+  { "position": [0.012, 0.00736, -0.0037], "normal": [0, 1, 0], "view": "case", "title": "RS-485, Modbus RTU", "text": "Интерфейс RS-485, Modbus RTU. Быстрый Modbus мгновенно доставляет события о нажатиях и изменениях счётчиков." },
+  { "position": [0, -0.005, 0.00945], "normal": [0, 0, 1], "view": "case", "title": "Для распаечных коробок", "text": "Помещается в подрозетник, кабель-канал или распаечную коробку." }
+]
 ---
 ::product
 #description

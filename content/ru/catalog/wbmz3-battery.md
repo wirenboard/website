@@ -10,6 +10,10 @@ images: [
 documentation: "https://wirenboard.com/wiki/WBMZ3-BATTERY"
 meta: "Модуль резервного питания для Wiren Board 6.7"
 keywords: "Модуль резервного питания для Wiren Board 6.7"
+hotspots: [
+  { "position": [-0.0015, -0.01132, 0.0028], "normal": [0, -1, 0], "title": "До 13 часов", "text": "Контроллер работает от аккумулятора до 13 часов." },
+  { "position": [-0.047, 0.00303, -0.011], "normal": [0, -1, 0], "title": "Для Wiren Board 6.7", "text": "Совместим с контроллерами Wiren Board 6.7." }
+]
 ---
 ::product
 #description
