@@ -218,16 +218,12 @@ const onKeydown = (e: KeyboardEvent) => {
     closePopup();
   }
 };
-// a click on the model closes the description, a drag to turn it does not
-let pointerDown: [number, number] | null = null;
+// A press on the model, to click it or to turn it, closes the description. A press on a point is the point's own:
+// its button, not the viewer, is the event's target.
 const onPointerDown = (e: PointerEvent) => {
-  pointerDown = [e.clientX, e.clientY];
-};
-const onPointerUp = (e: PointerEvent) => {
-  if (pointerDown && e.target === e.currentTarget && Math.hypot(e.clientX - pointerDown[0], e.clientY - pointerDown[1]) < 4) {
+  if (e.target === e.currentTarget) {
     closePopup();
   }
-  pointerDown = null;
 };
 
 onMounted(async () => {
@@ -255,7 +251,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown));
       :camera-orbit="orbit" :orientation="orientation"
       exposure="0.7" touch-action="pan-y" :class="['model3d-viewer', { 'model3d-viewer--hidden': view !== 'case' }]"
       @load="emit('ready'); follow(nocaseViewer, caseViewer)"
-      @camera-change="scheduleUpdate('case')" @pointerdown="onPointerDown" @pointerup="onPointerUp"
+      @camera-change="scheduleUpdate('case')" @pointerdown="onPointerDown"
     >
       <!-- No progress bar: the model loads unseen under the cover, and the bar would flash on its own later on -->
       <div slot="progress-bar" />
@@ -276,7 +272,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown));
       interaction-prompt="none"
       exposure="0.7" touch-action="pan-y" :class="['model3d-viewer', { 'model3d-viewer--hidden': view !== 'nocase' }]"
       @load="follow(nocaseViewer, caseViewer)"
-      @camera-change="scheduleUpdate('nocase')" @pointerdown="onPointerDown" @pointerup="onPointerUp"
+      @camera-change="scheduleUpdate('nocase')" @pointerdown="onPointerDown"
     >
       <div slot="progress-bar" />
       <template v-for="(point, i) in points" :key="i">
