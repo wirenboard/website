@@ -22,10 +22,13 @@ const config = useRuntimeConfig();
 const modelUrl = config.public.modelsUrl ? `${config.public.modelsUrl}/${slug}.glb` : '';
 // The same device without its case, optional.
 const nocaseUrl = config.public.modelsUrl ? `${config.public.modelsUrl}/${slug}.nocase.glb` : '';
-// <slug>.json beside the files, uploaded after them: {nocase, orbit?, orientation?}. The models are uploaded
-// separately from the site, so it is the only way to know there is one, and how to show the device when its
-// catalogue photo shows it otherwise than the default view.
-const model = ref<{ nocase: boolean; orbit?: string; orientation?: string } | null>(null);
+// <slug>.json beside the files, uploaded after them: {nocase, orbit?, orientation?, boards?}. The models are uploaded
+// separately from the site, so it is the only way to know there is one, how to show the device when its
+// catalogue photo shows it otherwise than the default view, and which boards its detailed view shows one by one.
+const model = ref<{
+  nocase: boolean; orbit?: string; orientation?: string;
+  boards?: { kind: 'board' | 'plate' }[];
+} | null>(null);
 // The cover stays until the model has loaded under it, then fades into it.
 const modelReady = ref(false);
 
@@ -82,7 +85,8 @@ const getPriceWithCurrencyIcon = (price: number) => {
           <Model3D
             :class="['product-model', { 'product-model--shown': modelReady, 'product-model--alone': !data.cover }]"
             :src="modelUrl" :nocase-src="model.nocase ? nocaseUrl : ''" :orbit="model.orbit"
-            :orientation="model.orientation" :hotspots="data.hotspots" :alt="product?.name" @ready="modelReady = true"
+            :orientation="model.orientation" :hotspots="data.hotspots" :boards="model.boards" :alt="product?.name"
+            @ready="modelReady = true"
           />
         </ClientOnly>
       </div>

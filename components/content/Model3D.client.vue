@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import SelectButton from '~/components/SelectButton.vue';
+import Model3DDetail from '~/components/content/Model3DDetail.client.vue';
 import type { Vector3 } from 'three';
 import type { Occluder } from '~/common/modelOcclusion';
 
@@ -9,9 +10,13 @@ import type { Occluder } from '~/common/modelOcclusion';
 // button or terminal on the case one of the view with it — both views when absent
 type Kind = 'case' | 'nocase';
 type Hotspot = { position: number[]; normal?: number[]; title: string; text?: string; view?: Kind };
+// boards: the model's boards and heat-spreading plate, shown one by one in the detailed view, in the order of its
+// wbv-board-<i> nodes; a page without them has no detailed view
+type Board = { kind: 'board' | 'plate' };
 
 const props = withDefaults(defineProps<{
   src: string; nocaseSrc?: string; alt?: string; orbit?: string; orientation?: string; hotspots?: Hotspot[];
+  boards?: Board[];
 }>(), {
   // From above the front, the label readable and the terminals towards the viewer: the default front view shows
   // DIN-rail devices end-on. A device the catalogue photo shows otherwise brings its own (the model's <slug>.json).
@@ -35,6 +40,14 @@ const options = computed(() => [
 const caseViewer = ref<any>(null);
 const nocaseViewer = ref<any>(null);
 
+// getFieldOfView() is the angle already widened for a box narrower than the model's ideal aspect, and the setter
+// widens it again by the receiving model's own factor: the factor of `by`, its model in its box, is taken out.
+const unwidenedFov = (from: any, by: any) => {
+  const half = (from.getFieldOfView() * Math.PI) / 360;
+  const widen = Math.max(1, by.getIdealAspect() / (by.clientWidth / by.clientHeight));
+  return `${(Math.atan(Math.tan(half) / widen) * 360) / Math.PI}deg`;
+};
+
 // The viewer coming into sight takes over the camera of the other one as it is: angle, distance,
 // target and field of view, so the device keeps its scale and the angle it was turned to.
 const follow = (to: any, from: any) => {
@@ -43,12 +56,8 @@ const follow = (to: any, from: any) => {
   }
   to.cameraOrbit = from.getCameraOrbit().toString();
   to.cameraTarget = from.getCameraTarget().toString();
-  // getFieldOfView() is the angle already widened for a box narrower than the model's ideal
-  // aspect, and the setter widens it again by the receiving model's own factor: that factor is
-  // taken out first, or the device shrinks on every switch.
-  const half = (from.getFieldOfView() * Math.PI) / 360;
-  const widen = Math.max(1, to.getIdealAspect() / (to.clientWidth / to.clientHeight));
-  to.fieldOfView = `${(Math.atan(Math.tan(half) / widen) * 360) / Math.PI}deg`;
+  // the receiver's factor, or the device shrinks on every switch
+  to.fieldOfView = unwidenedFov(from, to);
   // its interaction prompt, swinging the hidden model all along, would carry on swinging it now
   to.interactionPrompt = 'none';
   to.jumpCameraToGoal();
@@ -62,6 +71,18 @@ watch(view, (now) => {
   closePopup();
   scheduleUpdate(now);
 });
+
+// The detailed view opens with the camera of the viewer in sight: its angle, distance and target, and its field of
+// view without this box's widening, which the window's viewer widens for its own box.
+const detailCamera = ref<{ orbit: string; target: string; fov: string } | null>(null);
+const openDetail = () => {
+  const from = viewerOf(view.value);
+  // its swinging prompt would keep redrawing this viewer under the window
+  from.interactionPrompt = 'none';
+  detailCamera.value = {
+    orbit: from.getCameraOrbit().toString(), target: from.getCameraTarget().toString(), fov: unwidenedFov(from, from),
+  };
+};
 
 // Points: a dot on each, shown while the camera sees it. What hides a point is the model itself, so each viewer
 // gets an occluder (a BVH of its own file's triangles) once it has loaded; until then its dots stay hidden. The
@@ -301,6 +322,11 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown));
     <div v-if="nocaseSrc" class="model3d-switch">
       <SelectButton v-model="view" :options="options as any" optionLabel="label" optionValue="value" :allowEmpty="false" />
     </div>
+    <button v-if="boards?.length" class="model3d-detail" type="button" @click="openDetail">{{ t('detailed') }}</button>
+    <Model3DDetail
+      v-if="detailCamera" :src="src" :boards="boards!" :orientation="orientation" :alt="alt" :camera="detailCamera"
+      @close="detailCamera = null"
+    />
   </div>
 </template>
 
@@ -327,6 +353,28 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown));
   transform: translateX(-50%);
   /* above the popup, which may reach the bottom edge */
   z-index: 2;
+}
+
+/* The detailed view's button, in the box's top right corner, above the popup like the switch */
+.model3d-detail {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  min-height: 33px;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--gray-color);
+  color: var(--text-color);
+  font-family: 'Plumb', sans-serif;
+  font-size: 16px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.model3d-detail:hover {
+  color: #0f172a;
 }
 
 /* The dot on a point: purple, pulsing; out of sight it is invisible and lets the clicks through. */
@@ -430,12 +478,14 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown));
   "ru": {
     "withCase": "С корпусом",
     "withoutCase": "Без корпуса",
-    "close": "Закрыть"
+    "close": "Закрыть",
+    "detailed": "Подробный вид"
   },
   "en": {
     "withCase": "With case",
     "withoutCase": "Without case",
-    "close": "Close"
+    "close": "Close",
+    "detailed": "Detailed view"
   }
 }
 </i18n>
