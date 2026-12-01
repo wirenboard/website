@@ -13,6 +13,8 @@ keywords: "RS-232 extension module for Wiren Board 6…8"
 ::product
 #description
 
+**The module has been discontinued. Recommended replacement [WBE2-I-RS232-ISO](/en/contents/product/WBE2-I-RS232-ISO/).**
+
 Installed in the extension module connector in the controller enclosure. This module is compatible with Wiren Board 6 and 7.
 
 
