@@ -30,6 +30,13 @@ category: industrial_dispatching_monitoring
 - Управление вентилятором обдува стекол.
 - Передача на верхний уровень температуры наружного воздуха и атмосферного давления.
 
+:gallery{
+    :data='[
+        ["total_station_shelter_climate_control/1.jpg", "Схема проведения измерений"],
+        ["total_station_shelter_climate_control/2.jpg", "План расположения оборудования"]
+    ]'
+}
+
 ## Технические решения
 
 ### Архитектура системы
@@ -46,11 +53,11 @@ category: industrial_dispatching_monitoring
 
 :gallery{
     :data='[
-        ["total_station_shelter_climate_control/1.jpg", "Слева — укрытие в цеху, справа — тахеометр на колонне"],
-        ["total_station_shelter_climate_control/2.jpg", "Наружный блок кондиционера в защитной клетке"],
-        ["total_station_shelter_climate_control/3.jpg", "Под потолком — внутренний блок кондиционера, у пола — конвектор"],
-        ["total_station_shelter_climate_control/4.jpg", "Wiren Board 8 и релейный модуль WB-MRWL3 в щите"],
-        ["total_station_shelter_climate_control/5.jpg", "Датчик наружной температуры внутри экрана Стивенсона"]
+        ["total_station_shelter_climate_control/3.jpg", "Слева — укрытие в цеху, справа — тахеометр на колонне"],
+        ["total_station_shelter_climate_control/4.jpg", "Наружный блок кондиционера в защитной клетке"],
+        ["total_station_shelter_climate_control/5.jpg", "Под потолком — внутренний блок кондиционера, у пола — конвектор"],
+        ["total_station_shelter_climate_control/6.jpg", "Wiren Board 8 и релейный модуль WB-MRWL3 в щите"],
+        ["total_station_shelter_climate_control/7.jpg", "Датчик наружной температуры внутри экрана Стивенсона"]
     ]'
 }
 
