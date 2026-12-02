@@ -62,25 +62,19 @@ category: apartments_automation
 
 В ночном режиме датчик движения WB-MSW v.4 у кровати включает подсветку на пути в санузел, чтобы не будить светом спящего. Через 15 минут без движения подсветка гаснет.
 
+### Шторы
+
+Шторы оснащены Zigbee-моторами A-OK AM68. Сцена «Доброе утро» открывает шторы, включает свет в нежилых зонах и подсветку столешницы, а «Спокойной ночи» гасит свет и закрывает их.
+
 :gallery{
     :data='[
         ["apartment_lighting_without_switches/3.jpg", "Треки и подсветка столешницы на кухне"],
         ["apartment_lighting_without_switches/4.jpg", "Умная люстра"],
         ["apartment_lighting_without_switches/5.jpg", "Сценарий ночной подсветки в Sprut.hub"],
-        ["apartment_lighting_without_switches/6.jpg", "WB-MSW v.4 под прикроватной тумбой"]
+        ["apartment_lighting_without_switches/6.jpg", "WB-MSW v.4 под прикроватной тумбой"],
+        ["apartment_lighting_without_switches/7.jpg", "Мотор шторы A-OK AM68"]
     ]'
 }
-
-### Шторы
-
-:photo{
-    src="apartment_lighting_without_switches/7.jpg"
-    caption="Мотор шторы A-OK AM68"
-    width="400"
-    float="right"
-}
-
-Шторы оснащены Zigbee-моторами A-OK AM68. Сцена «Доброе утро» открывает шторы, включает свет в нежилых зонах и подсветку столешницы, а «Спокойной ночи» гасит свет и закрывает их.
 
 ### Обогрев
 
@@ -110,18 +104,18 @@ category: apartments_automation
 
 ### Домофон и замок
 
-:photo{
-    src="apartment_lighting_without_switches/12.jpg"
-    caption="Замок Aqara D100 и видеозвонок Aqara G4"
-    width="400"
-    float="right"
-}
-
 Подъездный домофон подключен через мини-контроллер Swiitch Domofon v.2, который связан с Wiren Board по Wi-Fi.
 
 По команде встретить курьера Алиса включает режим однократного открытия: первый же звонок открывает дверь подъезда и сбрасывает команду. Если звонка нет, команда сбрасывается через час. Тот же режим включается, когда к дому подходит кто-то из жильцов: Apple Home замечает это по геопозиции смартфона.
 
 Замок Aqara D100 на двери квартиры открывается отпечатком пальца или с Apple Watch.
+
+:gallery{
+    :data='[
+        ["apartment_lighting_without_switches/12.jpg", "Замок Aqara D100 и видеозвонок Aqara G4"],
+        ["apartment_lighting_without_switches/13.jpg", "Механизм замка"]
+    ]'
+}
 
 ::related-materials
 - [Зачем в квартире выключатели? Как я автоматизировал свою студию](https://habr.com/ru/companies/wirenboard/articles/1112330/)
