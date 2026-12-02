@@ -104,14 +104,14 @@ category: agriculture_automation
 
 ### Защита от ветра
 
-:photo{
-    src="strawberry_greenhouse_ventilation_automation/13.jpg"
-    caption="Метеостанция на торце тепличного блока"
-    width="400"
-    float="right"
-}
-
 Сильный порыв может порвать пленку. Поэтому, если метеостанция фиксирует ветер от 15 м/с, контроллер прерывает проветривание и закрывает шторы на час. Новый сильный порыв запускает отсчет заново. Персонал может в любой момент отключить защиту и управлять шторами вручную.
+
+:gallery{
+    :data='[
+        ["strawberry_greenhouse_ventilation_automation/13.jpg", "Метеостанция на торце тепличного блока"],
+        ["strawberry_greenhouse_ventilation_automation/14.jpg", "Дверь щита шторы: режимы, кнопки, индикация"]
+    ]'
+}
 
 ::related-materials
 - [Теплицы на автопилоте: свет, шторы и вентиляция](https://habr.com/ru/companies/wirenboard/articles/1088824/)
