@@ -148,6 +148,7 @@ declare module 'h3' {
     wbOrder?: OrderPrefill;
     wbPricelist?: PricelistPrefill;
     wbOrders?: OrdersPrefill;
+    wbOrderInfo?: OrderInfoPrefill;
   }
 }
 
@@ -320,6 +321,117 @@ export interface UserOrdersResponse {
     pageCount: number;
     totalCount: number;
   };
+}
+
+export interface UserOrderItemOption {
+  name: string;
+  value: string;
+}
+
+export interface UserOrderItem {
+  slug: string;
+  name: string;
+  shortDesc: string;
+  sku: string | null;
+  image: string | null;
+  options: UserOrderItemOption[];
+  discount: number;
+  priceModify: number;
+  price: number;
+  sum: number;
+  count: number;
+}
+
+export interface UserOrderPayment {
+  createdAt: number;
+  cost: number;
+  ofdLink: string | null;
+}
+
+export interface UserOrderShipment {
+  dateAt: number;
+  sum: number;
+  items: { name: string; count: number }[];
+  cdekTrackingNumber: string | null;
+  cdekTrackingUrl: string | null;
+  manualTrackingNumber: string | null;
+  ofdLink: string | null;
+}
+
+export interface UserOrderCustomer {
+  fio: string;
+  email: string;
+  phone: string;
+  fullAddress: string;
+  comment: string | null;
+  org: {
+    name: string;
+    address: string;
+    inn: string;
+    kpp: string;
+    bankname: string;
+    rsch: string;
+    ksch: string;
+    bik: string;
+  } | null;
+}
+
+export interface UserOrderDelivery {
+  typeText: string;
+  isPickup: boolean;
+  pickupPageUrl: string;
+  trackNumber: string | null;
+  trackingUrl: string | null;
+  estimatedWeight: number;
+  deliveryAmount: number;
+}
+
+/**
+ * /user/orders/{id-or-hash} — страница "Заказ №…" (pages/user/orders/[id].vue), Vue-замена
+ * order/info/<id> и, для hash вместо числового id, order/info/?hash=…. Состав —
+ * OrderInfoApiData::build() в бэкенде.
+ *
+ * customer — персональные данные покупателя; их отдают, только когда текущий пользователь и есть
+ * владелец заказа (Order::isOwner() на бэкенде) — для доступа по hash это не всегда так. null
+ * вместе с isGuest различает, что показать вместо этого блока: "войдите, чтобы увидеть" или
+ * "у вас нет доступа".
+ */
+export interface UserOrderInfo {
+  id: number;
+  created: number;
+  language: string;
+  rate: number;
+  sum: number;
+  status: number;
+  payStatus: number;
+  paymentsRemain: number;
+  paymentsTotal: number;
+  isOverpayment: boolean;
+  canPayByCard: boolean;
+  payUrl: string | null;
+  reserve: { at: number; expiresInText: string | null } | null;
+  paymentDateAt: number | null;
+  leadTimeDays: number;
+  showFulfillmentPlan: boolean;
+  whatPreventsShipping: { sku: string; shortage: number; pendingText: string }[] | null;
+  isGuest: boolean;
+  customer: UserOrderCustomer | null;
+  payments: UserOrderPayment[];
+  shipments: UserOrderShipment[];
+  delivery: UserOrderDelivery;
+  items: UserOrderItem[];
+}
+
+/**
+ * X-WB-OrderInfo: то, что страница "Заказ №…" иначе запрашивала бы при SSR у PHP
+ * (/ng/api/v1/user/orders/{id-or-hash}), собранное PHP заранее и переданное вместе с запросом
+ * (server/middleware/order-info-prefill.ts, composables/useOrderInfoPrefill.ts). id — тот же
+ * параметр, числовой id заказа или его hash, строкой в обоих случаях.
+ */
+export interface OrderInfoPrefill {
+  locale: string;
+  id: string;
+  data: UserOrderInfo;
 }
 
 export interface Destination {

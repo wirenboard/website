@@ -7,7 +7,7 @@ withDefaults(defineProps<{
   type?: 'button' | 'submit';
   variant: 'primary' | 'secondary';
   outlined: boolean;
-  size?: 'default' | 'large';
+  size?: 'small' | 'default' | 'large';
   isLoading?: boolean;
 }>(), {
   size: 'default',
@@ -23,6 +23,7 @@ withDefaults(defineProps<{
     :type="type"
     class="wb-button"
     :class="{
+      'wb-button-s': size === 'small',
       'wb-button-m': size === 'default',
       'wb-button-l': size === 'large',
       'wb-button-primary': variant === 'primary',
@@ -89,6 +90,13 @@ withDefaults(defineProps<{
 
 .wb-button-secondary.wb-button-outlined {
   background: transparent;
+}
+
+.wb-button-s {
+  min-height: 24px;
+  font-size: 14px;
+  line-height: 20px;
+  padding: 4px 12px;
 }
 
 .wb-button-m {
