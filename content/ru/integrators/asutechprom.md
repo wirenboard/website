@@ -1,7 +1,7 @@
 ---
 district: [moscow]
 tags: [automation, real_estate, retail]
-coordinates: [55.6971593, 37.6225112]
+coordinates: [55.7505, 37.6175]
 title: АСУ Техпром
 logo: asutechprom/asutechprom.webp
 phone: 74993944066
