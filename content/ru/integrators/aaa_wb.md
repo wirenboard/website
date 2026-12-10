@@ -6,7 +6,6 @@ logo: aaa_wb/aaa_wb.webp
 phone: 375444614020
 website: https://aaa-wb.by
 email: info@aaa-wb.by
-priority: 1
 ---
 
 Агентство Аккуратной Автоматизации — команда в Беларуси, которая делает промышленную и домашнюю автоматизацию на базе Wiren Board.
