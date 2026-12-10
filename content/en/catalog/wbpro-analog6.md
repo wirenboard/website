@@ -3,7 +3,8 @@ article: "WBPRO-ANALOG6"
 cover: "wbpro-analog6/cover.png"
 catalogCover: "wbpro-analog6/catalog-cover.png"
 images: [
-  ["wbpro-analog6/cover.png"]
+  ["wbpro-analog6/cover.png"],
+  ["wbpro-analog6/wbpro-analog6-side2.png"]
 ]
 meta: "WBPRO-ANALOG6"
 keywords: "WBPRO-ANALOG6"
