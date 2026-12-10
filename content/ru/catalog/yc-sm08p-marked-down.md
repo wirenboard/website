@@ -35,6 +35,20 @@ Ethernet с PoE упрощает монтаж панели и позволяет
 
 Сделано в Китае.
 
+::product-section{title="Примеры дефектов"}
+Ниже — примеры дефектов, которые встречаются на уценённых панелях. На конкретной панели может быть один или несколько схожих дефектов в разных вариациях: их вид, размер и расположение могут отличаться от показанных на фото.
+
+:gallery{
+    :maxColumns="4"
+    :data='[
+        ["yc-sm08p-marked-down/yc-sm08p-marked-down-defect-1.jpg", "Точечный дефект на экране"],
+        ["yc-sm08p-marked-down/yc-sm08p-marked-down-defect-2.jpg", "Точечный дефект на экране"],
+        ["yc-sm08p-marked-down/yc-sm08p-marked-down-defect-3.jpg", "Царапины на краю"],
+        ["yc-sm08p-marked-down/yc-sm08p-marked-down-defect-4.jpg", "Точечный дефект на экране"]
+    ]'
+}
+::
+
 
 #info
 
