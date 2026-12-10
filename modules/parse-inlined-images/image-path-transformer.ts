@@ -16,11 +16,40 @@ export default defineTransformer({
   }
 });
 
+function toCatalogPath(src: string, lang: string) {
+  return src.startsWith('/img') ? src : `${lang}/catalog/${src}`;
+}
+
+// Gallery photos come as a JSON string: [["src", "caption"], ...].
+// Leave anything that is not in that shape untouched instead of failing the content parse.
+function rewriteGalleryData(data: string, lang: string) {
+  let photos: unknown;
+  try {
+    photos = JSON.parse(data);
+  } catch {
+    return data;
+  }
+
+  if (!Array.isArray(photos)) {
+    return data;
+  }
+
+  return JSON.stringify(photos.map((photo) => (
+    Array.isArray(photo) && typeof photo[0] === 'string'
+      ? [toCatalogPath(photo[0], lang), ...photo.slice(1)]
+      : photo
+  )));
+}
+
 function parse(node: MarkdownNode, lang: string) {
   if (Array.isArray(node.children)) {
     for (const child of node.children) {
-      if ((child.tag === 'photo' || child.tag === 'img') && child.props?.src && !child.props.src.startsWith('/img')) {
-        child.props.src = `${lang}/catalog/${child.props.src}`;
+      if ((child.tag === 'photo' || child.tag === 'img') && child.props?.src) {
+        child.props.src = toCatalogPath(child.props.src, lang);
+      }
+
+      if (child.tag === 'gallery' && typeof child.props?.[':data'] === 'string') {
+        child.props[':data'] = rewriteGalleryData(child.props[':data'], lang);
       }
 
       parse(child, lang);
