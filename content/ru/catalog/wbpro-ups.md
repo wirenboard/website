@@ -3,7 +3,8 @@ article: "WBPRO-UPS"
 cover: "wbpro-ups/cover.png"
 catalogCover: "wbpro-ups/catalog-cover.png"
 images: [
-  ["wbpro-ups/cover.png"]
+  ["wbpro-ups/cover.png"],
+  ["wbpro-ups/wbpro-ups-side2.png"]
 ]
 meta: "ИБП с встроенными аккумуляторами на Din-рейку"
 keywords: "ИБП с встроенными аккумуляторами на Din-рейку"
