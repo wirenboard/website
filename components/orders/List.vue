@@ -48,7 +48,7 @@ const columns = computed<TableColumn[]>(() => [
   { sortAttr: 'sum_search', label: t('fieldSum'), class: 'orders-col-sum' },
 ]);
 
-const orderInfoUrl = (id: number) => `/${locale.value}/order/info/${id}/`;
+const orderInfoUrl = (id: number) => `/${locale.value}/user/orders/${id}/`;
 
 // Calling t() directly inside a <template #slotName> that Table renders via <slot> throws
 // "$setup.t is not a function" — the local-scope i18n macro's injected t isn't reachable from
