@@ -1,5 +1,5 @@
 import { gunzipSync } from 'node:zlib';
-import type { OrderPrefill } from '~/common/types';
+import type { OrderPrefill } from '#shared/types';
 import { isValidInternalApiKey } from '../utils/internalApiKey';
 
 /**

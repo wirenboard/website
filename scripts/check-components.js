@@ -5,7 +5,7 @@ import fs from 'fs-extra';
 import ts from 'typescript';
 
 const contentDir = 'content';
-const componentsDir = 'components';
+const componentsDir = 'app/components';
 const mdcRegex = /^\s*:{1,3}([A-Za-z0-9-]+)(?:\{([^}]*)\})?/gm;
 const projectRoot = process.cwd();
 
@@ -140,8 +140,12 @@ async function parseTypeFile(filePath) {
 }
 
 function resolveImportPath(modulePath, baseDir) {
+  // Nuxt aliases: ~ is app/, #shared is shared/.
   if (modulePath.startsWith('~/')) {
-    return path.resolve(projectRoot, modulePath.replace(/^~\//, '')) + '.ts';
+    return path.resolve(projectRoot, 'app', modulePath.replace(/^~\//, '')) + '.ts';
+  }
+  if (modulePath.startsWith('#shared/')) {
+    return path.resolve(projectRoot, 'shared', modulePath.replace(/^#shared\//, '')) + '.ts';
   }
   if (modulePath.startsWith('.')) {
     return path.resolve(baseDir, modulePath) + '.ts';

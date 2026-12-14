@@ -1,5 +1,5 @@
 import { gunzipSync } from 'node:zlib';
-import type { OrderInfoPrefill } from '~/common/types';
+import type { OrderInfoPrefill } from '#shared/types';
 import { isValidInternalApiKey } from '../utils/internalApiKey';
 
 const isObject = (value: unknown): value is Record<string, any> => typeof value === 'object' && value !== null;

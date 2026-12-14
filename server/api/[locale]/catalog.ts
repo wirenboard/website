@@ -1,6 +1,6 @@
 import { toHtml } from 'hast-util-to-html';
 import { toHast } from 'mdast-util-to-hast';
-import { isMinimarkTree, minimarkToMdc, type MinimarkNode } from '~~/common/minimark';
+import { isMinimarkTree, minimarkToMdc, type MinimarkNode } from '#shared/minimark';
 
 export default defineEventHandler(async (event) => {
   const locale = getRouterParam(event, 'locale');

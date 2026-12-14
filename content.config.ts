@@ -1,5 +1,5 @@
 import { defineCollection, defineContentConfig, z } from '@nuxt/content';
-import { CONTENT_SECTIONS } from './common/content-sections';
+import { CONTENT_SECTIONS } from './shared/content-sections';
 
 // Frontmatter fields outside the schema are kept as parsed from YAML in the JSON column `meta`;
 // composables/localizedData.ts lifts them to the top of the document, where Nuxt Content 2 had

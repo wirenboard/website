@@ -1,5 +1,5 @@
 import { defineTransformer } from '@nuxt/content';
-import { isMinimarkTree, walkMinimark } from '../../common/minimark';
+import { isMinimarkTree, walkMinimark } from '../../shared/minimark';
 
 // Runs at build time on every parsed markdown file (content.build.transformers in nuxt.config.ts).
 export default defineTransformer({
