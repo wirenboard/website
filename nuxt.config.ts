@@ -138,7 +138,7 @@ export default defineNuxtConfig({
     },
     // Every PrimeVue component used in this site is explicitly imported ('primevue/...'), so
     // none of it needs PrimeVue's own auto-import — which otherwise silently wins over any of
-    // our own components sharing a name with a PrimeVue one (e.g. components/Badge.vue vs
+    // our own components sharing a name with a PrimeVue one (e.g. app/components/Badge.vue vs
     // PrimeVue's own Badge — components.exclude alone doesn't help, @primevue/auto-import-resolver
     // ignores it). v-tooltip (the only directive this site uses) still gets registered — the
     // module's own generated plugin registers directives by hand whenever autoImport is off.

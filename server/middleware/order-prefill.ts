@@ -8,7 +8,7 @@ import { isValidInternalApiKey } from '../utils/internalApiKey';
  * обратно у того же PHP, который в это время ждёт ответа Nuxt. Формат: base64 от gzip от JSON
  * (в prefill-info входит список стран, без сжатия заголовок не влезал бы в лимит Node вместе с
  * куками). Состав — ExternalContentController::orderPrefillHeaders() / OrderPagePrefill в PHP.
- * Читается в composables/useOrderPrefill.ts.
+ * Читается в app/composables/useOrderPrefill.ts.
  *
  * Части orderInfo, payments и deliveryOptions проверяются независимо: отсутствующая или невалидная
  * часть отбрасывается, и страница запрашивает именно её у API как обычно, остальные используются.

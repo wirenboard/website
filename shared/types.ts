@@ -62,7 +62,7 @@ export interface ProductPrefill {
 /**
  * X-WB-Order: всё, что страница оформления заказа запрашивала бы при SSR у PHP
  * (/order/prefill-info/, /order/payments/, /order/delivery/), собранное PHP заранее и переданное
- * вместе с запросом (server/middleware/order-prefill.ts, composables/useOrderPrefill.ts).
+ * вместе с запросом (server/middleware/order-prefill.ts, app/composables/useOrderPrefill.ts).
  * params/query — с какими параметрами собраны payments и deliveryOptions: подсказка годится,
  * только если страница стартует с них же.
  * Любая часть может отсутствовать (PHP её не прислал или middleware отбросил как невалидную) —
@@ -249,7 +249,7 @@ export interface BasketPricing {
 /**
  * basketData как его шлёт бэкенд: новые поля BasketPricing плюс старые *Rub (всегда рубли), которые
  * бэкенд оставляет на переходный период. Если новых полей нет (PHP ещё не выкачен или откачен), фронт
- * берёт старые и считает валюту рублями — см. normalizePricing в pages/contents/order.vue.
+ * берёт старые и считает валюту рублями — см. normalizePricing в app/pages/contents/order.vue.
  * TODO: убрать *Rub и Partial, когда бэкенд с новыми полями подтверждённо выкачен везде.
  */
 export interface BasketPricingResponse extends Partial<BasketPricing> {
@@ -379,7 +379,7 @@ export interface UserOrderDelivery {
 }
 
 /**
- * /user/orders/{id-or-hash} — страница "Заказ №…" (pages/user/orders/[id].vue), Vue-замена
+ * /user/orders/{id-or-hash} — страница "Заказ №…" (app/pages/user/orders/[id].vue), Vue-замена
  * order/info/<id> и, для hash вместо числового id, order/info/?hash=…. Состав —
  * OrderInfoApiData::build() в бэкенде.
  *
@@ -417,7 +417,7 @@ export interface UserOrderInfo {
 /**
  * X-WB-OrderInfo: то, что страница "Заказ №…" иначе запрашивала бы при SSR у PHP
  * (/ng/api/v1/user/orders/{id-or-hash}), собранное PHP заранее и переданное вместе с запросом
- * (server/middleware/order-info-prefill.ts, composables/useOrderInfoPrefill.ts). id — тот же
+ * (server/middleware/order-info-prefill.ts, app/composables/useOrderInfoPrefill.ts). id — тот же
  * параметр, числовой id заказа или его hash, строкой в обоих случаях.
  */
 export interface OrderInfoPrefill {
