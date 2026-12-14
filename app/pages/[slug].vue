@@ -17,6 +17,7 @@ useContentHead(data);
 </script>
 
 <template>
+  <PageHeading v-if="data" :title="data.title" />
   <ContentRenderer v-if="data" :value="data" />
   <div class="page-clearFix"></div>
 </template>

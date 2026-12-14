@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 const projectRoot = dirname(fileURLToPath(import.meta.url));
 const contentAssetsPublicDir = join(projectRoot, 'node_modules', 'nuxt-content-assets', 'cache', 'public');
 const projectPublicDir = fileURLToPath(new URL('./public', import.meta.url));
+// Absolute address of the site: canonical, og:url, og:image, hreflang, sitemap, robots, JSON-LD.
+const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'https://wirenboard.com';
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -31,6 +33,12 @@ export default defineNuxtConfig({
       dadataKey: process.env.NUXT_PUBLIC_DADATA_KEY,
       yaMapKey: process.env.NUXT_PUBLIC_YA_MAP_KEY,
       cartoApiKey: process.env.NUXT_PUBLIC_CARTO_API_KEY,
+      siteUrl,
+      // Site-wide counters (app/plugins/analytics.client.ts), on the production site only:
+      // test stands set NUXT_SITE_ENV=staging (app/composables/useCountersEnabled.ts).
+      // An empty value turns a counter off.
+      yandexMetrikaId: process.env.NUXT_PUBLIC_YANDEX_METRIKA_ID ?? '48377798',
+      googleAnalyticsId: process.env.NUXT_PUBLIC_GOOGLE_ANALYTICS_ID ?? 'G-Y5X08XRTT3',
     },
   },
   devtools: { enabled: false },
@@ -48,7 +56,38 @@ export default defineNuxtConfig({
     'nuxt-svgo',
     '@nuxtjs/leaflet',
     '@primevue/nuxt-module',
+    // Nuxt SEO (nuxtseo.com): robots.txt and page robots rules, sitemap.xml, JSON-LD.
+    '@nuxtjs/robots',
+    '@nuxtjs/sitemap',
+    'nuxt-schema-org',
   ],
+  // Site config shared by the SEO modules. Pages are indexable, and the counters run, on the
+  // production site only: a production build unless NUXT_SITE_ENV is set to something else
+  // (test stands: NUXT_SITE_ENV=staging). Dev servers answer robots.txt with "Disallow: /".
+  site: {
+    url: siteUrl,
+    name: 'Wiren Board',
+    defaultLocale: 'ru',
+  },
+  robots: {
+    disallow: [
+      // personal account pages, behind a login anyway
+      '/ru/user/',
+      '/en/user/',
+      // backend API proxied through the site
+      '/ru/ng/',
+      '/en/ng/',
+      '/api/',
+    ],
+  },
+  sitemap: {
+    // Pages, their locales and hreflang links come from content/ by the rules of the routes
+    // (server/routes/_sitemap/urls.ts): not every page has a translation, and the routes of
+    // app/pages are templates of content documents, not pages by themselves.
+    sources: ['/_sitemap/urls'],
+    excludeAppSources: true,
+    autoI18n: false,
+  },
   ignore: [
     // nuxt-content-assets fills its own layer's public/ru and public/en with thousands of content
     // images on every dev start. Watching them is useless, and on Windows @nuxt/kit 4.7's watcher
@@ -73,7 +112,11 @@ export default defineNuxtConfig({
   i18n: {
     locales: ['ru', 'en'],
     defaultLocale: 'ru',
-    strategy: 'prefix_and_default',
+    // Every page has the locale in its address (/ru/…, /en/…): one address per page. Other forms
+    // (no locale, a trailing slash, old site paths) and the root are redirected by
+    // server/middleware/0.canonical-url.ts, which also picks the locale for / from the browser.
+    strategy: 'prefix',
+    detectBrowserLanguage: false,
     vueI18n: './i18n.config.ts',
   },
   app: {
@@ -163,6 +206,13 @@ export default defineNuxtConfig({
       },
       '/ru/ng/api/**': { proxy: `${process.env.NUXT_API_URL}/ru/ng/api/**` },
       '/en/ng/api/**': { proxy: `${process.env.NUXT_API_URL}/en/ng/api/**` },
+      // service pages: out of search results (and out of sitemap.xml)
+      '/ru/order': { robots: false },
+      '/en/order': { robots: false },
+      '/ru/login': { robots: false },
+      '/en/login': { robots: false },
+      '/ru/user/**': { robots: false },
+      '/en/user/**': { robots: false },
     },
     devProxy: {
       '/api': {

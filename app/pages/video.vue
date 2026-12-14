@@ -7,14 +7,15 @@ import type { Video } from '#shared/types';
 const { t, locale } = useI18n();
 const route = useRoute();
 
-useHead({
+usePageSeo({
   title: t('title'),
+  description: t('description'),
 });
 
 const filter = ref(Object.keys(FilterTypeParams).at(0));
 const filterDate = ref(Object.keys(FilterDateParams).at(0));
 
-const { data } = await useAsyncData('video', () => queryLocalizedSection('video', locale.value, { partials: true }));
+const { data } = await useAsyncData(`video:${locale.value}`, () => queryLocalizedSection('video', locale.value, { partials: true }));
 
 defineOptions({
   name: 'Video',
@@ -31,6 +32,7 @@ const flattenedCategories = computed(() => flattenCategories(videoCategories, lo
 </script>
 
 <template>
+  <PageHeading :title="t('title')" />
   <div class="video page-content" id="video">
     <div v-if="filter === FilterTypeKeys.ByCategory">
       <template v-for="(category, i) in flattenedCategories" :key="category.name">
@@ -117,10 +119,12 @@ h3.video-title {
 <i18n>
 {
   "ru": {
-    "title": "Видео"
+    "title": "Видео",
+    "description": "Видео о контроллерах и устройствах Wiren Board: обзоры, инструкции и примеры использования."
   },
   "en": {
-    "title": "Video"
+    "title": "Video",
+    "description": "Videos about Wiren Board controllers and devices: reviews, how-tos and use cases."
   }
 }
 </i18n>

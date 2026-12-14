@@ -6,13 +6,14 @@ const { data } = await useLocalizedData('jobs');
 useContentHead(data);
 
 // Open vacancies: the partials in content/<locale>/jobs/_includes with `actual: true`.
-const { data: vacancies } = await useAsyncData('jobs:vacancies', async () => {
+const { data: vacancies } = await useAsyncData(`jobs:vacancies:${locale.value}`, async () => {
   const docs = await queryLocalizedSection('jobs', locale.value, { partials: true });
   return docs.filter((doc) => isPartialContent(doc) && doc.actual === true);
 });
 </script>
 
 <template>
+  <PageHeading v-if="data" :title="data.title" />
   <ContentRenderer v-if="data" :value="data" />
 
   <template v-if="vacancies?.length">

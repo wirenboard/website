@@ -249,7 +249,7 @@ export interface BasketPricing {
 /**
  * basketData как его шлёт бэкенд: новые поля BasketPricing плюс старые *Rub (всегда рубли), которые
  * бэкенд оставляет на переходный период. Если новых полей нет (PHP ещё не выкачен или откачен), фронт
- * берёт старые и считает валюту рублями — см. normalizePricing в app/pages/contents/order.vue.
+ * берёт старые и считает валюту рублями — см. normalizePricing в app/pages/order.vue.
  * TODO: убрать *Rub и Partial, когда бэкенд с новыми полями подтверждённо выкачен везде.
  */
 export interface BasketPricingResponse extends Partial<BasketPricing> {

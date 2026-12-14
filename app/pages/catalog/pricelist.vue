@@ -3,8 +3,9 @@ import type { Pricelist } from '#shared/types';
 
 const { t, locale } = useI18n();
 
-useHead({
+usePageSeo({
   title: t('title'),
+  description: t('description'),
 });
 
 const pricelistPrefill = usePricelistPrefill();
@@ -25,6 +26,7 @@ defineOptions({
 </script>
 
 <template>
+  <PageHeading :title="t('title')" />
   <div class="pricelist">
     <div v-for="category in pricelist.categories" :key="category.name" class="pricelist-category">
       <h3 class="pricelist-categoryTitle">{{ category.name }}</h3>
@@ -166,6 +168,7 @@ defineOptions({
 {
   "ru": {
     "title": "Прайс-лист",
+    "description": "Актуальные розничные цены на контроллеры, модули расширения, датчики и другое оборудование Wiren Board с артикулами и опциями.",
     "fieldName": "Название",
     "fieldSku": "Артикул",
     "fieldPrice": "Цена",
@@ -176,6 +179,7 @@ defineOptions({
   },
   "en": {
     "title": "Price list",
+    "description": "Current retail prices for Wiren Board controllers, extension modules, sensors and other devices, with SKUs and options.",
     "fieldName": "Name",
     "fieldSku": "SKU",
     "fieldPrice": "Price",

@@ -6,6 +6,8 @@ const props = defineProps<{
   height?: number;
   float?: 'right' | 'left';
   cover?: string;
+  /** The video title: the alt of the cover. */
+  title?: string;
 }>();
 
 const src = computed(() => {
@@ -61,7 +63,7 @@ const width = Number.isInteger(props.width) ? `${(props.width || 500)}px` : prop
       :height="height || 280"
       :style="`${width ? `max-width: ${width || 500}px;` : ''}`"
       loading="lazy"
-      alt=""
+      :alt="title ?? ''"
     />
   </a>
 

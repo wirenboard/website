@@ -2,25 +2,25 @@
 import dayjs from 'dayjs';
 
 const { t } = useI18n();
-const { locale } = useI18n();
 const route = useRoute();
 const { data } = await useLocalizedData(`/solutions/${route.params.slug}`, { withoutUrl: true });
+
+if (!data.value) {
+  throw createError({
+    statusCode: 404,
+    statusMessage: `Page not found: ${route.path}`,
+  });
+}
 
 defineOptions({
   name: 'Solution'
 });
 
-useContentHead({
-  ...data.value,
-  head: {
-    meta: [
-      { name: 'wb-bc', content: `/${locale.value}/contents/solutions|${t('title')}` },
-    ]
-  }
-});
+useContentHead(data);
 </script>
 
 <template>
+  <PageHeading :title="data?.title ?? t('notFoundTitle')" :breadcrumbs="[{ label: t('title'), to: '/solutions' }]" />
   <article class="article page-content">
     <template v-if="data">
       <ContentRenderer :value="data" />
@@ -30,7 +30,6 @@ useContentHead({
     </template>
 
     <div v-else>
-      <h1>{{ t('notFoundTitle' ) }}</h1>
       <div>{{ t('notFoundDescription') }}</div>
     </div>
   </article>

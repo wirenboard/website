@@ -13,8 +13,8 @@ const { locale } = useI18n();
     <div class="related-materials-more">
       <div v-if="!hideTitle" class="related-materials-subtitle">{{ t('more') }}</div>
       <ul>
-        <li><NuxtLink :to="`/${locale}/contents/solutions/`">{{ t('solutions') }}</NuxtLink></li>
-        <li><NuxtLink :to="`/${locale}/contents/articles`">{{ t('articles') }}</NuxtLink></li>
+        <li><NuxtLink :to="`/${locale}/solutions`">{{ t('solutions') }}</NuxtLink></li>
+        <li><NuxtLink :to="`/${locale}/articles`">{{ t('articles') }}</NuxtLink></li>
       </ul>
     </div>
   </div>

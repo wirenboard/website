@@ -7,7 +7,7 @@ definePageMeta({ middleware: ['auth'] });
 
 const { t, locale } = useI18n();
 
-useHead({ title: t('title') });
+usePageSeo({ title: t('title'), noindex: true });
 
 const { filters, dateRange, page, pageSize, sortAttr, sortDesc, toggleSort, queryParams } = useOrdersFilters();
 
@@ -60,6 +60,7 @@ const orderInfoUrl = (id: number) => `/${locale.value}/user/orders/${id}/`;
 </script>
 
 <template>
+  <PageHeading :title="t('title')" />
   <div class="orders">
     <Alert v-if="actionMessage" :variant="actionMessage.type" class="orders-message">
       <i18n-t v-if="actionMessage.orderId" keypath="cancelSuccess">

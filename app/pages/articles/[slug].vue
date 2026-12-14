@@ -2,7 +2,6 @@
 import dayjs from 'dayjs';
 
 const { t } = useI18n();
-const { locale } = useI18n();
 const route = useRoute();
 const { data } = await useLocalizedData(`/articles/${route.params.slug}`, { withoutUrl: true });
 
@@ -17,17 +16,11 @@ defineOptions({
   name: 'Article',
 });
 
-useContentHead({
-  ...data.value,
-  head: {
-    meta: [
-      { name: 'wb-bc', content: `/${locale.value}/contents/articles|Статьи` },
-    ]
-  }
-});
+useContentHead(data);
 </script>
 
 <template>
+  <PageHeading :title="data?.title ?? t('notFoundTitle')" :breadcrumbs="[{ label: t('articles'), to: '/articles' }]" />
   <article class="article page-content">
     <template v-if="data">
       <ContentRenderer :value="data" />
@@ -38,7 +31,6 @@ useContentHead({
     </template>
 
     <div v-else>
-      <h1>{{ t('notFoundTitle' ) }}</h1>
       <div>{{ t('notFoundDescription') }}</div>
     </div>
   </article>
@@ -173,11 +165,13 @@ useContentHead({
 {
   "ru": {
     "team": "Команда Wiren Board",
+    "articles": "Статьи",
     "notFoundTitle": "Страница не найдена (#404)",
     "notFoundDescription": "Что-то пошло не так"
   },
   "en": {
     "team": "Wiren Board team",
+    "articles": "Articles",
     "notFoundTitle": "Page not found (#404)",
     "notFoundDescription": "Something went wrong"
   }

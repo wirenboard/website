@@ -5,12 +5,13 @@ import type { Video } from '#shared/types';
 const { t, locale } = useI18n();
 const route = useRoute();
 
-useHead({
+usePageSeo({
   title: t('title'),
+  description: t('description'),
 });
 
 const { data: description } = await useLocalizedData('pages/video-education');
-const { data } = await useAsyncData('video-education', () => queryLocalizedSection('video-education', locale.value, { partials: true }));
+const { data } = await useAsyncData(`video-education:${locale.value}`, () => queryLocalizedSection('video-education', locale.value, { partials: true }));
 
 defineOptions({
   name: 'VideoEducation',
@@ -25,6 +26,7 @@ if (!data.value?.length) {
 </script>
 
 <template>
+  <PageHeading :title="t('title')" />
   <div id="video-education" class="videoEducation">
     <ContentRenderer v-if="description" :value="description" />
 
@@ -43,10 +45,12 @@ if (!data.value?.length) {
 <i18n>
 {
   "ru": {
-    "title": "Обучающие видео"
+    "title": "Обучающие видео",
+    "description": "Обучающие видео по контроллерам Wiren Board: от устройства контроллера и веб-интерфейса до правил автоматизации и интеграций."
   },
   "en": {
-    "title": "Educational videos"
+    "title": "Educational videos",
+    "description": "Educational videos on Wiren Board controllers: from the hardware and web interface to automation rules and integrations."
   }
 }
 </i18n>

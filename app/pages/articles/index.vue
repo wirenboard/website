@@ -5,14 +5,15 @@ import { ArticleType, FilterDateParams, FilterTypeKeys, FilterTypeParams } from 
 const { t, locale } = useI18n();
 const route = useRoute();
 
-useHead({
+usePageSeo({
   title: t('title'),
+  description: t('description'),
 });
 
 const filter = ref(Object.keys(FilterTypeParams).at(0));
 const filterDate = ref(Object.keys(FilterDateParams).at(0));
 
-const { data } = await useAsyncData('articles', () => queryLocalizedSection('articles', locale.value));
+const { data } = await useAsyncData(`articles:${locale.value}`, () => queryLocalizedSection('articles', locale.value));
 
 if (!data.value?.length) {
   throw createError({
@@ -23,6 +24,7 @@ if (!data.value?.length) {
 </script>
 
 <template>
+  <PageHeading :title="t('title')" />
   <div class="articles page-content" id="articles">
     <div v-if="filter === FilterTypeKeys.ByCategory" class="articles-content">
       <template v-for="(category, i) in flattenCategories(categories, locale)" :key="category.name">
@@ -139,10 +141,12 @@ h3.articles-title {
 <i18n>
 {
   "ru": {
-    "title": "Статьи"
+    "title": "Статьи",
+    "description": "Статьи о проектировании, монтаже и программировании систем автоматизации на оборудовании Wiren Board: подбор оборудования, обучающие материалы, опыт пользователей."
   },
   "en": {
-    "title": "Articles"
+    "title": "Articles",
+    "description": "Articles on designing, installing and programming automation systems based on Wiren Board equipment."
   }
 }
 </i18n>

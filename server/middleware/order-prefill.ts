@@ -3,7 +3,7 @@ import type { OrderPrefill } from '#shared/types';
 import { isValidInternalApiKey } from '../utils/internalApiKey';
 
 /**
- * X-WB-Order — подсказка от PHP для страницы оформления заказа (/contents/order): всё, что страница
+ * X-WB-Order — подсказка от PHP для страницы оформления заказа (/order): всё, что страница
  * при SSR иначе запрашивала бы у /order/prefill-info/, /order/payments/ и /order/delivery/ —
  * обратно у того же PHP, который в это время ждёт ответа Nuxt. Формат: base64 от gzip от JSON
  * (в prefill-info входит список стран, без сжатия заголовок не влезал бы в лимит Node вместе с

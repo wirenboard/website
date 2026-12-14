@@ -1,8 +1,9 @@
 <script setup lang="ts">
 const { t, locale } = useI18n();
+const localePath = useLocalePath();
 const props = defineProps<{ data: string[]; }>();
 
-const { data } = await useAsyncData('product-solutions', () => queryCollection('solutions')
+const { data } = await useAsyncData(`product-solutions:${locale.value}:${props.data.join(',')}`, () => queryCollection('solutions')
   .where('path', 'IN', props.data.map(item => localizedContentPath(locale.value, `/solutions/${item}`)))
   .all()
   .then((rows) => sortByStem(rows.map(withFrontmatter))));
@@ -14,7 +15,7 @@ const { data } = await useAsyncData('product-solutions', () => queryCollection('
       <Article v-bind="article as any" v-for="article in data" :key="article.path" />
     </div>
 
-    <div class="productSolutions-other">{{ t('additionalInfo') }} <a href="/contents/solutions">{{ t('solutionsPage') }}</a>.</div>
+    <div class="productSolutions-other">{{ t('additionalInfo') }} <NuxtLink :to="localePath('/solutions')">{{ t('solutionsPage') }}</NuxtLink>.</div>
   </section>
 </template>
 

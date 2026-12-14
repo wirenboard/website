@@ -10,7 +10,7 @@ import 'swiper/css';
 
 const route = useRoute();
 const { t, locale } = useI18n();
-// Та же нормализация регистра, что и в pages/contents/product/[slug].vue: этот компонент
+// Та же нормализация регистра, что и в pages/product/[slug].vue: этот компонент
 // рендерится как тег <product> внутри тела markdown-страницы и независимо запрашивает тот
 // же контент по slug из URL, поэтому должен приводить его к нижнему регистру так же.
 const slug = String(route.params.slug).toLowerCase();
@@ -38,7 +38,7 @@ const getPriceWithCurrencyIcon = (price: number) => {
     <div class="product-promo">
       <div>
         <div class="product-subTitle">{{ product?.title }}</div>
-        <h1 class="product-title">{{ product?.name }}</h1>
+        <h1 class="product-title">{{ product?.name || data.article }}</h1>
         <div>{{ product?.sub_title }}</div>
       </div>
 
@@ -47,7 +47,7 @@ const getPriceWithCurrencyIcon = (price: number) => {
           v-if="data.cover"
           :src="data.cover"
           class="product-cover"
-          :alt="product?.title"
+          :alt="[product?.title, product?.name].filter(Boolean).join(' ') || data.article"
           width="552"
           sizes="xs:100vw sm:50vw lg:552px"
           format="webp"
@@ -271,7 +271,7 @@ const getPriceWithCurrencyIcon = (price: number) => {
   margin-bottom: 48px;
   z-index: 100;
   padding: 8px 0;
-  top: 0;
+  top: var(--app-bar-height);
 
   @media (max-width: 768px) {
     position: relative;

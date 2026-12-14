@@ -1,0 +1,72 @@
+import type { SitemapUrlInput } from '#sitemap/types';
+import type { ContentSection } from '#shared/content-sections';
+import {
+  DEFAULT_LOCALE,
+  documentPagePath,
+  indexedEverywherePages,
+  listPages,
+  sectionCollection,
+  SITE_LOCALES,
+  type SiteLocale,
+  splitLocale,
+} from '#shared/seo';
+
+// Pages of sitemap.xml (@nuxtjs/sitemap, the source in nuxt.config.ts), built from content/ by the
+// same rules as the routes (shared/seo.ts): a new document shows up here by itself. Pages with
+// `noindex: true` in their frontmatter, partials, includes, articles that only link elsewhere,
+// the order and account pages and the development home are left out. hreflang links join only
+// the versions that exist, as on the pages themselves (app.vue).
+
+const DOCUMENT_SECTIONS: ContentSection[] = ['pages', 'articles', 'solutions', 'catalog', 'jobs'];
+
+const lastmodOf = (date: unknown) => {
+  if (!date) return undefined;
+  const parsed = new Date(String(date));
+  return Number.isNaN(parsed.getTime()) ? undefined : parsed.toISOString().slice(0, 10);
+};
+
+export default defineSitemapEventHandler(async (event) => {
+  const pages = new Map<string, Map<SiteLocale, string | undefined>>();
+  const add = (path: string, locale: SiteLocale, lastmod?: string) => {
+    if (!pages.has(path)) pages.set(path, new Map());
+    pages.get(path)!.set(locale, lastmod);
+  };
+
+  // Documents that are pages by themselves.
+  for (const section of DOCUMENT_SECTIONS) {
+    const rows = await queryCollection(event, sectionCollection(section)).select('path', 'title', 'url', 'meta').all();
+    for (const row of rows as { path: string; title?: string; url?: string | null; meta?: Record<string, unknown> }[]) {
+      const { locale, path } = splitLocale(row.path);
+      if (!locale || row.meta?.noindex === true) continue;
+      const pagePath = documentPagePath(section, path, { title: row.title, url: row.url });
+      if (pagePath) add(pagePath, locale, lastmodOf(row.meta?.date));
+    }
+  }
+
+  // Lists of a section, in the locales where the section has documents.
+  for (const { path, section } of listPages()) {
+    const rows = await queryCollection(event, sectionCollection(section)).select('path').all();
+    for (const locale of SITE_LOCALES) {
+      if (rows.some((row: { path: string }) => row.path.startsWith(`/${locale}/${section}/`))) add(path, locale);
+    }
+  }
+
+  for (const path of indexedEverywherePages) {
+    for (const locale of SITE_LOCALES) add(path, locale);
+  }
+
+  return [...pages.entries()].flatMap(([path, locales]) => {
+    // x-default is the Russian version, as in the pages' own links
+    const alternatives = locales.size > 1
+      ? [
+          ...[...locales.keys()].map((code) => ({ hreflang: code, href: `/${code}${path}` })),
+          { hreflang: 'x-default', href: `/${DEFAULT_LOCALE}${path}` },
+        ]
+      : undefined;
+    return [...locales.entries()].map(([locale, lastmod]): SitemapUrlInput => ({
+      loc: `/${locale}${path}`,
+      ...(lastmod ? { lastmod } : {}),
+      ...(alternatives ? { alternatives } : {}),
+    }));
+  });
+});

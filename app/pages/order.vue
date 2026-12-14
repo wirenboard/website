@@ -12,9 +12,7 @@ import {
 
 const { t, locale } = useI18n();
 
-useHead({
-  title: t('title'),
-});
+usePageSeo({ title: t('title'), noindex: true });
 
 // При SSR всё, что нужно странице, PHP уже передал в заголовке X-WB-Order (useOrderPrefill):
 // иначе этот запрос и два следующих (payments, delivery) шли бы из Nuxt обратно в тот же PHP,
@@ -104,6 +102,7 @@ const { submitPending, orderError, orderErrorKind, fieldErrors, makeOrder } = aw
 </script>
 
 <template>
+  <PageHeading :title="t('title')" />
   <p v-if="orderInfo!.basketData.cost === 0" class="order-empty">{{ t('emptyCart') }}</p>
   <form v-else ref="formRef" class="order" @submit.prevent="makeOrder">
     <div class="order-layout">
@@ -252,7 +251,7 @@ fieldset.order-sectionCard {
   z-index: 10;
   margin-top: 14px;
   position: sticky;
-  top: 88px;
+  top: calc(var(--app-bar-height) + 16px);
 }
 
 .order-checkoutCard .order-error {

@@ -26,7 +26,7 @@ const change = ({ value }) => {
   overflow: hidden;
 }
 
-[data-pc-name="pcbutton"] {
+[data-pc-name="pctogglebutton"] {
   font-family: 'Plumb', sans-serif;
   border-radius: 1px;
   white-space: nowrap;
@@ -45,16 +45,16 @@ const change = ({ value }) => {
   border: 0;
 }
 
-[data-pc-name="pcbutton"]:hover {
+[data-pc-name="pctogglebutton"]:hover {
   color: #0f172a;
 }
 
-[data-pc-name="pcbutton"][data-p-checked="true"] {
+[data-pc-name="pctogglebutton"][data-p-checked="true"] {
   z-index: 1;
   color: #0f172a;
 }
 
-[data-pc-name="pcbutton"][data-p-checked="true"]::before {
+[data-pc-name="pctogglebutton"][data-p-checked="true"]::before {
   content: "";
   background: #fff;
   z-index: -1;

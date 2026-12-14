@@ -8,8 +8,9 @@ const district = ref();
 const tag = ref();
 const visibleItems = ref<string[]>([]);
 
-useHead({
-  title: `${t('title')} — Wiren Board`,
+usePageSeo({
+  title: t('title'),
+  description: t('description'),
 });
 
 const mapCenter = computed(() => {
@@ -19,7 +20,7 @@ const mapCenter = computed(() => {
 });
 
 const { data: allData } = await useAsyncData(
-  'all_integrators',
+  `all_integrators:${locale.value}`,
   async () => sortLikeContent2(await queryLocalizedSection('integrators', locale.value, { partials: true }), ['title', 'priority']),
   { watch: [locale] },
 );
@@ -51,6 +52,7 @@ watch(data, (val) => {
 </script>
 
 <template>
+  <PageHeading :title="t('title')" />
   <Map
     :items="data"
     :center="mapCenter"
@@ -119,12 +121,14 @@ watch(data, (val) => {
 {
   "ru": {
     "title": "Компании-интеграторы",
+    "description": "Компании-интеграторы, которые проектируют и внедряют системы автоматизации на оборудовании Wiren Board, — на карте по регионам и с контактами.",
     "chooseArea": "Регион",
     "tags": "Профиль организации",
     "empty": "В данной области пока нет компаний-интеграторов"
   },
   "en": {
     "title": "Integrators",
+    "description": "Integrators that design and deploy automation systems based on Wiren Board equipment, on a map by region, with contacts.",
     "chooseArea": "Region",
     "tags": "Category",
     "empty": "There are no integrators in this area yet"

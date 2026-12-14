@@ -74,7 +74,7 @@ const model = defineModel();
   outline-offset: 3px;
 }
 
-[data-pc-section="label"] {
+[data-pc-name="select"] [data-pc-section="label"] {
   display: block;
   white-space: nowrap;
   overflow: hidden;
@@ -167,7 +167,7 @@ const model = defineModel();
   z-index: 1;
 }
 
-[data-pc-section="label"] {
+[data-pc-name="select"] [data-pc-section="label"] {
   color: #000;
   font-size: 16px;
 }
