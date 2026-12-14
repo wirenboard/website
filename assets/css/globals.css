@@ -1,3 +1,9 @@
+/* PrimeVue up to 4.0 injected this rule even in unstyled mode, and the layout came to rely on it
+   (main's max-width includes its padding, for one). Newer PrimeVue no longer injects it. */
+* {
+  box-sizing: border-box;
+}
+
 main {
   font-size: 18px;
   line-height: 1.5;
