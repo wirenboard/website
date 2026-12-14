@@ -84,7 +84,7 @@ video: [
 
 ::product-section{title="Безопасный режим"}
 :photo{
-  src="wb-mao4/wb-mao4-4.jpg"
+  src="wb-mao4/wb-mao4-4.png"
   width="500px"
   float="right"
 }

@@ -73,7 +73,7 @@ Scenes allow you to flexibly control lighting without using a controller. Thanks
 
 ::product-section{title="Safe Mode"}
 :photo{
-  src="wb-mao4/wb-mao4-4.jpg"
+  src="wb-mao4/wb-mao4-4.png"
   width="500px"
   float="right"
 }
