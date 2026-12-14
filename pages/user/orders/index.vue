@@ -56,7 +56,7 @@ const confirmCancelOrder = async () => {
     : { type: 'error', text: t('cancelError') };
 };
 
-const orderInfoUrl = (id: number) => `/${locale.value}/order/info/${id}/`;
+const orderInfoUrl = (id: number) => `/${locale.value}/user/orders/${id}/`;
 </script>
 
 <template>
