@@ -1,0 +1,70 @@
+diff --git a/dist/module.mjs b/dist/module.mjs
+index d338a5b231c9e6188357a5b19e47043c35f647cd..584e04d8634517cdbd3d761bf55c426d03c5c374 100644
+--- a/dist/module.mjs
++++ b/dist/module.mjs
+@@ -272,10 +272,28 @@ function makeAssetIndex(publicPath, srcset) {
+     }
+   };
+ }
++function readImageSize(path) {
++  const head = Buffer.alloc(512 * 1024);
++  const fd = Fs.openSync(path, "r");
++  let length;
++  try {
++    length = Fs.readSync(fd, head, 0, head.length, 0);
++  } finally {
++    Fs.closeSync(fd);
++  }
++  try {
++    return imageSize(head.subarray(0, length));
++  } catch {
++    return imageSize(Fs.readFileSync(path));
++  }
++}
+ function getImageSize(path) {
+   if (isImage(path)) {
+     try {
+-      const { width, height } = imageSize(Fs.readFileSync(path));
++      // Patched (wirenboard-website): read the head of the file, not all of it. Every image is
++      // measured on each start; reading gigabytes of content images whole took minutes.
++      // Falls back to the whole file when the head is not enough.
++      const { width, height } = readImageSize(path);
+       return { width, height };
+     } catch {
+       warn(`Could not read image "${path}"`);
+diff --git a/dist/runtime/utils/fs.js b/dist/runtime/utils/fs.js
+index 7ff6ddb901616106a30d296e15a884f4e12b2845..3f7f1e48015dd072ad4ab889204fc6a2100a5635 100644
+--- a/dist/runtime/utils/fs.js
++++ b/dist/runtime/utils/fs.js
+@@ -16,7 +16,15 @@ export async function writeBlob(path, data) {
+ }
+ export function copyFile(src, trg) {
+   createFolder(Path.dirname(trg));
+-  Fs.copyFileSync(src, trg);
++  // Patched (wirenboard-website): hard-link instead of copying. The module empties its cache and
++  // "copies" every asset on each start; for gigabytes of content images that took minutes.
++  // Falls back to a copy where a link cannot be made (another volume).
++  Fs.rmSync(trg, { force: true });
++  try {
++    Fs.linkSync(src, trg);
++  } catch {
++    Fs.copyFileSync(src, trg);
++  }
+ }
+ export function removeFile(src) {
+   Fs.rmSync(src, { force: true });
+diff --git a/dist/runtime/utils/path.js b/dist/runtime/utils/path.js
+index d833cd1d723336e2f8d7cb179a456b395d852240..e7095e633d7945bb190e3135576f3d0d18d58b1b 100644
+--- a/dist/runtime/utils/path.js
++++ b/dist/runtime/utils/path.js
+@@ -8,7 +8,9 @@ export function removeQuery(path) {
+   return path.replace(/\?.*$/, "");
+ }
+ export function removeOrdering(path) {
+-  return path.split("/").map((segment) => segment.replace(/^\d+\./, "")).join("/");
++  // Patched (wirenboard-website): strip "1." only when a "name.ext" is left, so that assets named
++  // by number (1.jpg, 10.jpeg) keep their names instead of all becoming "jpg" / "jpeg".
++  return path.split("/").map((segment) => segment.replace(/^\d+\.(?=[^.]+\.)/, "")).join("/");
+ }
+ export function getExt(path) {
+   return Path.extname(removeQuery(path)).substring(1);

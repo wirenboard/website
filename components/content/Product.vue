@@ -14,7 +14,7 @@ const { t, locale } = useI18n();
 // рендерится как тег <product> внутри тела markdown-страницы и независимо запрашивает тот
 // же контент по slug из URL, поэтому должен приводить его к нижнему регистру так же.
 const slug = String(route.params.slug).toLowerCase();
-const { data } = await useLocalizedData(`/catalog/${slug}`, false, {});
+const { data } = await useLocalizedData(`/catalog/${slug}`);
 const { data: product } = await useProduct(data.value.article);
 
 const invTotal = computed(() => {
@@ -83,7 +83,7 @@ const getPriceWithCurrencyIcon = (price: number) => {
         <p v-if="product?.discontinued" class="product-discontinued">
           {{ t('discontinued') }} — <a href="https://wirenboard.com/ru/pages/contacts/" class="product-contactLink">{{ t('contactUs') }}</a>.
         </p>
-        <ContentSlot v-if="$slots.description" :use="$slots.description" />
+        <slot name="description" />
       </div>
 
       <aside class="product-orderInfo" v-if="!product?.discontinued">
@@ -130,7 +130,7 @@ const getPriceWithCurrencyIcon = (price: number) => {
     </div>
 
     <div class="product-section">
-      <ContentSlot :use="$slots.info" unwrap="p" />
+      <slot name="info" mdc-unwrap="p" />
     </div>
 
     <div class="product-section" id="useCases" v-if="data?.use_cases?.length">

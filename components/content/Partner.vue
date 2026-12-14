@@ -6,6 +6,10 @@ import InstagramIcon from '~/assets/icons/instagram.svg';
 import MailIcon from '~/assets/icons/mail.svg';
 import { districts } from '~/common/districts';
 
+// Pages bind a whole content document (v-bind="doc"); keep its other fields (id, stem, body…)
+// out of the DOM.
+defineOptions({ inheritAttrs: false });
+
 defineProps<{ title: string; logo: string; phone?: number | number[]; website?: string; email?: string; note?: string; district: string[]; }>();
 
 const { t, locale } = useI18n();

@@ -14,10 +14,10 @@ const showHiddenContent = () => {
     <div class="spoiler-summary" @click="showHiddenContent">
       <ArrowDownIcon v-if="isVisible" class="spoiler-icon" />
       <ArrowRightIcon v-else class="spoiler-icon" />
-      <ContentSlot :use="$slots.summary" />
+      <slot name="summary" />
     </div>
     <div v-show="isVisible">
-      <ContentSlot :use="$slots.content" />
+      <slot name="content" />
     </div>
   </div>
 </template>

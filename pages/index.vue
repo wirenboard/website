@@ -1,3 +1,10 @@
+<script lang="ts" setup>
+// content/index.md: the content navigator for local development.
+const { data } = await useAsyncData('content:home', () => queryCollection('home').path('/').first());
+
+useContentHead(data);
+</script>
+
 <template>
-  <ContentDoc />
+  <ContentRenderer v-if="data" :value="data" />
 </template>

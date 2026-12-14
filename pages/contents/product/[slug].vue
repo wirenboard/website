@@ -5,7 +5,7 @@ const route = useRoute();
 // Контентные файлы лежат с slug в нижнем регистре; артикулы в ссылках (в т.ч. старых/внешних)
 // бывают в исходном регистре (WB-MCM8) — приводим перед точным поиском по пути.
 const slug = String(route.params.slug).toLowerCase();
-const { data } = await useLocalizedData(`/catalog/${slug}`, false, {});
+const { data } = await useLocalizedData(`/catalog/${slug}`);
 
 if (!data.value) {
   throw createError({
@@ -31,7 +31,7 @@ useContentHead({
   head: {
     meta: [
       { name: 'name', content: data.value.name },
-      { name: 'description', content: data.value.meta },
+      { name: 'description', content: data.value.metaDescription },
       { name: 'keywords', content: data.value.keywords },
       { name: 'wb-hide-heading', content: 'true' },
     ]
@@ -40,8 +40,6 @@ useContentHead({
 </script>
 
 <template>
-  <ContentRenderer>
-    <ContentRendererMarkdown :value="data" />
-  </ContentRenderer>
+  <ContentRenderer v-if="data" :value="data" />
   <ScrollTopButton />
 </template>

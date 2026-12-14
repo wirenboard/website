@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import type { QueryBuilderParams } from '@nuxt/content';
 import { categories } from '~/common/solution_categories';
 import { ArticleType, FilterDateParams, FilterTypeKeys, FilterTypeParams } from '~/common/constants';
 
@@ -13,8 +12,7 @@ useHead({
 const filter = ref(Object.keys(FilterTypeParams).at(0));
 const filterDate = ref(Object.keys(FilterDateParams).at(0));
 
-const query: QueryBuilderParams = { path: '/solutions', where: [{ _locale: locale.value }] }
-const { data } = await useAsyncData('solutions', () => queryContent(query.path).where({ _locale: locale.value, _partial: { $ne: true } }).find());
+const { data } = await useAsyncData('solutions', () => queryLocalizedSection('solutions', locale.value));
 
 if (!data.value?.length) {
   throw createError({
@@ -42,7 +40,7 @@ if (!data.value?.length) {
         </h2>
 
         <div class="solutions-list" v-if="data!.filter((item) => item.category === category.name).length">
-          <Article v-bind="article as any" v-for="article in getFilteredByCategory(data, category)" :key="article._path" />
+          <Article v-bind="article as any" v-for="article in getFilteredByCategory(data, category)" :key="article.path" />
         </div>
 
         <hr v-if="category.type !== ArticleType.WithSubCategories && i !== flattenCategories(categories, locale).length - 1" class="solutions-separator" />
@@ -51,7 +49,7 @@ if (!data.value?.length) {
 
     <div v-else class="solutions-content">
       <div class="solutions-list">
-        <Article v-bind="article as any" v-for="article in getFilteredByDate(data, filterDate)" :key="article._path" />
+        <Article v-bind="article as any" v-for="article in getFilteredByDate(data, filterDate)" :key="article.path" />
       </div>
     </div>
 

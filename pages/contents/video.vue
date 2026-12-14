@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import type { QueryBuilderParams } from '@nuxt/content';
 import { videoCategories } from '~/common/video_categories';
 import { ArticleType, FilterDateParams, FilterTypeKeys, FilterTypeParams } from '~/common/constants';
 import VideoGallery from '~/components/content/VideoGallery.vue';
@@ -15,8 +14,7 @@ useHead({
 const filter = ref(Object.keys(FilterTypeParams).at(0));
 const filterDate = ref(Object.keys(FilterDateParams).at(0));
 
-const query: QueryBuilderParams = { path: '/video', where: [{ _locale: locale.value }] };
-const { data } = await useAsyncData('video', () => queryContent(query.path).where({ _locale: locale.value }).find());
+const { data } = await useAsyncData('video', () => queryLocalizedSection('video', locale.value, { partials: true }));
 
 defineOptions({
   name: 'Video',

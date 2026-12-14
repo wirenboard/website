@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import type { ParsedContent } from '@nuxt/content';
 import { slug } from 'github-slugger';
+import type { ContentDocument } from '~/composables/localizedData';
 import MarkerIcon from '~/assets/icons/marker.svg';
 
 const config = useRuntimeConfig();
-const props = defineProps<{ items: ParsedContent[] | null, center: number[], zoom: number }>();
+const props = defineProps<{ items: ContentDocument[] | null, center: number[], zoom: number }>();
 const emit = defineEmits(['visibleItemsChange']);
 
 const map = ref();
@@ -29,11 +29,11 @@ const onMapMove = (ev: any) => {
       if(Array.isArray(marker.coordinates[0])) {
         marker.coordinates.forEach((item: number[]) => {
           if (bounds.contains(item)) {
-            visibleMarkers.push(marker._id);
+            visibleMarkers.push(marker.id);
           }
         })
       } else if (bounds.contains(marker.coordinates)) {
-        visibleMarkers.push(marker._id);
+        visibleMarkers.push(marker.id);
       }
     });
 
@@ -52,7 +52,7 @@ const onMapMove = (ev: any) => {
       @move="onMapMove"
       @ready="(target: any) => onMapMove({ target })"
     >
-      <template v-for="item in items" :key="item._id">
+      <template v-for="item in items" :key="item.id">
         <template v-if="Array.isArray(item.coordinates[0])" v-for="(markerCoordinates, key) in item.coordinates" :key="key">
           <LMarker
             :lat-lng="markerCoordinates"

@@ -1,12 +1,17 @@
 <script setup lang="ts">
 import dayjs from 'dayjs';
 import 'dayjs/locale/ru';
-import type { Article as ArticleParams } from '~/common/types';
 
-const props = defineProps<ArticleParams>();
+// Pages bind a whole content document (v-bind="doc"); keep its other fields (id, stem, body…)
+// out of the DOM.
+defineOptions({ inheritAttrs: false });
+
+// Inline rather than the imported Article type: the SFC compiler cannot read imported types in
+// Nuxt 4's dev server ("No fs option provided to `compileScript`").
+const props = defineProps<{ path: string; title: string; cover: string; url?: string; date: string; }>();
 const route = useRoute();
 const { locale } = useI18n();
-const to = props.url || `${route.path}${route.path.at(-1) === '/' ? '' : '/'}${props._path?.split('/').at(-1)}`;
+const to = props.url || `${route.path}${route.path.at(-1) === '/' ? '' : '/'}${props.path?.split('/').at(-1)}`;
 </script>
 
 <template>

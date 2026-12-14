@@ -1,29 +1,24 @@
 <script lang="ts" setup>
-import type { QueryBuilderParams } from '@nuxt/content';
-
 const { t, locale } = useI18n();
 
 useHead({
   title: `${t('title')} — Wiren Board`,
 });
 
-const query: QueryBuilderParams = { path: '/partners', where: [{ _locale: locale.value }], sort: [{ title: 1 }, { priority: 1 }] }
+const { data: list } = await useAsyncData('partners', async () =>
+  sortLikeContent2(await queryLocalizedSection('partners', locale.value, { partials: true }), ['title', 'priority']));
 </script>
 
 <template>
-  <ContentList :query="query">
-    <template #default="{ list }">
-      <div class="partners">
-        <template v-for="(partner, i) in list" :key="partner._path">
-          <Partner v-bind="partner as any">
-            <ContentRendererMarkdown :value="partner" />
-          </Partner>
+  <div v-if="list?.length" class="partners">
+    <template v-for="(partner, i) in list" :key="partner.path">
+      <Partner v-bind="partner as any">
+        <ContentRenderer :value="partner" />
+      </Partner>
 
-          <hr class="partners-separator" v-if="i !== list.length - 1" />
-        </template>
-      </div>
+      <hr class="partners-separator" v-if="i !== list.length - 1" />
     </template>
-  </ContentList>
+  </div>
 </template>
 
 <style>

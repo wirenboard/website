@@ -1,31 +1,26 @@
 <script lang="ts" setup>
-import type { MarkdownRoot, QueryBuilderParams } from '@nuxt/content';
-
 const { t, locale } = useI18n();
 
 const { data } = await useLocalizedData('jobs');
 
 useContentHead(data);
 
-const query: QueryBuilderParams = { path: '/jobs/_includes', where: [{ actual: true, _locale: locale.value }] }
+// Open vacancies: the partials in content/<locale>/jobs/_includes with `actual: true`.
+const { data: vacancies } = await useAsyncData('jobs:vacancies', async () => {
+  const docs = await queryLocalizedSection('jobs', locale.value, { partials: true });
+  return docs.filter((doc) => isPartialContent(doc) && doc.actual === true);
+});
 </script>
 
 <template>
-  <ContentRenderer>
-    <ContentRendererMarkdown :value="data" />
-  </ContentRenderer>
+  <ContentRenderer v-if="data" :value="data" />
 
-  <ContentList :query="query">
-    <template #default="{ list }">
-      <div v-for="article in list" :key="article._path">
-        <ContentRendererMarkdown :value="article.body as MarkdownRoot" v-if="article._partial" />
-      </div>
-    </template>
-
-    <template #not-found>
-      <p>{{t('noVacancies')}}</p>
-    </template>
-  </ContentList>
+  <template v-if="vacancies?.length">
+    <div v-for="article in vacancies" :key="article.path">
+      <ContentRenderer :value="article" />
+    </div>
+  </template>
+  <p v-else>{{ t('noVacancies') }}</p>
 </template>
 
 <i18n>

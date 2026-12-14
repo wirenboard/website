@@ -1,6 +1,5 @@
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import ParseInlinedImages from './modules/parse-inlined-images/parse-inlined-images';
 
 const projectRoot = dirname(fileURLToPath(import.meta.url));
 const contentAssetsPublicDir = join(projectRoot, 'node_modules', 'nuxt-content-assets', 'cache', 'public');
@@ -11,6 +10,12 @@ export default defineNuxtConfig({
   ssr: true,
   experimental: {
     payloadExtraction: false,
+    defaults: {
+      // Nuxt 4 makes useAsyncData's data a shallowRef by default. Keep the Nuxt 3 deep reactivity:
+      // nobody has yet checked that no page (the order form above all) changes nested fields of
+      // fetched data and expects the view to follow.
+      useAsyncData: { deep: true },
+    },
   },
   runtimeConfig: {
     apiUrl: process.env.NUXT_API_URL,
@@ -35,22 +40,35 @@ export default defineNuxtConfig({
     '~/assets/css/fonts.css',
   ],
   modules: [
-    ParseInlinedImages,
+    // nuxt-content-assets must come before @nuxt/content, see its README.
+    'nuxt-content-assets',
     '@nuxt/content',
     '@nuxt/image',
     '@nuxtjs/i18n',
-    'nuxt-content-assets',
     'nuxt-svgo',
     '@nuxtjs/leaflet',
     '@primevue/nuxt-module',
   ],
-  extends: [
-    'node_modules/nuxt-content-assets/cache',
+  ignore: [
+    // nuxt-content-assets fills its own layer's public/ru and public/en with thousands of content
+    // images on every dev start. Watching them is useless, and on Windows @nuxt/kit 4.7's watcher
+    // throws on their change events ("Cannot mix BigInt and other types"), restarting Nuxt.
+    // The patterns are relative to each layer's root; the project's public/ has no ru/ or en/.
+    'public/ru/**',
+    'public/en/**',
   ],
   content: {
-    locales: ['ru', 'en'],
-    defaultLocale: 'ru',
-    ignores: ['jpeg', 'jpg', 'JPG', 'png', 'webp', 'avif'],
+    build: {
+      transformers: [
+        '~~/modules/content-transformers/rename-meta',
+        '~~/modules/parse-inlined-images/image-path-transformer',
+      ],
+    },
+    experimental: {
+      // node:sqlite of the Node.js runtime instead of the native better-sqlite3 addon: the
+      // server bundle is built once and shipped in a multi-arch image (Dockerfile).
+      sqliteConnector: 'native',
+    },
   },
   i18n: {
     locales: ['ru', 'en'],

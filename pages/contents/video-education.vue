@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import type { QueryBuilderParams } from '@nuxt/content';
 import VideoGallery from '~/components/content/VideoGallery.vue';
 import type { Video } from '~/common/types';
 
@@ -10,9 +9,8 @@ useHead({
   title: t('title'),
 });
 
-const query: QueryBuilderParams = { path: '/video-education', where: [{ _locale: locale.value }] };
 const { data: description } = await useLocalizedData('pages/video-education');
-const { data } = await useAsyncData('video', () => queryContent(query.path).where({ _locale: locale.value }).find());
+const { data } = await useAsyncData('video-education', () => queryLocalizedSection('video-education', locale.value, { partials: true }));
 
 defineOptions({
   name: 'VideoEducation',
@@ -28,9 +26,7 @@ if (!data.value?.length) {
 
 <template>
   <div id="video-education" class="videoEducation">
-    <ContentRenderer>
-      <ContentRendererMarkdown :value="description" />
-    </ContentRenderer>
+    <ContentRenderer v-if="description" :value="description" />
 
     <VideoGallery :data="data?.map(video => [video.url, video.title, video.cover, video.chapters]) as Video[]" view="list" />
   </div>

@@ -8,7 +8,7 @@ const { locale } = useI18n();
   <div class="related-materials">
     <div class="related-materials-title">{{ t('title') }}</div>
     <div class="related-materials-content">
-      <ContentSlot :use="$slots.default" />
+      <slot name="default" />
     </div>
     <div class="related-materials-more">
       <div v-if="!hideTitle" class="related-materials-subtitle">{{ t('more') }}</div>

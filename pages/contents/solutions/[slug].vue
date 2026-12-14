@@ -4,7 +4,7 @@ import dayjs from 'dayjs';
 const { t } = useI18n();
 const { locale } = useI18n();
 const route = useRoute();
-const { data } = await useLocalizedData(`/solutions/${route.params.slug}`, false, { url: { $exists: false } });
+const { data } = await useLocalizedData(`/solutions/${route.params.slug}`, { withoutUrl: true });
 
 defineOptions({
   name: 'Solution'
@@ -22,12 +22,12 @@ useContentHead({
 
 <template>
   <article class="article page-content">
-    <ContentRenderer v-if="data">
-      <ContentRendererMarkdown :value="data" />
+    <template v-if="data">
+      <ContentRenderer :value="data" />
       <i class="article-author">
         <time :datetime="dayjs(data.date).format('d.MM.YYYY')">{{ dayjs(data.date).format('D.MM.YYYY') }}</time>
       </i>
-    </ContentRenderer>
+    </template>
 
     <div v-else>
       <h1>{{ t('notFoundTitle' ) }}</h1>

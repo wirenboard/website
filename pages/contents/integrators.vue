@@ -18,30 +18,16 @@ const mapCenter = computed(() => {
     : locale.value === 'ru' ? [55, 45] : [50, 52]
 });
 
-const query = computed(() => ({
-  path: '/integrators',
-  where: [
-    {
-    district: { $contains: district.value },
-    tags: { $contains: tag.value },
-    _locale: locale.value
-  }
-  ],
-  sort: [
-    { title: 1 },
-    { priority: 1 },
-  ]
-}));
-
-const { data } = await useAsyncData(
-  'integrators',
-  () => queryContent(query.value.path).where(query.value.where[0]).find(),
-  { watch: [district, tag, locale] }
-);
 const { data: allData } = await useAsyncData(
   'all_integrators',
-  () => queryContent(query.value.path).where({ _locale: locale.value }).find()
+  async () => sortLikeContent2(await queryLocalizedSection('integrators', locale.value, { partials: true }), ['title', 'priority']),
+  { watch: [locale] },
 );
+
+// Filtered here rather than by a new query: a query in the browser downloads the whole collection.
+const data = computed(() => allData.value?.filter((item) =>
+  (!district.value || item.district?.includes(district.value))
+  && (!tag.value || item.tags?.includes(tag.value))) ?? null);
 
 const actualDistricts = computed(() => {
   const districtsInList = [...new Set(data.value?.map((item) => item.district).flat())];
@@ -59,7 +45,7 @@ const onChangeMapItems = (items: string[]) => {
 
 watch(data, (val) => {
   if (val) {
-    visibleItems.value = val.map(i => i._id);
+    visibleItems.value = val.map(i => i.id);
   }
 }, { immediate: true });
 </script>
@@ -93,25 +79,21 @@ watch(data, (val) => {
   />
 
   <div class="partners">
-    <ContentList :query="query">
-      <template #default="{ list }">
-        <template v-for="(partner, i) in list.filter(item => visibleItems.includes(item._id))" :key="partner._path">
-          <Partner v-bind="partner as any">
-            <ContentRendererMarkdown :value="partner" />
-          </Partner>
+    <template v-if="data?.length">
+      <template v-for="(partner, i) in data.filter(item => visibleItems.includes(item.id))" :key="partner.path">
+        <Partner v-bind="partner as any">
+          <ContentRenderer :value="partner" />
+        </Partner>
 
-          <hr class="partners-separator" v-if="i !== list.length - 1" />
-        </template>
-        <div v-if="!list.filter(item => visibleItems.includes(item._id)).length">
-          {{ t('empty') }}
-        </div>
+        <hr class="partners-separator" v-if="i !== data.length - 1" />
       </template>
-      <template #not-found>
-        <div>
-          {{ t('empty') }}
-        </div>
-      </template>
-    </ContentList>
+      <div v-if="!data.filter(item => visibleItems.includes(item.id)).length">
+        {{ t('empty') }}
+      </div>
+    </template>
+    <div v-else>
+      {{ t('empty') }}
+    </div>
   </div>
 </template>
 

@@ -1,29 +1,30 @@
 <script setup lang="ts">
+import { isMinimarkTree, walkMinimark, type MinimarkElement } from '~/common/minimark';
+
 const props = defineProps<{ path: string; withSeparator?: string; }>();
 const { locale } = useI18n();
 
-const { data } = await useAsyncData(props.path, () => queryContent(props.path).where({ _locale: locale.value }).findOne());
+const { data } = await useLocalizedData(props.path);
 
-const includePath = data.value!._path?.substring(0, data.value!._path.lastIndexOf('/'));
+// Directory of the included document inside the locale: /catalog/includes
+const docPath = data.value!.path.replace(/^\/[^/]+/, '');
+const includePath = docPath.substring(0, docPath.lastIndexOf('/'));
 
 // includes can contain images and it's url is incorrect, because photo component didn't know about include
-const updateImagePath = (obj: any) => {
-  if (obj.tag === 'photo') {
-    const src = obj.props.src.replace(/^(?:[^/]+\/)?(?:catalog|articles|integrators|jobs|partners|solutions|video)\//, '');
+const updateImagePath = ([tag, attrs]: MinimarkElement) => {
+  if (tag === 'photo') {
+    const src = attrs.src.replace(/^(?:[^/]+\/)?(?:catalog|articles|integrators|jobs|partners|solutions|video)\//, '');
 
     // check is it contains included path to prevent reassign url on rehydration
-    if (!obj.props.src.includes(includePath)) {
-      obj.props.src = `${locale.value}${includePath}/${src}`;
+    if (!attrs.src.includes(includePath)) {
+      attrs.src = `${locale.value}${includePath}/${src}`;
     }
-  }
-  if (obj.children && obj.children.length) {
-    obj.children.forEach((child: any) => {
-      updateImagePath(child);
-    })
   }
 };
 
-updateImagePath(data.value?.body);
+if (isMinimarkTree(data.value?.body)) {
+  walkMinimark(data.value.body.value, updateImagePath);
+}
 </script>
 
 <template>

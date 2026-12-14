@@ -2,18 +2,16 @@
 const { t, locale } = useI18n();
 const props = defineProps<{ data: string[]; }>();
 
-const query = { path: '/solutions', where: [{ _locale: locale.value }, { _path: { $in: props.data.map(item => `/solutions/${item}`) } }] };
-
-const { data } = await useAsyncData('solutions', () => queryContent(query.path)
-  .where({ _path: { $in: props.data.map(item => `/solutions/${item}`) } })
-  .where({ _locale: locale.value })
-  .find());
+const { data } = await useAsyncData('product-solutions', () => queryCollection('solutions')
+  .where('path', 'IN', props.data.map(item => localizedContentPath(locale.value, `/solutions/${item}`)))
+  .all()
+  .then((rows) => sortByStem(rows.map(withFrontmatter))));
 </script>
 
 <template>
   <section class="productSolutions">
     <div class="productSolutions-list">
-      <Article v-bind="article as any" v-for="article in data" :key="article._path" />
+      <Article v-bind="article as any" v-for="article in data" :key="article.path" />
     </div>
 
     <div class="productSolutions-other">{{ t('additionalInfo') }} <a href="/contents/solutions">{{ t('solutionsPage') }}</a>.</div>

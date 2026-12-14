@@ -1,23 +1,29 @@
-import { serverQueryContent } from '#content/server';
 import { toHtml } from 'hast-util-to-html';
 import { toHast } from 'mdast-util-to-hast';
+import { isMinimarkTree, minimarkToMdc, type MinimarkNode } from '~~/common/minimark';
 
 export default defineEventHandler(async (event) => {
   const locale = getRouterParam(event, 'locale');
 
-  const products = await serverQueryContent(event)
-    .where({ _path: { $contains: 'catalog' }, _locale: locale })
-    .find();
+  // Frontmatter fields are in `meta` (content.config.ts).
+  const products = (await queryCollection(event, 'catalog')
+    .where('path', 'LIKE', `/${locale}/catalog/%`)
+    .all())
+    .map(({ meta, ...rest }) => ({ ...meta, ...rest }));
 
-  return products.reduce((acc: any, product) => {
-    const node = product.body?.children?.[0]?.children?.find(
-      (item: any) => item?.props && Object.hasOwn(item.props, 'v-slot:description')
-    );
+  return products.reduce((acc: any, product: any) => {
+    // The page body is one ::product block; its #description slot is a <template v-slot:description>.
+    const productBlock = isMinimarkTree(product.body) ? product.body.value[0] : undefined;
+    const descriptionNode = Array.isArray(productBlock)
+      ? (productBlock.slice(2) as MinimarkNode[]).find(
+        (item) => Array.isArray(item) && item[1] && Object.hasOwn(item[1], 'v-slot:description'),
+      )
+      : undefined;
 
-    if (!node) return acc;
+    if (!descriptionNode) return acc;
 
     // @ts-ignore
-    const hast = toHast(product.body.children[0].children.find(item => Object.hasOwn(item.props, 'v-slot:description')), {
+    const hast = toHast(minimarkToMdc(descriptionNode), {
       unknownHandler(state, node) {
         return {
           type: 'element',

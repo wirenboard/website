@@ -1,19 +1,29 @@
-import { defineTransformer } from '@nuxt/content/transformers';
-import type { ParsedContent, MarkdownNode } from '@nuxt/content';
+import { defineTransformer } from '@nuxt/content';
+import { isMinimarkTree, walkMinimark } from '../../common/minimark';
 
+// Runs at build time on every parsed markdown file (content.build.transformers in nuxt.config.ts).
 export default defineTransformer({
   name: 'image-path-transformer',
   extensions: ['.md'],
-  transform(content: ParsedContent) {
-    const match = content._id.match(/^content:(\w+):catalog/);
+  transform(content) {
+    // id: <collection>/<locale>/catalog/<file>.md
+    const match = String(content.id).match(/^[^/]+\/(\w+)\/catalog\//);
     const lang = match?.[1];
 
-    if (lang && content.body) {
-      parse(content.body, lang);
+    if (lang && isMinimarkTree(content.body)) {
+      walkMinimark(content.body.value, ([tag, props]) => {
+        if ((tag === 'photo' || tag === 'img') && props?.src) {
+          props.src = toCatalogPath(props.src, lang);
+        }
+
+        if (tag === 'gallery' && typeof props?.[':data'] === 'string') {
+          props[':data'] = rewriteGalleryData(props[':data'], lang);
+        }
+      });
     }
 
     return content;
-  }
+  },
 });
 
 function toCatalogPath(src: string, lang: string) {
@@ -39,20 +49,4 @@ function rewriteGalleryData(data: string, lang: string) {
       ? [toCatalogPath(photo[0], lang), ...photo.slice(1)]
       : photo
   )));
-}
-
-function parse(node: MarkdownNode, lang: string) {
-  if (Array.isArray(node.children)) {
-    for (const child of node.children) {
-      if ((child.tag === 'photo' || child.tag === 'img') && child.props?.src) {
-        child.props.src = toCatalogPath(child.props.src, lang);
-      }
-
-      if (child.tag === 'gallery' && typeof child.props?.[':data'] === 'string') {
-        child.props[':data'] = rewriteGalleryData(child.props[':data'], lang);
-      }
-
-      parse(child, lang);
-    }
-  }
 }

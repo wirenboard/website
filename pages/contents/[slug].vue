@@ -13,13 +13,11 @@ defineOptions({
   name: 'Page',
 });
 
-useContentHead(data.value);
+useContentHead(data);
 </script>
 
 <template>
-  <ContentRenderer>
-    <ContentRendererMarkdown :value="data" />
-  </ContentRenderer>
+  <ContentRenderer v-if="data" :value="data" />
   <div class="page-clearFix"></div>
 </template>
 

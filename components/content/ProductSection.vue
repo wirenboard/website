@@ -5,7 +5,7 @@ defineProps<{ title: string; }>();
 <template>
   <section class="productSection">
     <h3 class="productSection-title">{{ title }}</h3>
-    <ContentSlot :use="$slots.default" />
+    <slot name="default" />
     <div class="productSection-clear" />
   </section>
 </template>

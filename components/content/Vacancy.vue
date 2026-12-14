@@ -7,17 +7,17 @@ const { t } = useI18n();
     <summary class="vacancy-summary">
       <header class="vacancy-heading">
         <h3 class="vacancy-title">
-          <ContentSlot :use="$slots.title" unwrap="p" />
+          <slot name="title" mdc-unwrap="p" />
         </h3>
 
         <span class="vacancy-salary">
-          <ContentSlot :use="$slots.salary" unwrap="p" />
+          <slot name="salary" mdc-unwrap="p" />
         </span>
       </header>
 
       <template v-if="$slots.description">
         <div class="vacancy-description">
-          <ContentSlot :use="$slots.description" unwrap="p" />
+          <slot name="description" mdc-unwrap="p" />
         </div>
       </template>
     </summary>
@@ -26,28 +26,28 @@ const { t } = useI18n();
       <template v-if="$slots.goals">
         <strong>{{t('goals')}}</strong>
         <ul>
-          <ContentSlot :use="$slots.goals" unwrap="ul"  />
+          <slot name="goals" mdc-unwrap="ul" />
         </ul>
       </template>
 
       <template v-if="$slots.requirements">
         <strong>{{t('requirements')}}</strong>
         <ul>
-          <ContentSlot :use="$slots.requirements" unwrap="ul" />
+          <slot name="requirements" mdc-unwrap="ul" />
         </ul>
       </template>
 
       <template v-if="$slots.advantage">
         <strong>{{t('advantage')}}</strong>
         <ul>
-          <ContentSlot :use="$slots.advantage" unwrap="ul" />
+          <slot name="advantage" mdc-unwrap="ul" />
         </ul>
       </template>
 
       <template v-if="$slots.conditions">
         <strong>{{t('conditions')}}</strong>
         <ul>
-          <ContentSlot :use="$slots.conditions" unwrap="ul" />
+          <slot name="conditions" mdc-unwrap="ul" />
         </ul>
       </template>
 
