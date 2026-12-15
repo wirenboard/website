@@ -38,8 +38,10 @@ const pageHead = (html) => {
     description: attr(tags(head, /<meta[^>]+name="description"[^>]*>/)[0] ?? '', 'content') ?? '',
     robots: attr(tags(head, /<meta[^>]+name="robots"[^>]*>/)[0] ?? '', 'content') ?? '',
     canonical: attr(tags(head, /<link[^>]+rel="canonical"[^>]*>/)[0] ?? '', 'href') ?? '',
+    // language versions only: rel="alternate" also marks the RSS feed of the news
     alternates: tags(head, /<link[^>]+rel="alternate"[^>]*>/g)
-      .map((tag) => ({ hreflang: attr(tag, 'hreflang'), href: attr(tag, 'href') })),
+      .map((tag) => ({ hreflang: attr(tag, 'hreflang'), href: attr(tag, 'href') }))
+      .filter((alt) => alt.hreflang),
     h1: tags(html, /<h1[\s>]/g).length,
   };
 };
@@ -82,7 +84,10 @@ for (const path of ['/ru/order', '/en/order', '/ru/user/orders']) {
   if (response.status === 200 && !/noindex/.test(pageHead(await response.text()).robots)) fail(path, 'служебная страница без noindex');
 }
 
-for (const path of ['/ru/no-such-page', '/ru/solutions/no-such-page', '/ru/product/no-such-product']) {
+for (const path of [
+  '/ru/no-such-page', '/ru/solutions/no-such-page', '/ru/product/no-such-product',
+  '/ru/news/no-such-news-999999999', '/ru/news?page=abc', '/ru/news?page=999999',
+]) {
   const response = await get(path);
   if (response.status !== 404) fail(path, `ответ ${response.status} вместо 404`);
 }
@@ -108,6 +113,39 @@ for (const [from, to] of Object.entries(redirects)) {
   const response = await get(from);
   const location = withoutQuery(response.headers.get('location'));
   if (response.status !== 301 || location !== to) fail(from, `ответ ${response.status} → ${location}, ожидался 301 → ${to}`);
+}
+
+const newsItem = urls.find((url) => /^\/ru\/news\/.+-\d+$/.test(url));
+if (!newsItem) {
+  fail('/sitemap.xml', 'нет ни одной новости (магазин не ответил?)');
+} else {
+  const oldAlias = newsItem.replace(/\/[^/]*-(\d+)$/, '/old-alias-$1');
+  for (const from of [`${newsItem}/`, oldAlias]) {
+    const response = await get(from);
+    const location = withoutQuery(response.headers.get('location'));
+    if (response.status !== 301 || localPath(location ?? '') !== newsItem) fail(from, `ответ ${response.status} → ${location}, ожидался 301 → ${newsItem}`);
+  }
+}
+
+const secondPage = await get('/ru/news?page=2');
+if (secondPage.status !== 200) {
+  fail('/ru/news?page=2', `ответ ${secondPage.status}`);
+} else {
+  const head = pageHead(await secondPage.text());
+  const canonical = head.canonical ? new URL(head.canonical) : null;
+  if (canonical?.pathname !== '/ru/news' || canonical.search !== '?page=2') fail('/ru/news?page=2', `canonical ведёт на ${head.canonical || '(нет)'}`);
+  if (head.alternates.length) fail('/ru/news?page=2', 'hreflang на странице списка: у языков разные страницы');
+}
+
+for (const locale of ['ru', 'en']) {
+  const path = `/${locale}/news/rss.xml`;
+  const response = await get(path);
+  const xml = await response.text();
+  if (response.status !== 200) { fail(path, `ответ ${response.status}`); continue; }
+  if (!/application\/rss\+xml/.test(response.headers.get('content-type') ?? '')) fail(path, `content-type ${response.headers.get('content-type')}`);
+  const links = [...xml.matchAll(/<item>[\s\S]*?<link>([^<]+)<\/link>/g)].map((match) => localPath(match[1]));
+  if (!links.length) fail(path, 'в ленте нет новостей');
+  for (const link of links.filter((url) => !inSitemap.has(url))) fail(path, `${link}: нет в sitemap.xml`);
 }
 
 console.log(`Проверено страниц из sitemap.xml: ${urls.length}`);
