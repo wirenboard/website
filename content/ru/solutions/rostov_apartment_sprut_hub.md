@@ -17,11 +17,11 @@ category: apartments_automation
 | Оборудование | Функции |
 | :---- | :---- |
 | [Wiren Board 8](https://wirenboard.com/ru/product/wiren-board-8/) | Контроллер |
-| [WBIO-DI-WD-14](https://wirenboard.com/ru/contents/product/WBIO-DI-WD-14/) | Подключение сценарных выключателей |
+| [WBIO-DI-WD-14](https://wirenboard.com/ru/product/wbio-di-wd-14) | Подключение сценарных выключателей |
 | [WBIO-DI-HVD-16](https://wirenboard.com/ru/product/WBIO-DI-HVD-16/) | Подключение датчиков движения и присутствия с выходом 230 В |
-| [WB-MR6C v.2](https://wirenboard.com/ru/contents/product/WB-MR6C_v2/) | Управление группами освещения, вентиляторами и розетками |
+| [WB-MR6C v.2](https://wirenboard.com/ru/product/wb-mr6c_v2) | Управление группами освещения, вентиляторами и розетками |
 | [WB-MRPS6/S](https://wirenboard.com/ru/product/WB-MRPS6/) | Управление розетками, кабелями теплого пола и трековым светильником в прихожей |
-| [WB-LED](https://wirenboard.com/ru/product/WB-LED/) + [WB-AMPLED](https://wirenboard.com/ru/contents/product/WB-AMPLED/) | Диммирование светодиодных лент |
+| [WB-LED](https://wirenboard.com/ru/product/WB-LED/) + [WB-AMPLED](https://wirenboard.com/ru/product/wb-ampled) | Диммирование светодиодных лент |
 | [WB-MDM3](https://wirenboard.com/ru/product/WB-MDM3/) | Диммирование светильников 230 В |
 | [WB-M1W2](https://wirenboard.com/ru/product/WB-M1W2/) | Преобразователь интерфейсов 1-Wire/Modbus для датчиков температуры теплого пола |
 | [WB-MWAC v.2](https://wirenboard.com/ru/product/WB-MWAC/) | Защита от протечек |
@@ -36,7 +36,7 @@ category: apartments_automation
 
 ## Архитектура системы
 
-Система автоматизации работает под управлением контроллера Wiren Board 8. В нем установлен Zigbee-модуль [Sprut.stick ZigBee WBE2R-R-ZIGBEE-SH](https://wirenboard.com/ru/contents/product/WBE2R-R-ZIGBEE-SH/), выполняющий роль координатора сети беспроводных Zigbee-устройств. Проводные модули расширения подключены к контроллеру по Modbus RTU.
+Система автоматизации работает под управлением контроллера Wiren Board 8. В нем установлен Zigbee-модуль [Sprut.stick ZigBee WBE2R-R-ZIGBEE-SH](https://wirenboard.com/ru/product/wbe2r-r-zigbee-sh), выполняющий роль координатора сети беспроводных Zigbee-устройств. Проводные модули расширения подключены к контроллеру по Modbus RTU.
 
 Скрипты жизнеобеспечения (микроклимат, базовое управление освещением) написаны интегратором и работают под управлением wb-rules. На контроллере установлено ПО Sprut.Hub, на котором владелец квартиры пишет собственные сценарии.
 

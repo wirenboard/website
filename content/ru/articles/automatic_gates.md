@@ -181,9 +181,8 @@ author: Роман Матвеев
 
 ##
 
-## Полезные ссылки
-
-- [Другие статьи по подбору оборудования](https://wirenboard.com/ru/pages/sh-articles/)
-- [Программное обеспечение контроллеров Wiren Board](https://wirenboard.com/ru/pages/programmirovanie-kontrollerov/)
+::related-materials{kind="article"}
+- [Программное обеспечение контроллеров Wiren Board](https://wirenboard.com/ru/programmirovanie-kontrollerov)
 - [Подключение MQTT-Dash к контроллеру Wiren Board](https://wirenboard.com/wiki/MQTT_Dash)
 - [Установка Node-RED на контроллер Wiren Board](https://wirenboard.com/wiki/Node-RED)
+::

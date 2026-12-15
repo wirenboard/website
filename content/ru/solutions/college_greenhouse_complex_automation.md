@@ -17,17 +17,17 @@ category: agriculture_automation
 | Оборудование | Функции |
 | :---- | :---- |
 | [Wiren Board 7](https://wirenboard.com/ru/product/wiren-board-7/) | Контроллер |
-| [WB-MSW v.4](https://wirenboard.com/ru/contents/product/wb-msw-v4/) | Измерение освещенности, влажности и концентрации CO₂ |
-| [WB-MR6C v.2](https://wirenboard.com/ru/contents/product/WB-MR6C_v2/) | Управление приводами фрамуг и насосами мобильных фитостен |
-| [WB-MR6CU v.2](https://wirenboard.com/ru/contents/product/WB-MR6CU/) | Управление клапанами капельного полива |
-| [WB-MRPS6/S](https://wirenboard.com/ru/contents/product/WB-MRPS6/) | Управление приводами экранов, клапанами тепловентиляторов, клапанами туманообразования, насосами растворных узлов |
-| [WB-MR3LV/I](https://wirenboard.com/ru/contents/product/WB-MR3/) | Управление насосом и приводами залива и слива гидропонных установок |
-| [WB-MAO4](https://wirenboard.com/ru/contents/product/WB-MAO4/) | Формирование сигналов 0–10 В для вентилей гладких регистров и EC-двигателей тепловентиляторов |
-| [WB-MAI2-mini/CC](https://wirenboard.com/ru/contents/product/WB-MAI2-mini-CC/) | Измерение токовых сигналов датчиков pH, EC, влажности субстрата и обратной связи вентилей |
-| [WB-MAI6](https://wirenboard.com/ru/contents/product/wb-mai6/) | Измерение влажности субстрата в зонах капельного полива |
-| [WBIO-DO-R1G-16](https://wirenboard.com/ru/contents/product/WBIO-DO-R1G-16/) | Управление перистальтическими насосами |
-| [WBIO-DI-WD-14](https://wirenboard.com/ru/contents/product/WBIO-DI-WD-14/) | Подключение датчиков уровня, протечки и импульсного водосчетчика |
-| [WB-M1W2](https://wirenboard.com/ru/contents/product/WB-M1W2/) | Преобразователь интерфейсов 1-Wire/Modbus для датчиков температуры питательного раствора |
+| [WB-MSW v.4](https://wirenboard.com/ru/product/wb-msw-v4) | Измерение освещенности, влажности и концентрации CO₂ |
+| [WB-MR6C v.2](https://wirenboard.com/ru/product/wb-mr6c_v2) | Управление приводами фрамуг и насосами мобильных фитостен |
+| [WB-MR6CU v.2](https://wirenboard.com/ru/product/wb-mr6cu) | Управление клапанами капельного полива |
+| [WB-MRPS6/S](https://wirenboard.com/ru/product/wb-mrps6) | Управление приводами экранов, клапанами тепловентиляторов, клапанами туманообразования, насосами растворных узлов |
+| [WB-MR3LV/I](https://wirenboard.com/ru/product/wb-mr3) | Управление насосом и приводами залива и слива гидропонных установок |
+| [WB-MAO4](https://wirenboard.com/ru/product/wb-mao4) | Формирование сигналов 0–10 В для вентилей гладких регистров и EC-двигателей тепловентиляторов |
+| [WB-MAI2-mini/CC](https://wirenboard.com/ru/product/wb-mai2-mini-cc) | Измерение токовых сигналов датчиков pH, EC, влажности субстрата и обратной связи вентилей |
+| [WB-MAI6](https://wirenboard.com/ru/product/wb-mai6) | Измерение влажности субстрата в зонах капельного полива |
+| [WBIO-DO-R1G-16](https://wirenboard.com/ru/product/wbio-do-r1g-16) | Управление перистальтическими насосами |
+| [WBIO-DI-WD-14](https://wirenboard.com/ru/product/wbio-di-wd-14) | Подключение датчиков уровня, протечки и импульсного водосчетчика |
+| [WB-M1W2](https://wirenboard.com/ru/product/wb-m1w2) | Преобразователь интерфейсов 1-Wire/Modbus для датчиков температуры питательного раствора |
 
 > «Под каждую задачу у Wiren Board нашелся модуль: реле для насосов и клапанов, аналоговые выходы для вентилей, входы для датчиков»
 >

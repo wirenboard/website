@@ -50,5 +50,5 @@ category: shops_restaurants_monitoring
 
 ::related-materials
 - [Как я автоматизировал автокемпинг в Геленджике и прикрутил вендинг к стиралкам](https://habr.com/ru/companies/wirenboard/articles/977898/)
-- [Автоматизация автокемпинга в Геленджике](https://wirenboard.com/ru/contents/solutions/gelendzhik_auto_camping)
+- [Автоматизация автокемпинга в Геленджике](https://wirenboard.com/ru/solutions/gelendzhik_auto_camping)
 ::

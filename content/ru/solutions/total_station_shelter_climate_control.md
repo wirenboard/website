@@ -17,7 +17,7 @@ category: industrial_dispatching_monitoring
 | Оборудование | Функции |
 | :---- | :---- |
 | [Wiren Board 8](https://wirenboard.com/ru/product/wiren-board-8/) | Контроллер |
-| [WB-MRWL3](https://wirenboard.com/ru/contents/product/wb-mrwl3/) | Включение и отключение климатического оборудования. Удаленная перезагрузка тахеометра при необходимости. |
+| [WB-MRWL3](https://wirenboard.com/ru/product/wb-mrwl3) | Включение и отключение климатического оборудования. Удаленная перезагрузка тахеометра при необходимости. |
 
 > «В Wiren Board есть все, что нам нужно, — обошлись без зоопарка разнородных устройств»
 >
@@ -41,7 +41,7 @@ category: industrial_dispatching_monitoring
 
 ### Архитектура системы
 
-Микроклимат в укрытии поддерживает контроллер [Wiren Board 8](https://wirenboard.com/ru/product/wiren-board-8/). Конвектор, вентилятор обдува стекол и питание тахеометра он включает через трехканальный релейный модуль [WB-MRWL3](https://wirenboard.com/ru/contents/product/wb-mrwl3/), а кондиционером управляет через шлюз [ONOKOM](https://onokom.ru/).
+Микроклимат в укрытии поддерживает контроллер [Wiren Board 8](https://wirenboard.com/ru/product/wiren-board-8/). Конвектор, вентилятор обдува стекол и питание тахеометра он включает через трехканальный релейный модуль [WB-MRWL3](https://wirenboard.com/ru/product/wb-mrwl3), а кондиционером управляет через шлюз [ONOKOM](https://onokom.ru/).
 
 В холодный период контроллер включает и выключает конвектор так, чтобы в укрытии было +15 °C. Если на улице ниже 0 °C, стекла обдувает вентилятор.
 

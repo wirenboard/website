@@ -17,13 +17,13 @@ category: apartments_automation
 | Оборудование | Функции |
 | :---- | :---- |
 | [Wiren Board 8](https://wirenboard.com/ru/product/wiren-board-8/) | Контроллер |
-| [Sprut.stick](https://wirenboard.com/ru/contents/product/WBE2R-R-ZIGBEE-SH/) | Координатор Zigbee-сети |
-| [WB-MDM3](https://wirenboard.com/ru/contents/product/WB-MDM3/) | Диммирование светильников 230 В |
-| [WB-LED](https://wirenboard.com/ru/contents/product/WB-LED/) | Диммирование светодиодных лент RGBW |
-| [WB-MRWL3](https://wirenboard.com/ru/contents/product/wb-mrwl3/) | Управление розетками |
-| [WB-MR6C v.2](https://wirenboard.com/ru/contents/product/WB-MR6C_v2/) | Управление теплым полом и полотенцесушителем |
-| [WB-MSW v.4](https://wirenboard.com/ru/contents/product/wb-msw-v4/) | Обнаружение движения и измерение концентрации CO₂ |
-| [WB-MWAC v.2](https://wirenboard.com/ru/contents/product/WB-MWAC/) | Защита от протечек |
+| [Sprut.stick](https://wirenboard.com/ru/product/wbe2r-r-zigbee-sh) | Координатор Zigbee-сети |
+| [WB-MDM3](https://wirenboard.com/ru/product/wb-mdm3) | Диммирование светильников 230 В |
+| [WB-LED](https://wirenboard.com/ru/product/wb-led) | Диммирование светодиодных лент RGBW |
+| [WB-MRWL3](https://wirenboard.com/ru/product/wb-mrwl3) | Управление розетками |
+| [WB-MR6C v.2](https://wirenboard.com/ru/product/wb-mr6c_v2) | Управление теплым полом и полотенцесушителем |
+| [WB-MSW v.4](https://wirenboard.com/ru/product/wb-msw-v4) | Обнаружение движения и измерение концентрации CO₂ |
+| [WB-MWAC v.2](https://wirenboard.com/ru/product/wb-mwac) | Защита от протечек |
 
 > «Моя философия в том, чтобы с умным домом после настройки взаимодействовать как можно меньше»
 >

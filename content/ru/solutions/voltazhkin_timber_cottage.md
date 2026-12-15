@@ -198,5 +198,5 @@ C Wiren Board Артем Андрияшев познакомился в 2017 г�
 
 ::related-materials
 - [Как сделать умный дом, если заказчик не уверен в том, что ему нужно](https://habr.com/ru/companies/wirenboard/articles/869818/)
-- [Умный коттедж 500 м² на Home Assistant с разделением на несколько зон](https://wirenboard.com/ru/pages/cottage-artem-home-assistant/)
+- [Умный коттедж 500 м² на Home Assistant с разделением на несколько зон](https://wirenboard.com/ru/solutions/cottage_artem_home_assistant)
 ::

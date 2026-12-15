@@ -134,7 +134,7 @@ C Wiren Board Минуллин Магди познакомился в 2019 го�
 * голосовые помощники Яндекс Алиса и Apple Siri;  
 * приложения Яндекс Умный Дом, Apple HomeKit.
 
-Если требуется более детальный доступ, можно воспользоваться веб\-интерфейсом Wiren Board и Sprut.Hub. Для удаленного доступа удобен облачный сервис [Wirenboard Cloud](https://wirenboard.com/en/contents/cloud/) — интегратор может поработать с контроллером, не выезжая к заказчику.
+Если требуется более детальный доступ, можно воспользоваться веб\-интерфейсом Wiren Board и Sprut.Hub. Для удаленного доступа удобен облачный сервис [Wirenboard Cloud](https://wirenboard.com/en/cloud) — интегратор может поработать с контроллером, не выезжая к заказчику.
 
 Большинство ежедневных операций заказчик выполняет через голосовые команды Яндекс Алисе, так как это оказалось наиболее удобным способом взаимодействия.
 
@@ -171,8 +171,8 @@ C Wiren Board Минуллин Магди познакомился в 2019 го�
 Компания Wiren Board даёт на всё оборудование двухлетнюю гарантию с заменой оборудования без предварительной отправки в сервисный центр, а инженеры технической поддержки готовы помочь в решении как типовых, так и нестандартных задач.
 
 ::related-materials
-- [Автоматизация частного дома площадью 150 м²](https://wirenboard.com/ru/contents/solutions/abrom_bishkek_fully_automated_house)
-- [Автоматизация двухкомнатной квартиры в новостройке](https://wirenboard.com/ru/contents/solutions/abrom_bishkek_kvartira/)
-- [Умная квартира 180 м² с примыкающей террасой 50 м² на крыше](https://wirenboard.com/ru/pages/abrom-terrace-smart-home/)
-- [Модульный умный дом: купил, привёз, поставил и живёшь](https://wirenboard.com/ru/pages/solutions-abrom-module-house/)
+- [Автоматизация частного дома площадью 150 м²](https://wirenboard.com/ru/solutions/abrom_bishkek_fully_automated_house)
+- [Автоматизация двухкомнатной квартиры в новостройке](https://wirenboard.com/ru/solutions/abrom_bishkek_kvartira)
+- [Умная квартира 180 м² с примыкающей террасой 50 м² на крыше](https://wirenboard.com/ru/solutions/abrom_terrace_smart_home)
+- [Модульный умный дом: купил, привёз, поставил и живёшь](https://wirenboard.com/ru/solutions/abrom_module_house)
 ::

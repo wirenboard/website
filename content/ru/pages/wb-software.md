@@ -231,16 +231,13 @@ SVG-панели работают на мобильных устройствах
 
 Процесс обновления программного обеспечения контроллера через веб-интерфейс
 
-## Полезные ссылки
-
-Здесь мы собрали ссылки на статьи, которые помогут вам продолжить знакомство с нашим оборудованием и программным обеспечением:
-
+::related-materials{kind="article"}
 - [Документация к веб-интерфейсу](https://wirenboard.com/wiki/Wiren_Board_Web_Interface)
 - [Инструкция по созданию SVG-панелей с примерами](https://wirenboard.com/wiki/SVG-Dashboards)
 - [Архитектура ПО Wiren Board](https://wirenboard.com/wiki/Wiren_Board_Software)
 - [Обновление прошивки контроллера](https://wirenboard.com/wiki/Wiren_Board_Firmware_Update)
 - [Описание движка правил wb-rules](https://wirenboard.com/wiki/%D0%94%D0%B2%D0%B8%D0%B6%D0%BE%D0%BA_%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB_wb-rules)
-- [Статья о том, как мы делаем наши устройства](https://wirenboard.com/ru/pages/reliability/)
+- [Статья о том, как мы делаем наши устройства](https://wirenboard.com/ru/articles/reliability)
+::
 
 *Александр Дегтярев*
-
