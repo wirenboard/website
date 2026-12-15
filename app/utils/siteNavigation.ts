@@ -185,3 +185,37 @@ export const siteNavigation = (locale: string, placement: 'header' | 'footer') =
   withoutPlacement(locale === 'en' ? en : ru, placement === 'header' ? 'footer' : 'header');
 
 export const siteContacts = (locale: string) => contacts[locale] ?? contacts.ru!;
+
+export const organizationAddress = (locale: string) => (locale === 'en'
+  ? { '@type': 'PostalAddress', addressLocality: 'Astana', addressCountry: 'KZ' }
+  : {
+    '@type': 'PostalAddress',
+    streetAddress: 'Лихачевский проезд, 6с1, 4 этаж',
+    addressLocality: 'Долгопрудный',
+    addressRegion: 'Московская область',
+    addressCountry: 'RU',
+  });
+
+const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+
+export const organizationContactPoints = (locale: string, siteContacts: SiteContacts) => [
+  {
+    '@type': 'ContactPoint',
+    contactType: 'sales',
+    telephone: siteContacts.phones.map((phone) => phone.href.replace(/^tel:/, '')),
+    email: siteContacts.email,
+    availableLanguage: locale === 'en' ? ['English', 'Russian'] : ['Russian'],
+    hoursAvailable: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: WEEKDAYS,
+      opens: locale === 'en' ? '09:00:00+01:00' : '10:00:00+03:00',
+      closes: locale === 'en' ? '16:00:00+01:00' : '18:00:00+03:00',
+    },
+  },
+  {
+    '@type': 'ContactPoint',
+    contactType: 'technical support',
+    url: 'https://support.wirenboard.com/',
+    availableLanguage: ['Russian', 'English'],
+  },
+];
