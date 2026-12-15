@@ -4,11 +4,11 @@ import Button from '~/components/Button.vue';
 import {
   DeliveryType,
   OrderErrorKind,
-  type OrderInfo,
   type AvailableDeliveriesInfo,
   type BasketPricing,
   type BasketPricingResponse,
 } from '#shared/types';
+import { useOrderPrefillInfo } from '~/api/order';
 
 const { t, locale } = useI18n();
 
@@ -18,7 +18,7 @@ usePageSeo({ title: t('title'), noindex: true });
 // иначе этот запрос и два следующих (payments, delivery) шли бы из Nuxt обратно в тот же PHP,
 // который в это время ждёт ответа Nuxt. Чего в заголовке нет — запрашивается у API как обычно.
 const orderPrefill = useOrderPrefill();
-const { data: orderInfo } = await useApi<OrderInfo>(`/order/prefill-info/`, null, { prefill: () => orderPrefill?.orderInfo });
+const { data: orderInfo } = await useOrderPrefillInfo({ prefill: () => orderPrefill?.orderInfo });
 
 const payerType = ref(orderInfo.value!.payerType);
 const individual = ref(orderInfo.value!.payerData.individual);

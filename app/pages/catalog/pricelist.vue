@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { Pricelist } from '#shared/types';
+import { usePricelist } from '~/api/catalog';
 
 const { t, locale } = useI18n();
 
@@ -9,9 +9,7 @@ usePageSeo({
 });
 
 const pricelistPrefill = usePricelistPrefill();
-const { data: pricelist } = await useApi<Pricelist>(`/pricelist?locale=${locale.value}`, null, {
-  prefill: () => pricelistPrefill,
-});
+const { data: pricelist } = await usePricelist({ prefill: () => pricelistPrefill });
 
 if (!pricelist.value) {
   throw createError({

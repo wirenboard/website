@@ -1,11 +1,11 @@
 import type { Ref } from 'vue';
-import type { PaymentsInfo, OrderPrefill } from '#shared/types';
+import { useOrderPayments } from '~/api/order';
 import { isSameQuery } from '~/composables/useOrderPrefill';
+import type { OrderPrefill } from '#shared/types';
 
 export const useOrderPayment = async (payerType: Ref<string>, country: Ref<number>, prefill?: OrderPrefill) => {
   const paymentsParams = computed(() => ({ payerType: payerType.value, country: country.value }));
-  const { data: paymentsInfo } = await useApi<PaymentsInfo>(
-    '/order/payments/',
+  const { data: paymentsInfo } = await useOrderPayments(
     paymentsParams,
     {
       watch: [payerType, country],

@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import Alert from '~/components/Alert.vue';
-import type { UserOrder, UserOrdersResponse } from '#shared/types';
+import type { UserOrder } from '#shared/types';
+import { useUserOrders } from '~/api/orders';
 import { isSameQuery } from '~/composables/useOrderPrefill';
 
 definePageMeta({ middleware: ['auth'] });
@@ -14,8 +15,7 @@ const { filters, dateRange, page, pageSize, sortAttr, sortDesc, toggleSort, quer
 // При SSR всё, что нужно странице, PHP уже передал в заголовке X-WB-Orders (useOrdersPrefill):
 // иначе этот запрос шёл бы из Nuxt обратно в тот же PHP, который в это время ждёт ответа Nuxt.
 const ordersPrefill = useOrdersPrefill();
-const { data, pending } = await useApi<UserOrdersResponse>(
-  '/user/orders/',
+const { data, pending } = await useUserOrders(
   queryParams,
   {
     watch: [queryParams],

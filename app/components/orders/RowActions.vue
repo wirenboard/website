@@ -3,6 +3,7 @@ import CartAdd from '~/assets/icons/cart-add.svg';
 import Document from '~/assets/icons/document.svg';
 import Close from '~/assets/icons/close.svg';
 import type { UserOrder } from '#shared/types';
+import { userOrderUpdUrl } from '~/api/orders';
 
 defineProps<{
   order: UserOrder;
@@ -17,7 +18,7 @@ const emit = defineEmits<{
 
 const { t, locale } = useI18n();
 
-const updUrl = (id: number) => `/${locale.value}/ng/api/v1/user/orders/${id}/upd/`;
+const updUrl = (id: number) => userOrderUpdUrl(locale.value, id);
 </script>
 
 <template>

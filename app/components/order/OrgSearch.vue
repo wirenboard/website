@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { suggestDadata } from '~/api/dadata';
+
 interface DadataOrgData {
   inn: string;
   kpp?: string;
@@ -21,7 +23,6 @@ const emit = defineEmits<{
   noResults: [value: boolean];
 }>();
 
-const config = useRuntimeConfig();
 const query = ref('');
 const suggestions = ref<DadataSuggestion[]>([]);
 const isOpen = ref(false);
@@ -52,17 +53,7 @@ const fetchSuggestions = async (value: string) => {
     if (!value.trim()) showRecent();
     return;
   }
-  const res = await $fetch<{ suggestions: DadataSuggestion[] }>(
-    'https://suggestions.dadata.ru/suggestions/api/4_1/rs/suggest/party',
-    {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Token ${config.public.dadataKey}`,
-      },
-      body: JSON.stringify({ query: value, count: 6 }),
-    }
-  );
+  const res = await suggestDadata<DadataSuggestion>('party', value, 6);
   suggestions.value = res.suggestions ?? [];
   isOpen.value = suggestions.value.length > 0;
   emit('noResults', suggestions.value.length === 0);

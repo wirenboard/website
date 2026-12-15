@@ -1,6 +1,7 @@
 import type { Ref } from 'vue';
-import { DeliveryError, type OrderInfo, type AvailableDeliveriesInfo, type OrderPrefill } from '#shared/types';
+import { useOrderDeliveries } from '~/api/order';
 import { isSameQuery } from '~/composables/useOrderPrefill';
+import { DeliveryError, type OrderInfo, type OrderPrefill } from '#shared/types';
 
 const DELIVERY_DATA_KEYS = [
   'city', 'postcode', 'street', 'house', 'room',
@@ -37,8 +38,7 @@ export const useOrderDelivery = async (orderInfo: Ref<OrderInfo | null>, country
   }, { deep: true });
 
   const deliveryQuery = computed(() => ({ ...settledDeliveryData.value, country: country.value }));
-  const { data: deliveryInfo, pending: deliveryInfoPending, error: deliveryFetchError } = await useApi<AvailableDeliveriesInfo>(
-    '/order/delivery/',
+  const { data: deliveryInfo, pending: deliveryInfoPending, error: deliveryFetchError } = await useOrderDeliveries(
     deliveryQuery,
     {
       watch: [deliveryType, country, settledDeliveryData],

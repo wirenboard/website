@@ -2,20 +2,22 @@ import type { MaybeRef } from 'vue';
 import type { NuxtError } from '#app';
 import type { _AsyncData, KeysOf, PickFrom, AsyncDataOptions } from '#app/composables/asyncData';
 
+export type ApiOptions<T> = AsyncDataOptions<T> & {
+  method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+  body?: MaybeRef<any>;
+  key?: string;
+  /**
+   * Данные, которые PHP уже передал вместе с исходным запросом (X-WB-Order, см.
+   * useOrderPrefill). Используется только при SSR и только для первого запроса: если вернёт
+   * значение, в эндпоинт не ходим. В браузере и при повторных запросах по watch — всегда $fetch.
+   */
+  prefill?: () => T | null | undefined;
+};
+
 export const useApi = async <T>(
   url: string,
   params?: MaybeRef<Record<string, any>> | null,
-  opts?: AsyncDataOptions<T> & {
-    method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
-    body?: MaybeRef<any>;
-    key?: string;
-    /**
-     * Данные, которые PHP уже передал вместе с исходным запросом (X-WB-Order, см.
-     * useOrderPrefill). Используется только при SSR и только для первого запроса: если вернёт
-     * значение, в эндпоинт не ходим. В браузере и при повторных запросах по watch — всегда $fetch.
-     */
-    prefill?: () => T | null | undefined;
-  },
+  opts?: ApiOptions<T>,
 ): Promise<_AsyncData<PickFrom<T, KeysOf<T>> | null, NuxtError<unknown> | null>> => {
   const config = useRuntimeConfig();
   const { locale } = useI18n();
@@ -49,7 +51,8 @@ export const useApi = async <T>(
   const { method, body, key, prefill, ...asyncDataOpts } = opts ?? {};
 
   return useAsyncData<T>(
-    key ?? url,
+    // the same address answers differently per locale (texts, currency)
+    key ?? `${locale.value}:${url}`,
     () => {
       if (import.meta.server && prefill) {
         const prefilled = prefill();
