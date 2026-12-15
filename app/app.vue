@@ -84,6 +84,7 @@ watch(locale, (value) => {
 </script>
 
 <template>
+  <NuxtLoadingIndicator color="var(--primary-color)" :height="3" />
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>
