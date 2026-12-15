@@ -67,6 +67,8 @@ Specifications:
 - Interface: RS-485, Modbus RTU.
 - Extended operating temperature range: -40…+80 °C.
 - DIN rail housing, 6 modules.
+
+<br>
 ::
 
 ::product-section{title="Installation without interfering with the power supply system"}
