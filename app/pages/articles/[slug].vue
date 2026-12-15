@@ -26,7 +26,7 @@ useContentHead(data);
       <ContentRenderer :value="data" />
       <i class="article-author">
         <span rel="author">{{ data.author || t('team') }}</span>,
-        <time :datetime="dayjs(data.date).format('d.MM.YYYY')">{{ dayjs(data.date).format('D.MM.YYYY') }}</time>
+        <time :datetime="dayjs(data.date).format('YYYY-MM-DD')">{{ dayjs(data.date).format('D.MM.YYYY') }}</time>
       </i>
     </template>
 
