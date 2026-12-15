@@ -2,7 +2,7 @@
 import { Swiper, SwiperSlide } from 'swiper/vue';
 import LinkIcon from '~/assets/icons/external-link.svg';
 import { hardwarePlaylist } from '#shared/links';
-import ContentGallery from '~/components/content/Gallery.client.vue';
+import ContentGallery from '~/components/content/Gallery.vue';
 import ProductOptions from '~/components/content/ProductOptions.vue';
 import ProductSolutions from '~/components/content/ProductSolutions.vue';
 import { useProduct } from '~/composables/useProduct';
@@ -146,9 +146,7 @@ const getPriceWithCurrencyIcon = (price: number) => {
 
     <div class="product-section" id="gallery" v-if="data?.images?.length">
       <h2>{{ t('images') }}</h2>
-      <ClientOnly>
-        <ContentGallery :data="data.images" withBorder />
-      </ClientOnly>
+      <ContentGallery :data="data.images" withBorder />
     </div>
 
     <div class="product-section" id="options" v-if="product?.options?.length">

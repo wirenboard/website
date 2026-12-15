@@ -6,14 +6,7 @@ const props = withDefaults(defineProps<{ data: ([string, string?])[]; withBorder
 });
 const photos = ref();
 const openedPhoto = ref(null);
-const numberOfGalleryColumns = useColumns(props.data.length, props.maxColumns, [460, 600, 800, 960]);
-
-const previewWidth = computed(() => {
-  const cols = numberOfGalleryColumns.value;
-  const gap = 12;
-  const maxContainerWidth = 1280;
-  return Math.floor((maxContainerWidth - gap * (cols - 1)) / cols);
-});
+const maxColumns = Math.min(props.data.length, props.maxColumns);
 
 const susbscribeKeyPress = debounce(function({ keyCode }) {
   if (!openedPhoto.value) {
@@ -49,14 +42,14 @@ watch(openedPhoto, () => {
 </script>
 
 <template>
-  <div class="gallery">
+  <!-- columns by media queries, not by window width in JS: the server renders the same grid -->
+  <div class="gallery" :class="`gallery--max${maxColumns}`">
     <Photo
        v-for="([src, caption], i) in data"
        ref="photos"
        :src="getImageUrl(src)"
        :caption="caption"
        :height="300"
-       :width="previewWidth"
        :withBorder="withBorder"
        previewPreset="fullWidthGalleryPreview"
        isGallery
@@ -73,9 +66,21 @@ watch(openedPhoto, () => {
   max-width: 100%;
   clear: both;
   display: grid;
-  grid-template-columns: repeat(v-bind('numberOfGalleryColumns'), 1fr);
+  grid-template-columns: repeat(var(--gallery-columns), 1fr);
   width: 100%;
+  --gallery-columns: 5;
 }
+
+@media (max-width: 959px) { .gallery { --gallery-columns: 4; } }
+@media (max-width: 799px) { .gallery { --gallery-columns: 3; } }
+@media (max-width: 599px) { .gallery { --gallery-columns: 2; } }
+@media (max-width: 459px) { .gallery { --gallery-columns: 1; } }
+
+/* a gallery of fewer photos or with a smaller maxColumns, from the width where it would get more */
+@media (min-width: 460px) { .gallery--max1 { --gallery-columns: 1; } }
+@media (min-width: 600px) { .gallery--max2 { --gallery-columns: 2; } }
+@media (min-width: 800px) { .gallery--max3 { --gallery-columns: 3; } }
+@media (min-width: 960px) { .gallery--max4 { --gallery-columns: 4; } }
 
 body:has(div[role="dialog"][data-pc-section="mask"]) {
   overflow: hidden !important;
