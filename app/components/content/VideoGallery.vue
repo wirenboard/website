@@ -27,6 +27,7 @@ const getUrl = (url: string, time: string) => {
         className="videoGallery-video"
         :url="video[0]"
         :cover="getImageUrl(video[2])"
+        :title="video[1]"
         width="100%"
       />
       <ul v-if="view === 'list' && video[3] && Array.isArray(video[3]) && video[3].length" class="videoGallery-navigation">

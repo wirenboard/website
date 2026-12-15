@@ -1,18 +1,19 @@
 <script lang="ts" setup>
-import { categories } from '#shared/solution_categories';
+import { categories } from '#shared/article_categories';
 import { ArticleType, FilterDateParams, FilterTypeKeys, FilterTypeParams } from '#shared/constants';
 
 const { t, locale } = useI18n();
 const route = useRoute();
 
-useHead({
+usePageSeo({
   title: t('title'),
+  description: t('description'),
 });
 
 const filter = ref(Object.keys(FilterTypeParams).at(0));
 const filterDate = ref(Object.keys(FilterDateParams).at(0));
 
-const { data } = await useAsyncData('solutions', () => queryLocalizedSection('solutions', locale.value));
+const { data } = await useAsyncData(`articles:${locale.value}`, () => queryLocalizedSection('articles', locale.value));
 
 if (!data.value?.length) {
   throw createError({
@@ -23,44 +24,45 @@ if (!data.value?.length) {
 </script>
 
 <template>
-  <div class="solutions page-content" id="solutions">
-    <div v-if="filter === FilterTypeKeys.ByCategory" class="solutions-content">
+  <PageHeading :title="t('title')" />
+  <div class="articles page-content" id="articles">
+    <div v-if="filter === FilterTypeKeys.ByCategory" class="articles-content">
       <template v-for="(category, i) in flattenCategories(categories, locale)" :key="category.name">
         <h3
           v-if="category.type === ArticleType.SubCategory"
-          class="solutions-title"
+          class="articles-title"
           :id="category.name">
           <a :href="`#${category.name}`">{{ category.label }}</a>
         </h3>
         <h2
           v-else
-          class="solutions-title"
+          class="articles-title"
           :id="category.name">
           <a :href="`#${category.name}`">{{ category.label }}</a>
         </h2>
 
-        <div class="solutions-list" v-if="data!.filter((item) => item.category === category.name).length">
+        <div class="articles-list" v-if="data!.filter((item) => item.category === category.name).length">
           <Article v-bind="article as any" v-for="article in getFilteredByCategory(data, category)" :key="article.path" />
         </div>
 
-        <hr v-if="category.type !== ArticleType.WithSubCategories && i !== flattenCategories(categories, locale).length - 1" class="solutions-separator" />
+        <hr v-if="category.type !== ArticleType.WithSubCategories && i !== flattenCategories(categories, locale).length - 1" class="articles-separator" />
       </template>
     </div>
 
-    <div v-else class="solutions-content">
-      <div class="solutions-list">
+    <div v-else class="articles-content">
+      <div class="articles-list">
         <Article v-bind="article as any" v-for="article in getFilteredByDate(data, filterDate)" :key="article.path" />
       </div>
     </div>
 
     <aside class="sidebar">
-      <CategoryFilter :categories="categories" v-model:filter="filter" v-model:filter-date="filterDate" page-id="solutions" />
+      <CategoryFilter :categories="categories" v-model:filter="filter" v-model:filter-date="filterDate" page-id="articles" />
     </aside>
   </div>
 </template>
 
 <style>
-.solutions {
+.articles {
   display: flex;
   gap: 48px;
 
@@ -70,54 +72,54 @@ if (!data.value?.length) {
   }
 }
 
-.solutions-content {
+.articles-content {
   flex-grow: 1;
 }
 
-.solutions-title {
+.articles-title {
   line-height: normal;
   scroll-margin-top: var(--app-bar-height);
   color: var(--heading-color);
 }
 
-.solutions-title:first-child {
+.articles-title:first-child {
   margin-top: 0;
 }
 
-h2.solutions-title {
+h2.articles-title {
   font-size: 27px;
   margin-top: 40px;
   margin-bottom: 20px;
 }
 
-h3.solutions-title {
+h3.articles-title {
   font-size: 21px;
   margin-top: 32px;
   margin-bottom: 16px;
 }
 
-.solutions-title a {
+.articles-title a {
   color: inherit;
   transition: color 0.15s ease;
 }
 
-.solutions-title a:hover {
+.articles-title a:hover {
   color: var(--link-color);
 }
 
-.solutions-title a:hover::before {
+.articles-title a:hover::before {
   content: '#';
   position: absolute;
   margin-left: -18px;
 }
 
 @media (max-width: 1340px) {
-  .solutions-title a:hover::before {
+  .articles-title a:hover::before {
     content: '';
   }
 }
 
-.solutions-list {
+.articles-list {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   gap: 32px;
@@ -131,7 +133,7 @@ h3.solutions-title {
   }
 }
 
-.solutions-separator {
+.articles-separator {
   margin: 40px 0;
 }
 </style>
@@ -139,10 +141,12 @@ h3.solutions-title {
 <i18n>
 {
   "ru": {
-    "title": "Примеры использования"
+    "title": "Статьи",
+    "description": "Статьи о проектировании, монтаже и программировании систем автоматизации на оборудовании Wiren Board: подбор оборудования, обучающие материалы, опыт пользователей."
   },
   "en": {
-    "title": "Solutions"
+    "title": "Articles",
+    "description": "Articles on designing, installing and programming automation systems based on Wiren Board equipment."
   }
 }
 </i18n>

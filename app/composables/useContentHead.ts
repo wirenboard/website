@@ -1,49 +1,56 @@
-import type { MaybeRef } from 'vue';
+import type { InjectionKey, MaybeRef, Ref } from 'vue';
+import { contentImagePath, firstParagraph } from '#shared/seo';
 
 interface HeadSource {
+  path?: string;
   title?: string;
   description?: string;
   image?: string;
-  head?: {
-    title?: string;
-    description?: string;
-    image?: string;
-    meta?: Record<string, any>[];
-    link?: Record<string, any>[];
-  };
+  cover?: string;
+  date?: string;
+  author?: string;
+  body?: unknown;
+  noindex?: boolean;
 }
 
+/** Title of the content page, for pictures without a caption of their own (Photo.vue alt). */
+export const contentTitleKey: InjectionKey<Ref<string>> = Symbol('content-title');
+
 /**
- * Page head from a content document: title, description, og:title, og:description, og:image and
- * the document's own `head`. Nuxt Content 3 dropped useContentHead; this is the part of the
- * Nuxt Content 2 composable the site relied on (it had no content.host, so no og:url / canonical).
+ * Head of a page made of one content document (`path` '/<locale>/<section>/…'):
+ * - title — `title`;
+ * - description — `description`, else the first paragraph of the text;
+ * - og:image — `image`, else `cover`, else the site picture;
+ * - og:type and JSON-LD Article for articles and solutions;
+ * - noindex — frontmatter `noindex: true`.
  */
 export const useContentHead = (source: MaybeRef<HeadSource | null | undefined>) => {
-  useHead(() => {
-    const data = unref(source);
-    if (!data) {
-      return {};
-    }
+  const doc = computed(() => unref(source) ?? undefined);
+  const parts = computed(() => (doc.value?.path ?? '').split('/').filter(Boolean));
+  const locale = computed(() => parts.value[0] ?? '');
+  const section = computed(() => parts.value[1] ?? '');
+  const isArticle = computed(() => section.value === 'articles' || section.value === 'solutions');
+  const image = computed(() => contentImagePath(locale.value, section.value, doc.value?.image || doc.value?.cover));
 
-    const meta = [...data.head?.meta || []];
-    const link = [...data.head?.link || []];
-    const title = data.head?.title || data.title;
-    const description = data.head?.description || data.description;
-    const image = data.head?.image || data.image;
+  provide(contentTitleKey, computed(() => doc.value?.title ?? ''));
 
-    if (title && !meta.some((m) => m.property === 'og:title')) {
-      meta.push({ property: 'og:title', content: title });
-    }
-    if (description && !meta.some((m) => m.name === 'description')) {
-      meta.push({ name: 'description', content: description });
-    }
-    if (description && !meta.some((m) => m.property === 'og:description')) {
-      meta.push({ property: 'og:description', content: description });
-    }
-    if (typeof image === 'string' && !meta.some((m) => m.property === 'og:image')) {
-      meta.push({ property: 'og:image', content: image });
-    }
-
-    return { ...(title ? { title } : {}), meta, link };
+  usePageSeo({
+    title: () => doc.value?.title,
+    description: () => doc.value?.description || firstParagraph(doc.value?.body),
+    image,
+    type: () => (isArticle.value ? 'article' : 'website'),
+    noindex: () => doc.value?.noindex === true,
   });
+
+  // JSON-LD Article; the publisher is the organization of app.vue
+  if (isArticle.value) {
+    useSchemaOrg([
+      defineArticle({
+        headline: () => doc.value?.title,
+        datePublished: () => doc.value?.date,
+        image: () => image.value || undefined,
+        ...(doc.value?.author ? { author: { name: doc.value.author } } : {}),
+      }),
+    ]);
+  }
 };

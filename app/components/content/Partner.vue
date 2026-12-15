@@ -42,7 +42,7 @@ const getInstagramHandle = (url: string) => {
 <template>
   <article class="partner">
     <div class="partner-info">
-      <NuxtImg :src="logo" alt="" class="partner-logo" />
+      <NuxtImg :src="logo" :alt="title" class="partner-logo" />
       <h3 class="partner-title" :id="slug(title)">
         {{ title }}
       </h3>

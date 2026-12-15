@@ -1,7 +1,10 @@
 <script setup lang="ts">
 const props = defineProps<{ counterId?: string }>();
 
-useHead({
+// A counter of its own on a content page (wbce2026): on the production site only, as the site-wide ones.
+const enabled = useCountersEnabled();
+
+if (enabled) useHead({
   script: [
     {
       key: `yandex-metrika-script-${props.counterId}`,
@@ -20,7 +23,7 @@ useHead({
 </script>
 
 <template>
-  <noscript>
+  <noscript v-if="enabled">
     <div><img :src="`https://mc.yandex.ru/watch/${counterId}`" style="position:absolute; left:-9999px;" alt="" /></div>
   </noscript>
 </template>

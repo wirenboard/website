@@ -46,7 +46,7 @@ watch(() => filter.value, () => {
 
 .categoryFilter {
   position: sticky;
-  top: 16px;
+  top: calc(var(--app-bar-height) + 16px);
   min-width: 280px;
   border: 1px solid var(--border-color);
   border-radius: 14px;

@@ -28,7 +28,7 @@ const { data: order, error } = await useApi<UserOrderInfo>(
   { prefill: () => orderInfoPrefill?.data },
 );
 
-useHead({ title: t('pageTitle', { id: order.value?.id ?? idOrHash }) });
+usePageSeo({ title: t('pageTitle', { id: order.value?.id ?? idOrHash }), noindex: true });
 
 const formatMoney = (value: number) => (
   order.value?.language === 'ru'
@@ -50,6 +50,7 @@ const productUrl = (slug: string) => `/${locale.value}/product/${slug}/`;
 </script>
 
 <template>
+  <PageHeading :title="t('pageTitle', { id: order?.id ?? idOrHash })" :breadcrumbs="[{ label: t('myOrders'), to: '/user/orders' }]" />
   <div class="orderInfo">
     <Alert v-if="error" variant="error">{{ t('notFound') }}</Alert>
 
@@ -409,6 +410,7 @@ const productUrl = (slug: string) => `/${locale.value}/product/${slug}/`;
 {
   "ru": {
     "pageTitle": "Заказ №{id}",
+    "myOrders": "Мои заказы",
     "notFound": "Заказ не найден или принадлежит не вам",
     "summary": "Основное",
     "fieldId": "Номер заказа",
@@ -463,6 +465,7 @@ const productUrl = (slug: string) => `/${locale.value}/product/${slug}/`;
   },
   "en": {
     "pageTitle": "Order #{id}",
+    "myOrders": "My orders",
     "notFound": "The order is not found or is not yours",
     "summary": "Summary",
     "fieldId": "Order id",

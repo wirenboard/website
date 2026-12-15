@@ -2,10 +2,15 @@
 import ArrowRight from '~/assets/icons/arrow-next.svg';
 import ArrowLeft from '~/assets/icons/arrow-previous.svg';
 import Image from 'primevue/image';
+import { contentTitleKey } from '~/composables/useContentHead';
 
 const props = defineProps<{ src: string; caption?: string; width?: number | string; isGallery?: boolean; previewPreset?: string | null; withBorder?: boolean; float?: 'right' | 'left' | 'center'; }>();
 
 const photo = ref();
+
+// A photo without a caption is described by the title of its page (useContentHead provides it).
+const contentTitle = inject(contentTitleKey, ref(''));
+const altText = computed(() => props.caption || contentTitle.value);
 
 defineExpose({ photo });
 
@@ -46,7 +51,7 @@ const isGif = computed(() => props.src.toLowerCase().endsWith('.gif'));
     <Image
       ref="photo"
       :src="src"
-      :alt="caption"
+      :alt="altText"
       :width="imageWidth"
       preview
       @show="$emit('openPhoto', photo.$attrSelector)"
@@ -55,7 +60,7 @@ const isGif = computed(() => props.src.toLowerCase().endsWith('.gif'));
       <template #image>
         <NuxtPicture
           :src="src"
-          :alt="caption"
+          :alt="altText"
           densities="x1"
           :class="{
             'photo-imageFromGallery': isGallery
@@ -77,7 +82,7 @@ const isGif = computed(() => props.src.toLowerCase().endsWith('.gif'));
         </button>
         <NuxtPicture
           :src="src"
-          :alt="caption"
+          :alt="altText"
           :img-attrs="{
             'data-pc-section': 'original'
           }"
@@ -187,13 +192,13 @@ img.photo-image,
   font-size: 14px;
 }
 
-[data-pc-section="root"] {
+[data-pc-name="image"][data-pc-section="root"] {
   position: relative;
   display: inline-flex;
   line-height: 0;
 }
 
-[data-pc-section="root"]:hover [data-pc-section="previewmask"] {
+[data-pc-name="image"][data-pc-section="root"]:hover [data-pc-section="previewmask"] {
   opacity: 1;
   cursor: pointer;
   background: rgba(0, 0, 0, 0.4);
@@ -236,6 +241,8 @@ img.photo-image,
   left: 0;
   width: 100%;
   height: 100%;
+  /* above the sticky site header */
+  z-index: 1000;
 }
 
 [data-pc-section="toolbar"] {
