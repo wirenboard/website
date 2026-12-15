@@ -24,6 +24,9 @@ const { t } = useI18n();
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  /* bands as wide as the window (100vw counts the scrollbar too) do not scroll the page sideways;
+     clip, unlike hidden, keeps sticky positioning working */
+  overflow-x: clip;
 }
 
 .siteLayout-main {
