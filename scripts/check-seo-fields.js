@@ -5,7 +5,7 @@ import fs from 'fs-extra';
 // the routes of app/pages, where a page of content/<locale>/pages/ with that name cannot open.
 const RESERVED_PAGE_SLUGS = [
   'articles', 'solutions', 'video', 'video-education', 'partners', 'integrators',
-  'catalog', 'jobs', 'login', 'order', 'product', 'user', 'ng', 'api',
+  'catalog', 'jobs', 'login', 'news', 'order', 'product', 'user', 'ng', 'api',
 ];
 // pages that are the text of a route of the same name (app/pages/video-education.vue)
 const PAGES_OF_OWN_ROUTES = ['video-education'];

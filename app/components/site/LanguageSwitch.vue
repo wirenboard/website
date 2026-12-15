@@ -1,16 +1,18 @@
 <script setup lang="ts">
-import { withHomeSlash } from '#shared/seo';
+import { localizedPath, otherLocaleFallback, type SiteLocale, splitLocale, withHomeSlash } from '#shared/seo';
 const { locale, locales } = useI18n();
 const switchLocalePath = useSwitchLocalePath();
 
 const names: Record<string, string> = { en: 'English', ru: 'Русский' };
 const codes = computed(() => locales.value.map((item) => (typeof item === 'string' ? item : item.code)));
 
-// A page without a version in the other language leads to that language's home, not to a 404
-// (app/middleware/pageLocales.global.ts).
+// No version in the other language: its section there (a news item → the news) or its home, not a 404.
+const route = useRoute();
 const pageLocales = useState<string[]>('page-locales', () => []);
-const linkTo = (code: string) => (
-  withHomeSlash(!pageLocales.value.length || pageLocales.value.includes(code) ? switchLocalePath(code) : `/${code}`)
+const linkTo = (code: string) => withHomeSlash(
+  !pageLocales.value.length || pageLocales.value.includes(code)
+    ? switchLocalePath(code)
+    : localizedPath(code as SiteLocale, otherLocaleFallback(splitLocale(route.path).path)),
 );
 
 // Opens on hover; on a touch screen, by a tap on the current language.

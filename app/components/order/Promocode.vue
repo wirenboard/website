@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import Button from '~/components/Button.vue';
 import Alert from '~/components/Alert.vue';
-import type { PromocodeNotice, AvailableDeliveriesInfo, BasketPricingResponse } from '#shared/types';
+import type { PromocodeNotice } from '#shared/types';
+import { usePromocodeCheck } from '~/api/order';
 
 const { t } = useI18n();
 const applying = ref(false);
@@ -26,16 +27,7 @@ const notices = ref<PromocodeNotice[]>(props.initialNotices ?? []);
 const hasBlockingNotice = computed(() => notices.value.some(n => n.type === 'sum_from'));
 
 const payload = ref<{ code: string; payerType: string; deliveryQuery?: Record<string, any> }>({ code: '', payerType: props.payerType });
-const { execute: checkPromocode, data: result } = await useApi<{
-  active: boolean;
-  notices: PromocodeNotice[];
-  basketData: BasketPricingResponse;
-  deliveryOptions?: AvailableDeliveriesInfo;
-}>(
-  '/basket/promocode/',
-  null,
-  { method: 'POST', body: payload, immediate: false },
-);
+const { execute: checkPromocode, data: result } = await usePromocodeCheck(payload);
 
 const refreshSurroundingCart = () => {
   (window as any).renderBasket?.();

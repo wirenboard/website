@@ -1,4 +1,5 @@
 import type { Ref } from 'vue';
+import { useOrderCreate } from '~/api/order';
 import { OrderErrorKind, type CustomerData } from '#shared/types';
 
 const parseErrors = (data: any): Record<string, string> => {
@@ -42,11 +43,7 @@ export const useOrderSubmit = async (params: {
   const fieldErrors = ref<Record<string, string>>({});
 
   const orderPayload = ref<any>(null);
-  const { execute: submitOrder, data: orderResult, error: orderRequestError } = await useApi<{ redirect_url: string }>(
-    '/order/create/',
-    null,
-    { method: 'POST', body: orderPayload, immediate: false },
-  );
+  const { execute: submitOrder, data: orderResult, error: orderRequestError } = await useOrderCreate(orderPayload);
 
   const makeOrder = async () => {
     if (submitPending.value) return;

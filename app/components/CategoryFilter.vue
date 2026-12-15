@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import RadioButton from 'primevue/radiobutton';
 import SelectButton from '~/components/SelectButton.vue';
 import { FilterTypeKeys, FilterDateParams, FilterTypeParams } from '#shared/constants';
 import type { Categories } from '#shared/types';
@@ -26,7 +27,7 @@ watch(() => filter.value, () => {
         <li v-for="category in categories[locale]" :key="category.name">
           <div @click="scrollToElementBySelector(`#${category.name}`)">{{ category.label }}</div>
           <ul v-if="category.sub_category">
-            <li v-for="subCategory in category.sub_category" :key="category.name">
+            <li v-for="subCategory in category.sub_category" :key="subCategory.name">
               <div @click="scrollToElementBySelector(`#${subCategory.name}`)">{{ subCategory.label }}</div>
             </li>
           </ul>

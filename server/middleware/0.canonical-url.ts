@@ -17,10 +17,18 @@ import { DEFAULT_LOCALE, isSiteLocale, LOCALE_COOKIE, localizedPath, type SiteLo
 // '/_…' — Nuxt, images, content, sitemap sources and the SEO modules' own routes
 const SKIP = /^\/(?:_|api|@|node_modules|\.well-known)|^\/(?:ru|en)\/ng\/|\.[a-z0-9]{2,5}$/i;
 
-/** Pages of the old PHP site that are other pages here (its own redirects). */
+// From redirects.php of the PHP site. Articles and solutions of the same name need no line.
 const OLD_PAGE_ALIASES: Record<string, string> = {
   'sh-articles': '/articles',
   'educational-videos': '/video',
+  'leak-system': '/articles/leakage_protection',
+  'sh-principles': '/articles/smart_home_design_principles',
+  'sh-principles-part2': '/articles/smart_home_design_principles_part2',
+  gate_control: '/articles/automatic_gates',
+  'selection-of-replacements': '/articles/analogs_foreign_hardware',
+  'interview-zhelezno-bulychev': '/articles/first_smart_boolichev',
+  'interview-zhelezno-bulychev-part2': '/articles/first_smart_boolichev_part2',
+  'solutions-zhelezno': '/articles/zhelezno',
 };
 
 /**
@@ -38,6 +46,7 @@ const currentPagePath = async (event: H3Event, locale: SiteLocale, path: string)
   }
   return path
     .replace(/^\/user\/login2?$/, '/login')
+    .replace(/^\/news\/product\/([^/]+)$/, '/product/$1')
     .replace(/^\/(?:contents|pages)(?=\/|$)/, '')
     .replace(/^\/product\/([^/]+)$/, (all, slug: string) => `/product/${slug.toLowerCase()}`);
 };

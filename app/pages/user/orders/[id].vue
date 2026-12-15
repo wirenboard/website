@@ -3,7 +3,7 @@ import Alert from '~/components/Alert.vue';
 import Badge from '~/components/Badge.vue';
 import Button from '~/components/Button.vue';
 import { toTriads } from '~/utils/toTriads';
-import type { UserOrderInfo } from '#shared/types';
+import { useUserOrder } from '~/api/orders';
 
 definePageMeta({
   middleware: [
@@ -22,11 +22,7 @@ const { t, locale } = useI18n();
 const { statusList, payStatusList, statusVariant, payStatusVariant } = useOrderStatusLabels();
 
 const orderInfoPrefill = useOrderInfoPrefill(idOrHash);
-const { data: order, error } = await useApi<UserOrderInfo>(
-  `/user/orders/${idOrHash}`,
-  null,
-  { prefill: () => orderInfoPrefill?.data },
-);
+const { data: order, error } = await useUserOrder(idOrHash, { prefill: () => orderInfoPrefill?.data });
 
 usePageSeo({ title: t('pageTitle', { id: order.value?.id ?? idOrHash }), noindex: true });
 

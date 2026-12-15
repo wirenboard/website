@@ -11,13 +11,22 @@ const pageLocales = useState<string[]>('page-locales', () => []);
 const pagePath = computed(() => splitLocale(route.path).path);
 const isHome = computed(() => pagePath.value === '');
 const url = (path: string) => absoluteUrl(siteUrl, path || '/');
+// ?page=N of a list is a page of its own for search engines
+const listPage = computed(() => {
+  const page = route.query.page;
+  return typeof page === 'string' && /^\d+$/.test(page) && Number(page) > 1 ? Number(page) : null;
+});
 // The address of the page as it should be, whatever form it was opened by.
-const canonicalPath = computed(() => localizedPath(locale.value, pagePath.value));
+const canonicalPath = computed(() => {
+  const path = localizedPath(locale.value, pagePath.value);
+  return listPage.value ? `${path}?page=${listPage.value}` : path;
+});
 
 // hreflang only between the versions that exist (app/middleware/pageLocales.global.ts);
 // x-default is the root for the home (it picks the language) and the Russian version otherwise.
 const alternates = computed(() => {
-  if (pageLocales.value.length < 2) return [];
+  // page 3 of one language's list is not page 3 of the other's
+  if (pageLocales.value.length < 2 || listPage.value) return [];
   const xDefault = isHome.value ? '/' : localizedPath(DEFAULT_LOCALE, pagePath.value);
   return [
     ...pageLocales.value.map((code) => ({ rel: 'alternate', hreflang: code, href: url(localizedPath(code, pagePath.value)) })),
@@ -43,10 +52,14 @@ useHead({
 useSchemaOrg([
   defineOrganization({
     name: 'Wiren Board',
-    logo: '/img/og-image.png',
+    // search engines want a square logo; og-image.png is a wide banner
+    logo: '/img/favicon.png',
+    foundingDate: '2013',
     email: () => contacts.value.email,
     telephone: () => contacts.value.phones.map((phone) => phone.href.replace(/^tel:/, '')),
     sameAs: () => contacts.value.socials.map((social) => social.href),
+    address: () => organizationAddress(locale.value),
+    contactPoint: () => organizationContactPoints(locale.value, contacts.value),
   }),
   defineWebSite({ name: 'Wiren Board' }),
   defineWebPage(),
@@ -54,6 +67,7 @@ useSchemaOrg([
 
 useSeoMeta({
   ogSiteName: 'Wiren Board',
+  ogTitle: () => (isHome.value ? t('homeTitle') : undefined),
   ogUrl: () => url(canonicalPath.value),
   ogLocale: () => OG_LOCALES[locale.value as SiteLocale],
   ogLocaleAlternate: () => {
@@ -70,6 +84,7 @@ watch(locale, (value) => {
 </script>
 
 <template>
+  <NuxtLoadingIndicator color="var(--primary-color)" :height="3" />
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>
@@ -78,10 +93,10 @@ watch(locale, (value) => {
 <i18n>
 {
   "ru": {
-    "homeTitle": "Wiren Board – решения для автоматизации"
+    "homeTitle": "Wiren Board — контроллеры для автоматизации зданий и умного дома"
   },
   "en": {
-    "homeTitle": "Wiren Board – automation solutions"
+    "homeTitle": "Wiren Board — controllers for building automation and smart homes"
   }
 }
 </i18n>

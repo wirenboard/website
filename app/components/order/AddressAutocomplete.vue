@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { suggestDadata } from '~/api/dadata';
+
 interface DadataAddressData {
   postal_code: string | null;
   city: string | null;
@@ -29,7 +31,6 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
-const config = useRuntimeConfig();
 const query = ref('');
 const suggestions = ref<DadataSuggestion[]>([]);
 const isOpen = ref(false);
@@ -52,15 +53,7 @@ const showRecent = () => {
   }
 };
 
-const dadataSuggest = (query: string, count: number) =>
-  $fetch<{ suggestions: DadataSuggestion[] }>(
-    'https://suggestions.dadata.ru/suggestions/api/4_1/rs/suggest/address',
-    {
-      method: 'POST',
-      headers: { 'Authorization': `Token ${config.public.dadataKey}` },
-      body: { query, count },
-    }
-  );
+const dadataSuggest = (query: string, count: number) => suggestDadata<DadataSuggestion>('address', query, count);
 
 const fetchSuggestions = async (value: string) => {
   if (value.trim().length < 3) {

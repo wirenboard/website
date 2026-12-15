@@ -6,7 +6,8 @@ export const getFilteredByCategory = (data: ContentDocument[] | null, category: 
   .filter((item) => item.category === category.name)
   .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
-export const getFilteredByDate = (data: ContentDocument[] | null, dateFilter?: string) => data!
+// a copy: sorting the reactive array in place during render would re-trigger the render
+export const getFilteredByDate = (data: ContentDocument[] | null, dateFilter?: string) => [...data!]
   .sort((a, b) => dateFilter === FilterDateKeys.ASC
     ? new Date(b.date).getTime() - new Date(a.date).getTime() : new Date(a.date).getTime() - new Date(b.date).getTime() );
 

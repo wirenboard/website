@@ -5,11 +5,11 @@ import type { PhotoLink } from '#shared/types';
 
 const props = defineProps<{ data: PhotoLink[]; }>();
 const { locale } = useI18n();
-const numberOfGalleryColumns = useColumns(props.data.length, 4, [460, 600, 800]);
+const maxColumns = Math.min(props.data.length, 4);
 </script>
 
 <template>
-  <div class="linkGallery-container">
+  <div class="linkGallery-container" :class="`linkGallery--max${maxColumns}`">
     <a v-for="([link, src, caption, date], i) in data" :href="link" class="linkGallery-link" :key="i">
       <NuxtImg
         :src="getImageUrl(src)"
@@ -33,9 +33,18 @@ const numberOfGalleryColumns = useColumns(props.data.length, 4, [460, 600, 800])
   max-width: 100%;
   clear: both;
   display: grid;
-  grid-template-columns: repeat(v-bind('numberOfGalleryColumns'), 1fr);
+  grid-template-columns: repeat(var(--link-gallery-columns), 1fr);
   width: 100%;
+  --link-gallery-columns: 4;
 }
+
+@media (max-width: 799px) { .linkGallery-container { --link-gallery-columns: 3; } }
+@media (max-width: 599px) { .linkGallery-container { --link-gallery-columns: 2; } }
+@media (max-width: 459px) { .linkGallery-container { --link-gallery-columns: 1; } }
+
+@media (min-width: 460px) { .linkGallery--max1 { --link-gallery-columns: 1; } }
+@media (min-width: 600px) { .linkGallery--max2 { --link-gallery-columns: 2; } }
+@media (min-width: 800px) { .linkGallery--max3 { --link-gallery-columns: 3; } }
 
 .linkGallery-link {
   text-decoration: none;

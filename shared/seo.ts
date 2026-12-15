@@ -62,7 +62,7 @@ const LIST_SECTIONS: Record<string, ContentSection> = {
   '/integrators': 'integrators',
 };
 
-const EVERYWHERE = ['', '/catalog/pricelist', '/order', '/login'];
+const EVERYWHERE = ['', '/catalog/pricelist', '/order', '/login', '/news'];
 
 export const pageSource = (path: string): PageSource | null => {
   if (EVERYWHERE.includes(path) || path.startsWith('/user/')) return { kind: 'everywhere' };
@@ -79,6 +79,18 @@ export const pageSource = (path: string): PageSource | null => {
   if (match) return { kind: 'document', section: 'pages', path: `/pages/${match[1]}` };
 
   return null;
+};
+
+export const newsPath = (item: { id: number; alias: string }) => `/news/${item.alias}-${item.id}`;
+
+export const newsIdOf = (slug: string) => {
+  const match = slug.match(/-(\d+)$/) ?? slug.match(/^(\d+)$/);
+  return match ? Number(match[1]) : null;
+};
+
+export const otherLocaleFallback = (path: string) => {
+  const parent = path.replace(/\/[^/]+$/, '');
+  return parent && pageSource(parent)?.kind === 'everywhere' ? parent : '';
 };
 
 /** The Nuxt Content collection of a section. */
@@ -120,8 +132,8 @@ export const documentPagePath = (
 /** List pages and their sections, for the sitemap. */
 export const listPages = () => Object.entries(LIST_SECTIONS).map(([path, section]) => ({ path, section }));
 
-/** Pages that exist in every locale and are worth indexing. */
-export const indexedEverywherePages = ['/catalog/pricelist'];
+/** Pages that exist in every locale and are worth indexing; '' is the home. */
+export const indexedEverywherePages = ['', '/catalog/pricelist', '/news'];
 
 const collapseSpaces = (text: string) => text.replace(/\s+/g, ' ').trim();
 

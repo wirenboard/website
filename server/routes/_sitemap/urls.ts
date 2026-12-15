@@ -1,23 +1,42 @@
-import type { SitemapUrlInput } from '#sitemap/types';
+import type { H3Event } from 'h3';
 import type { ContentSection } from '#shared/content-sections';
 import {
   DEFAULT_LOCALE,
   documentPagePath,
   indexedEverywherePages,
   listPages,
+  localizedPath,
+  newsPath,
   sectionCollection,
   SITE_LOCALES,
   type SiteLocale,
   splitLocale,
 } from '#shared/seo';
+import type { NewsListResponse } from '#shared/types';
+import type { SitemapUrlInput } from '#sitemap/types';
 
 // Pages of sitemap.xml (@nuxtjs/sitemap, the source in nuxt.config.ts), built from content/ by the
 // same rules as the routes (shared/seo.ts): a new document shows up here by itself. Pages with
 // `noindex: true` in their frontmatter, partials, includes, articles that only link elsewhere,
-// the order and account pages and the development home are left out. hreflang links join only
+// the order and account pages are left out. hreflang links join only
 // the versions that exist, as on the pages themselves (app.vue).
 
 const DOCUMENT_SECTIONS: ContentSection[] = ['pages', 'articles', 'solutions', 'catalog', 'jobs'];
+
+// Without the shop the sitemap goes without news rather than failing.
+const fetchNews = async (event: H3Event, locale: SiteLocale) => {
+  const items: NewsListResponse['items'] = [];
+  try {
+    for (let page = 1, pageCount = 1; page <= pageCount; page++) {
+      const data = await fetchNewsPage(event, locale, page, 100);
+      items.push(...data.items);
+      pageCount = data.pagination.pageCount;
+    }
+  } catch (error) {
+    console.error(`[sitemap] news of ${locale} are not available:`, error);
+  }
+  return items;
+};
 
 const lastmodOf = (date: unknown) => {
   if (!date) return undefined;
@@ -55,16 +74,23 @@ export default defineSitemapEventHandler(async (event) => {
     for (const locale of SITE_LOCALES) add(path, locale);
   }
 
+  for (const locale of SITE_LOCALES) {
+    for (const item of await fetchNews(event, locale)) {
+      add(newsPath(item), locale, new Date(item.updated * 1000).toISOString().slice(0, 10));
+    }
+  }
+
   return [...pages.entries()].flatMap(([path, locales]) => {
-    // x-default is the Russian version, as in the pages' own links
+    // x-default is the Russian version, as in the pages' own links; for the home it is the root,
+    // which picks the language
     const alternatives = locales.size > 1
       ? [
-          ...[...locales.keys()].map((code) => ({ hreflang: code, href: `/${code}${path}` })),
-          { hreflang: 'x-default', href: `/${DEFAULT_LOCALE}${path}` },
+          ...[...locales.keys()].map((code) => ({ hreflang: code, href: localizedPath(code, path) })),
+          { hreflang: 'x-default', href: path ? localizedPath(DEFAULT_LOCALE, path) : '/' },
         ]
       : undefined;
     return [...locales.entries()].map(([locale, lastmod]): SitemapUrlInput => ({
-      loc: `/${locale}${path}`,
+      loc: localizedPath(locale, path),
       ...(lastmod ? { lastmod } : {}),
       ...(alternatives ? { alternatives } : {}),
     }));

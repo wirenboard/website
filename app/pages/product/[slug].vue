@@ -65,5 +65,6 @@ useSchemaOrg([
 
 <template>
   <ContentRenderer v-if="data" :value="data" />
+  <NewsProductNews v-if="data" :article="data.article" />
   <ScrollTopButton />
 </template>

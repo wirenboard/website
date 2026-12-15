@@ -25,7 +25,7 @@ useContentHead(data);
     <template v-if="data">
       <ContentRenderer :value="data" />
       <i class="article-author">
-        <time :datetime="dayjs(data.date).format('d.MM.YYYY')">{{ dayjs(data.date).format('D.MM.YYYY') }}</time>
+        <time :datetime="dayjs(data.date).format('YYYY-MM-DD')">{{ dayjs(data.date).format('D.MM.YYYY') }}</time>
       </i>
     </template>
 

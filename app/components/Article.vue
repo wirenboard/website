@@ -9,13 +9,13 @@ defineOptions({ inheritAttrs: false });
 // Inline rather than the imported Article type: the SFC compiler cannot read imported types in
 // Nuxt 4's dev server ("No fs option provided to `compileScript`").
 const props = defineProps<{ path: string; title: string; cover: string; url?: string; date: string; }>();
-const route = useRoute();
 const { locale } = useI18n();
-const to = props.url || `${route.path}${route.path.at(-1) === '/' ? '' : '/'}${props.path?.split('/').at(-1)}`;
+// the path of a document is the address of its page (/ru/solutions/<name>); url — an external page
+const to = props.url || props.path;
 </script>
 
 <template>
-  <a :href="to" class="article">
+  <NuxtLink :to="to" class="article">
     <NuxtImg
       :src="cover"
       class="article-cover"
@@ -28,7 +28,7 @@ const to = props.url || `${route.path}${route.path.at(-1) === '/' ? '' : '/'}${p
         {{ locale === 'ru' ? dayjs(date).locale('ru').format('D MMMM YYYY') : dayjs(date).format('MMM D, YYYY') }}
       </time>
     </div>
-  </a>
+  </NuxtLink>
 </template>
 
 <style scoped>
