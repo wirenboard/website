@@ -97,6 +97,8 @@ const redirects = {
   '/ru/product/WB-MGE-v3/': '/ru/product/wb-mge-v3',
   '/ru/user/login2/': '/ru/login',
   '/en/user/login2': '/en/login',
+  '/ru/pages/leak-system/': '/ru/articles/leakage_protection',
+  '/ru/news/product/WB-MAP12H/': '/ru/product/wb-map12h',
   // the earlier addresses of this site
   '/ru/contents/articles/': '/ru/articles',
   '/ru/contents/product/WB-MGE-v3/': '/ru/product/wb-mge-v3',
