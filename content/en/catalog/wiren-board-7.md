@@ -58,7 +58,7 @@ Preinstalled software allows you to configure the controller and connected devic
 }
 
 - 1 × microSD slot, up to 60 MB/s
-- 2 × Ethernet 10/100 (1 × PoE)
+- 2 × Ethernet 10/100
 - 1 × USB Host
 - Wi-Fi 802.11n (AP, client)
 - Bluetooth 4.0
@@ -71,6 +71,7 @@ Additionally, with extension modules:
 
 - 4G (LTE) dual SIM-card modem
 - Z-Wave and Zigbee
+- PoE 802.3af, 802.3at or Passive PoE
 ::
 
 ::product-section{title="Supported protocols"}
