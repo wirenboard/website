@@ -446,3 +446,45 @@ export interface Destination {
   weight_max: number;
   dimensions: any;
 }
+
+export interface NewsListItem {
+  id: number;
+  alias: string;
+  title: string;
+  date: number; // unix time, seconds
+  updated: number;
+  snippet: string;
+  preview: NewsPreview | null;
+}
+
+export interface NewsPicture {
+  url: string;
+  // null when the shop could not read the file
+  width: number | null;
+  height: number | null;
+}
+
+export interface NewsPreview extends NewsPicture {
+  urlSmall: string;
+  urlJpeg: string;
+}
+
+export interface NewsListResponse {
+  items: NewsListItem[];
+  pagination: {
+    page: number;
+    pageSize: number;
+    pageCount: number;
+    totalCount: number;
+  };
+}
+
+export interface NewsItem extends NewsListItem {
+  language: string;
+  seoTitle: string | null;
+  seoDescription: string | null;
+  image: NewsPicture | null;
+  ogImage: string | null;
+  content: string;
+  related: NewsListItem[];
+}

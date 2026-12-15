@@ -4,10 +4,15 @@
  * header. A page that wants it puts <PageHeading> first in its template; the layout draws nothing
  * in its place otherwise. The home page crumb is added here, so `breadcrumbs` lists only the
  * pages between home and the current one.
+ *
+ * With `pageName` the band title is not the h1: the page has its own further down (a news item).
  */
 import type { Breadcrumb } from '~/utils/siteNavigation';
 
-const props = withDefaults(defineProps<{ title: string; breadcrumbs?: Breadcrumb[] }>(), { breadcrumbs: () => [] });
+const props = withDefaults(
+  defineProps<{ title: string; breadcrumbs?: Breadcrumb[]; pageName?: string }>(),
+  { breadcrumbs: () => [], pageName: undefined },
+);
 
 const { t } = useI18n();
 const { resolve } = useSiteLink();
@@ -19,7 +24,7 @@ useSchemaOrg([
     itemListElement: () => [
       { name: t('home'), item: resolve('/') },
       ...props.breadcrumbs.filter((crumb) => crumb.to).map((crumb) => ({ name: crumb.label, item: resolve(crumb.to!) })),
-      { name: props.title },
+      { name: props.pageName ?? props.title },
     ],
   }),
 ]);
@@ -36,7 +41,7 @@ useSchemaOrg([
         </li>
       </ol>
     </nav>
-    <h1 class="pageHeading-title">{{ title }}</h1>
+    <component :is="pageName ? 'div' : 'h1'" class="pageHeading-title">{{ title }}</component>
     <slot />
   </div>
 </template>

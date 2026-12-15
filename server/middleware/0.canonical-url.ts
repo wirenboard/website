@@ -38,6 +38,7 @@ const currentPagePath = async (event: H3Event, locale: SiteLocale, path: string)
   }
   return path
     .replace(/^\/user\/login2?$/, '/login')
+    .replace(/^\/news\/product\/([^/]+)$/, '/product/$1')
     .replace(/^\/(?:contents|pages)(?=\/|$)/, '')
     .replace(/^\/product\/([^/]+)$/, (all, slug: string) => `/product/${slug.toLowerCase()}`);
 };
