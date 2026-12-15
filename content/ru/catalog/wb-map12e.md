@@ -5,6 +5,7 @@ catalogCover: "wb-map12e/catalog-cover.png"
 images: [
   ["wb-map12e/cover.png"],
   ["wb-map12e/wb-map12e-9.png"],
+  ["wb-map12e/wb-map12e-10.png"],
   ["wb-map12e/wb-map12e-11.png"],
   ["wb-map12e/wb-map12e-12.png"]
 ]
