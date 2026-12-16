@@ -7,6 +7,10 @@ images: [
   ["wb-mrm2-mini/wb-mrm2-mini-34.png"],
   ["wb-mrm2-mini/wb-mrm2-mini-11.png"],
   ["wb-mrm2-mini/wb-mrm2-mini-12.png"],
+  ["wb-mrm2-mini/wb-mrm2-mini-no-board-angle.png"],
+  ["wb-mrm2-mini/wb-mrm2-mini-no-board-front.png"],
+  ["wb-mrm2-mini/wb-mrm2-mini-nc-board-angle.png"],
+  ["wb-mrm2-mini/wb-mrm2-mini-nc-board-front.png"],
   ["wb-mrm2-mini/wb-mrm2-mini-9.png"]
 ]
 documentation: "https://wirenboard.com/wiki/WB-MRM2-mini_Modbus_Relay_Modules/en"
