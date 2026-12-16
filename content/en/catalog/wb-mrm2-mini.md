@@ -59,7 +59,7 @@ Supports [Fast Modbus](https://wiki.wirenboard.com/wiki/Fast_Modbus/en) ⚡, whi
 
 ::product-section{title="Hardware"}
 :photo{
-  src="wb-mrm2-mini/wb-mrm2-mini-hardware.png"
+  src="wb-mrm2-mini/wb-mrm2-mini-no-board-angle.png"
   width="500px"
   float="right"
 }
