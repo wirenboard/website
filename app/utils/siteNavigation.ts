@@ -24,7 +24,7 @@ export interface Breadcrumb {
   label: string; to?: string;
 }
 
-const OLD_SITE = 'https://wirenboard.com';
+const SITE_URL = 'https://wirenboard.com';
 
 export const isExternalLink = (to: string) => /^[a-z][a-z0-9+.-]*:/i.test(to);
 
@@ -45,22 +45,22 @@ const ru: SiteNavItem[] = [
   },
   {
     label: 'Оборудование',
-    to: `${OLD_SITE}/catalog/`,
+    to: '/catalog',
     children: [
-      { label: 'Контроллеры', to: `${OLD_SITE}/catalog/kontrollery/` },
-      { label: 'Модули для контроллеров', to: `${OLD_SITE}/catalog/wb-extensions/` },
-      { label: 'Датчики', to: `${OLD_SITE}/catalog/sensors/` },
-      { label: 'Модули реле WB-MR', to: `${OLD_SITE}/catalog/wb-mr-relay-modules/` },
-      { label: 'Многоканальные счетчики электроэнергии', to: `${OLD_SITE}/catalog/wb-map-energy-meters/` },
-      { label: 'Диммеры для освещения', to: `${OLD_SITE}/catalog/dimmers/` },
-      { label: 'Сетевые карты для холодильников', to: `${OLD_SITE}/catalog/ref-modbus-adapters/` },
-      { label: 'HMI-панели на Android', to: `${OLD_SITE}/catalog/hmi/` },
-      { label: 'Прочие устройства', to: `${OLD_SITE}/catalog/procee/` },
-      { label: 'Комплектующие', to: `${OLD_SITE}/catalog/accessories/`, only: 'header' },
-      { label: 'Демо-чемоданы', to: `${OLD_SITE}/ru/product/WB-demo-kit/`, only: 'header' },
-      { label: 'Сняты с производства', to: `${OLD_SITE}/ru/catalog/discontinued/`, only: 'header' },
-      { label: 'Восстановленные устройства', to: `${OLD_SITE}/ru/pages/refurbished/`, only: 'header' },
-      { label: 'WIRENBOARD PRO', to: `${OLD_SITE}/ru/catalog/wirenboard-pro/` },
+      { label: 'Контроллеры', to: '/catalog/kontrollery' },
+      { label: 'Модули для контроллеров', to: '/catalog/wb-extensions' },
+      { label: 'Датчики', to: '/catalog/sensors' },
+      { label: 'Модули реле WB-MR', to: '/catalog/wb-mr-relay-modules' },
+      { label: 'Многоканальные счетчики электроэнергии', to: '/catalog/wb-map-energy-meters' },
+      { label: 'Диммеры для освещения', to: '/catalog/dimmers' },
+      { label: 'Сетевые карты для холодильников', to: '/catalog/ref-modbus-adapters' },
+      { label: 'HMI-панели на Android', to: '/catalog/hmi' },
+      { label: 'Прочие устройства', to: '/catalog/procee' },
+      { label: 'Комплектующие', to: '/catalog/accessories', only: 'header' },
+      { label: 'Демо-чемоданы', to: '/product/wb-demo-kit', only: 'header' },
+      { label: 'Сняты с производства', to: '/catalog/discontinued', only: 'header' },
+      { label: 'Восстановленные устройства', to: '/refurbished', only: 'header' },
+      { label: 'WIRENBOARD PRO', to: '/catalog/wirenboard-pro' },
       { label: 'Прайс-лист', to: '/catalog/pricelist' },
     ],
   },
@@ -82,7 +82,7 @@ const ru: SiteNavItem[] = [
     label: 'Поддержка',
     to: 'https://support.wirenboard.com/',
     children: [
-      { label: 'Документация', to: `${OLD_SITE}/wiki/index.php/Центр_документации` },
+      { label: 'Документация', to: `${SITE_URL}/wiki/index.php/Центр_документации` },
       { label: 'Обучение', to: '/video-education' },
       { label: 'Портал техподдержки', to: 'https://support.wirenboard.com/' },
       { label: 'Видеообзоры', to: '/video' },
@@ -113,20 +113,20 @@ const en: SiteNavItem[] = [
   },
   {
     label: 'Catalog',
-    to: `${OLD_SITE}/catalog/`,
+    to: '/catalog',
     children: [
-      { label: 'Controllers', to: `${OLD_SITE}/catalog/kontrollery/` },
-      { label: 'Extension modules', to: `${OLD_SITE}/catalog/wb-extensions/` },
-      { label: 'Sensors', to: `${OLD_SITE}/catalog/sensors/` },
-      { label: 'Relay modules WB-MR', to: `${OLD_SITE}/catalog/wb-mr-relay-modules/` },
-      { label: 'Multi-circuit energy meters', to: `${OLD_SITE}/catalog/wb-map-energy-meters/` },
-      { label: 'Refrigeration controllers networking cards', to: `${OLD_SITE}/catalog/ref-modbus-adapters/` },
-      { label: 'Light dimmers', to: `${OLD_SITE}/catalog/dimmers/` },
-      { label: 'Other devices', to: `${OLD_SITE}/catalog/procee/` },
-      { label: 'Components', to: `${OLD_SITE}/catalog/accessories/` },
-      { label: 'Demo kit', to: `${OLD_SITE}/en/product/WB-demo-kit/` },
-      { label: 'Discontinued', to: `${OLD_SITE}/en/catalog/discontinued/` },
-      { label: 'WIRENBOARD PRO', to: `${OLD_SITE}/en/catalog/wirenboard-pro/` },
+      { label: 'Controllers', to: '/catalog/kontrollery' },
+      { label: 'Extension modules', to: '/catalog/wb-extensions' },
+      { label: 'Sensors', to: '/catalog/sensors' },
+      { label: 'Relay modules WB-MR', to: '/catalog/wb-mr-relay-modules' },
+      { label: 'Multi-circuit energy meters', to: '/catalog/wb-map-energy-meters' },
+      { label: 'Refrigeration controllers networking cards', to: '/catalog/ref-modbus-adapters' },
+      { label: 'Light dimmers', to: '/catalog/dimmers' },
+      { label: 'Other devices', to: '/catalog/procee' },
+      { label: 'Components', to: '/catalog/accessories' },
+      { label: 'Demo kit', to: '/product/wb-demo-kit' },
+      { label: 'Discontinued', to: '/catalog/discontinued' },
+      { label: 'WIRENBOARD PRO', to: '/catalog/wirenboard-pro' },
       { label: 'Price list', to: '/catalog/pricelist' },
     ],
   },
@@ -141,9 +141,9 @@ const en: SiteNavItem[] = [
   },
   {
     label: 'Support',
-    to: `${OLD_SITE}/wiki/Documentation/en`,
+    to: `${SITE_URL}/wiki/Documentation/en`,
     children: [
-      { label: 'Documentation', to: `${OLD_SITE}/wiki/Documentation/en` },
+      { label: 'Documentation', to: `${SITE_URL}/wiki/Documentation/en` },
       { label: 'Technical support', to: 'mailto:info@wirenboard.com?subject=Support%20Request' },
       { label: 'Certificates', to: '/certificate' },
       { label: 'Purchase terms', to: '/purchase-terms' },

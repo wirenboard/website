@@ -8,11 +8,12 @@ import {
   localizedPath,
   newsPath,
   sectionCollection,
+  unlistedCatalogCategories,
   SITE_LOCALES,
   type SiteLocale,
   splitLocale,
 } from '#shared/seo';
-import type { NewsListResponse } from '#shared/types';
+import type { CatalogCategory, NewsListResponse } from '#shared/types';
 import type { SitemapUrlInput } from '#sitemap/types';
 
 // Pages of sitemap.xml (@nuxtjs/sitemap, the source in nuxt.config.ts), built from content/ by the
@@ -36,6 +37,16 @@ const fetchNews = async (event: H3Event, locale: SiteLocale) => {
     console.error(`[sitemap] news of ${locale} are not available:`, error);
   }
   return items;
+};
+
+const fetchCatalogCategories = async (event: H3Event, locale: SiteLocale) => {
+  try {
+    const categories = await fetchCatalogApi<CatalogCategory[]>(event, locale, '/categories');
+    return categories.map((category) => category.slug);
+  } catch (error) {
+    console.error(`[sitemap] catalog categories of ${locale} are not available:`, error);
+    return [];
+  }
 };
 
 const lastmodOf = (date: unknown) => {
@@ -75,6 +86,9 @@ export default defineSitemapEventHandler(async (event) => {
   }
 
   for (const locale of SITE_LOCALES) {
+    for (const slug of new Set([...await fetchCatalogCategories(event, locale), ...unlistedCatalogCategories])) {
+      add(`/catalog/${slug}`, locale);
+    }
     for (const item of await fetchNews(event, locale)) {
       add(newsPath(item), locale, new Date(item.updated * 1000).toISOString().slice(0, 10));
     }

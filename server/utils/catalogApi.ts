@@ -1,0 +1,84 @@
+import type { H3Event } from 'h3';
+import type { FetchError } from 'ofetch';
+import { isSiteLocale, type SiteLocale } from '#shared/seo';
+import type { CatalogPicture, CatalogProduct } from '#shared/types';
+
+export const apiQueryLocale = (event: H3Event): SiteLocale => {
+  const { locale } = getQuery(event);
+  if (!isSiteLocale(locale)) throw createError({ statusCode: 400, statusMessage: 'Unknown locale' });
+  return locale;
+};
+
+const statusOnly = (path: string, locale: SiteLocale) => (error: FetchError): never => {
+  if (error.statusCode === 404) throw createError({ statusCode: 404, statusMessage: 'Not Found' });
+  console.error(`[catalog] ${path} of ${locale}:`, error.message);
+  throw createError({ statusCode: 502, statusMessage: 'Bad Gateway' });
+};
+
+const catalogRequest = (event: H3Event, locale: SiteLocale, path: string, query?: Record<string, string>) => {
+  const cookie = getRequestHeader(event, 'cookie');
+  const headers: Record<string, string> = cookie ? { Cookie: cookie } : {};
+  return {
+    url: `${useRuntimeConfig(event).apiGateway}/api_v2/catalog${path}`,
+    options: { headers, query: { ...query, locale } },
+  };
+};
+
+export const fetchCatalogApi = <T>(
+  event: H3Event,
+  locale: SiteLocale,
+  path: string,
+  query?: Record<string, string>,
+) => {
+  const { url, options } = catalogRequest(event, locale, path, query);
+  return $fetch<T>(url, options).catch(statusOnly(path, locale));
+};
+
+export const fetchCatalogFile = async (event: H3Event, locale: SiteLocale, path: string) => {
+  const { url, options } = catalogRequest(event, locale, path);
+  const response = await $fetch.raw<ArrayBuffer>(url, { ...options, responseType: 'arrayBuffer' })
+    .catch(statusOnly(path, locale));
+  for (const header of ['content-type', 'content-disposition']) {
+    const value = response.headers.get(header);
+    if (value) setResponseHeader(event, header, value);
+  }
+  return Buffer.from(response._data!);
+};
+
+// covers are png with transparency, so no jpg
+const contentPicture = (locale: string, image: string): CatalogPicture => {
+  const path = image.startsWith('/') ? image : `/${locale}/catalog/${image}`;
+  const at = (height: number, quality: number) => `/_ipx/h_${height}&q_${quality}&f_webp${path}`;
+  return {
+    path,
+    src: at(120, 70),
+    srcset_webp: `${at(120, 70)} 1x, ${at(240, 80)} 2x, ${at(360, 90)} 3x`,
+    srcset_jpg: '',
+  };
+};
+
+// content changes while the server runs only in development
+const cachedCatalogContent = defineCachedFunction(
+  (event: H3Event, locale: string) => catalogContentEntries(event, locale),
+  {
+    name: 'catalog-content',
+    maxAge: 60 * 60,
+    getKey: (_event: H3Event, locale: string) => locale,
+    shouldBypassCache: () => import.meta.dev,
+  },
+);
+
+// the cover and description of the product's content page replace the shop's.
+export const withCatalogContent = async (event: H3Event, locale: SiteLocale, products: CatalogProduct[]) => {
+  const content = new Map((await cachedCatalogContent(event, locale)).map((entry) => [entry.slug, entry]));
+  return products.map((product) => {
+    const entry = product.slug ? content.get(product.slug.toLowerCase()) : undefined;
+    if (!entry) return product;
+    const image = entry.catalogCover || entry.cover;
+    return {
+      ...product,
+      description: entry.description,
+      ...(image ? { image: contentPicture(locale, image) } : {}),
+    };
+  });
+};

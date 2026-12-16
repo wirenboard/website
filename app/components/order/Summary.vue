@@ -17,14 +17,7 @@ const props = defineProps<{
 }>();
 
 // Валюту называет бэкенд (basketData.currency), суммы приходят уже в ней — по локали здесь ничего
-// не выбирается. Рубли показываем целыми, евро — с центами, как в карточке товара.
-const formatMoney = (value: number) => {
-  if (props.currency === 'EUR') {
-    const [whole, cents] = value.toFixed(2).split('.');
-    return `€${toTriads(Number(whole))}.${cents}`;
-  }
-  return `${toTriads(Math.round(value))} ₽`;
-};
+const formatMoney = (value: number) => formatPrice(value, props.currency);
 </script>
 
 <template>

@@ -21,44 +21,6 @@ export interface Districts {
   [locale: Locale]: District[];
 }
 
-interface ProductOption {
-  id: number;
-  name: string;
-  image: string;
-  description: string;
-}
-
-export interface Product {
-  locale: Locale;
-  id: number;
-  name: string;
-  type: string;
-  title: string;
-  sub_title: string;
-  discontinued: number;
-  can_order: number | boolean;
-  price: number;
-  price_min?: number;
-  price_max?: number;
-  items: {
-    available: number;
-    scheduled: number;
-    schedule_unit: 'days' | 'weeks' | 'months';
-    inv_final_assembly: number;
-    inv_ready_to_assembly: number;
-    inv_scheduled: number;
-  };
-  options: ProductOption[];
-  components: ProductOption[];
-  use_cases: string[];
-}
-
-export interface ProductPrefill {
-  article: string;
-  locale: string;
-  product: Product;
-}
-
 /**
  * X-WB-Order: всё, что страница оформления заказа запрашивала бы при SSR у PHP
  * (/order/prefill-info/, /order/payments/, /order/delivery/), собранное PHP заранее и переданное
@@ -75,43 +37,30 @@ export interface OrderPrefill {
   deliveryOptions?: { query: Record<string, any>; data: AvailableDeliveriesInfo };
 }
 
-interface Price {
-  amount: string;
-  currency: 'rub' | 'usd';
-}
-
-interface PriceWithHint {
-  primary: Price;
-  secondary: Price | null;
-}
-
-interface PricelistOptionValue {
-  label: string;
-  delta: (PriceWithHint & { sign: '+' | '-' }) | null;
-}
-
 interface PricelistOption {
   name: string;
-  values: PricelistOptionValue[];
+  /** the price is what the value adds to the product, maybe below zero */
+  values: { name: string; price: CatalogMoney }[];
 }
 
 interface PricelistSet {
   name: string;
+  sku: string | null;
+  price: CatalogMoney;
   options: { name: string; value: string }[];
-  sku: string;
-  price: PriceWithHint;
 }
 
 export interface PricelistProduct {
+  /** detailed: with options and sets */
   type: 'simple' | 'detailed';
-  slug: string;
+  slug: string | null;
   name: string;
-  short_desc: string;
-  sku: string;
-  price?: PriceWithHint | null;
-  base_config_price?: PriceWithHint;
-  options?: PricelistOption[];
-  sets?: PricelistSet[];
+  short_desc: string | null;
+  sku: string | null;
+  discontinued: boolean;
+  price: CatalogMoney | null;
+  options: PricelistOption[];
+  sets: PricelistSet[];
 }
 
 export interface PricelistCategory {
@@ -123,9 +72,146 @@ export interface Pricelist {
   categories: PricelistCategory[];
 }
 
-export interface PricelistPrefill {
-  locale: string;
-  pricelist: Pricelist;
+export interface CatalogPicture {
+  path: string;
+  src: string;
+  srcset_webp: string;
+  srcset_jpg: string;
+}
+
+export interface CatalogMoney {
+  rub: number;
+  /** euro, despite the name */
+  usd: number;
+}
+
+export interface CatalogCategory {
+  id: number;
+  slug: string;
+  name: string;
+  title: string;
+  description: string | null;
+  image: CatalogPicture | null;
+  layout: 'default' | 'simple';
+  meta_title: string | null;
+  meta_description: string | null;
+  meta_keywords: string | null;
+}
+
+export interface CatalogProduct {
+  id: number;
+  slug: string | null;
+  sku: string;
+  name: string;
+  short_desc: string | null;
+  description: string | null;
+  image: CatalogPicture | null;
+  discontinued: boolean;
+  can_order: boolean;
+  has_calculator: boolean;
+  has_price_range: boolean;
+  price: CatalogMoney;
+  price_min: CatalogMoney;
+  price_max: CatalogMoney;
+  stock: {
+    available: number;
+    reserve: number;
+    production_time_days: number;
+  };
+  external_content: boolean;
+}
+
+export interface CatalogCategoryWithProducts extends CatalogCategory {
+  products: CatalogProduct[];
+}
+
+export interface CatalogResponse {
+  categories: CatalogCategoryWithProducts[];
+}
+
+export interface CatalogOptionValue {
+  id: number | null;
+  name: string;
+  price: CatalogMoney;
+  key: string;
+  conflicts: string[];
+}
+
+export interface CatalogProductOption {
+  id: number;
+  name: string;
+  description: string | null;
+  image: CatalogPicture | null;
+  values: CatalogOptionValue[];
+}
+
+export interface CatalogAccessory {
+  id: number;
+  slug: string | null;
+  sku: string;
+  name: string;
+  short_desc: string | null;
+  price: CatalogMoney;
+  can_order: boolean;
+  discontinued: boolean;
+  key: string;
+}
+
+export interface CatalogProductComponent {
+  id: number;
+  name: string;
+  description: string | null;
+  image: CatalogPicture | null;
+  show_desc_in_tab: boolean;
+  multi_select: boolean;
+  max_qty: number;
+  default_product_id: number | null;
+  products: CatalogAccessory[];
+}
+
+export interface CatalogProductSet {
+  id: number;
+  name: string;
+  sku: string | null;
+  price: CatalogMoney;
+  available: number;
+  reserve: number;
+  lead_time_days: number;
+  production_time_days: number;
+  discontinued: boolean;
+  options: { option_id: number; value_id: number | null; value: string }[];
+}
+
+export interface CatalogGalleryImage {
+  path: string;
+  thumb: CatalogPicture;
+  full: string;
+  sizes: Record<string, string>;
+}
+
+export interface CatalogProductDetail extends CatalogProduct {
+  title: string | null;
+  subtitle: string | null;
+  advantages: string | null;
+  video: string | null;
+  image_map: string | null;
+  wiki_url: string | null;
+  forum_url: string | null;
+  meta_title: string | null;
+  meta_description: string | null;
+  meta_keywords: string | null;
+  order_comment: string | null;
+  lead_time_days: number;
+  max_per_order: number;
+  main_image: CatalogPicture | null;
+  gallery: CatalogGalleryImage[];
+  options: CatalogProductOption[];
+  sets: CatalogProductSet[];
+  components: CatalogProductComponent[];
+  categories: { id: number; slug: string; name: string }[];
+  stock: CatalogProduct['stock'] & {
+    expected: { final_assembly: number; ready_to_assembly: number; scheduled: number; total: number };
+  };
 }
 
 export interface OrdersPrefill {
@@ -136,9 +222,7 @@ export interface OrdersPrefill {
 
 declare module 'h3' {
   interface H3EventContext {
-    wbProduct?: ProductPrefill;
     wbOrder?: OrderPrefill;
-    wbPricelist?: PricelistPrefill;
     wbOrders?: OrdersPrefill;
     wbOrderInfo?: OrderInfoPrefill;
   }

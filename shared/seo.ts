@@ -62,7 +62,7 @@ const LIST_SECTIONS: Record<string, ContentSection> = {
   '/integrators': 'integrators',
 };
 
-const EVERYWHERE = ['', '/catalog/pricelist', '/order', '/login', '/news'];
+const EVERYWHERE = ['', '/catalog', '/catalog/list', '/catalog/pricelist', '/order', '/login', '/news'];
 
 export const pageSource = (path: string): PageSource | null => {
   if (EVERYWHERE.includes(path) || path.startsWith('/user/')) return { kind: 'everywhere' };
@@ -71,6 +71,9 @@ export const pageSource = (path: string): PageSource | null => {
 
   let match = path.match(/^\/(articles|solutions)\/([^/]+)$/);
   if (match) return { kind: 'document', section: match[1] as ContentSection, path: `/${match[1]}/${match[2]}` };
+
+  // the shop has every category in both languages
+  if (/^\/catalog\/[^/]+$/.test(path)) return { kind: 'everywhere' };
 
   match = path.match(/^\/product\/([^/]+)$/);
   if (match) return { kind: 'document', section: 'catalog', path: `/catalog/${match[1]!.toLowerCase()}` };
@@ -133,7 +136,10 @@ export const documentPagePath = (
 export const listPages = () => Object.entries(LIST_SECTIONS).map(([path, section]) => ({ path, section }));
 
 /** Pages that exist in every locale and are worth indexing; '' is the home. */
-export const indexedEverywherePages = ['', '/catalog/pricelist', '/news'];
+export const indexedEverywherePages = ['', '/catalog', '/catalog/list', '/catalog/pricelist', '/news'];
+
+/** linked from the site menu, missing from the API's list of categories */
+export const unlistedCatalogCategories = ['discontinued', 'wirenboard-pro'];
 
 const collapseSpaces = (text: string) => text.replace(/\s+/g, ' ').trim();
 

@@ -6,40 +6,36 @@ import ContentGallery from '~/components/content/Gallery.vue';
 import ProductOptions from '~/components/content/ProductOptions.vue';
 import ProductSolutions from '~/components/content/ProductSolutions.vue';
 import { useProduct } from '~/composables/useProduct';
+import type { CatalogMoney } from '#shared/types';
 import 'swiper/css';
 
 const route = useRoute();
 const { t, locale } = useI18n();
-// Та же нормализация регистра, что и в pages/product/[slug].vue: этот компонент
-// рендерится как тег <product> внутри тела markdown-страницы и независимо запрашивает тот
-// же контент по slug из URL, поэтому должен приводить его к нижнему регистру так же.
 const slug = String(route.params.slug).toLowerCase();
 const { data } = await useLocalizedData(`/catalog/${slug}`);
+// the page shows this component only with its document, so this is a <product> put somewhere else
+if (!data.value) throw createError({ statusCode: 404, statusMessage: 'Product not found' });
 const { data: product } = await useProduct(data.value.article);
 
 const invTotal = computed(() => {
-  const items = product.value?.items;
-  return items ? items.inv_final_assembly + items.inv_ready_to_assembly + items.inv_scheduled : 0;
+  const expected = product.value?.stock.expected;
+  return expected ? expected.final_assembly + expected.ready_to_assembly + expected.scheduled : 0;
 });
 
-const getPriceWithCurrencyIcon = (price: number) => {
-  let data = toTriads(price);
-  if (locale.value === 'ru') {
-    data += ' ₽'
-  } else {
-    data = '€' + data;
-  }
-  return data;
+const bigPrice = computed(() => (product.value ? localPrice(product.value.price_min, locale.value) : undefined));
+const priceText = (money: CatalogMoney) => {
+  const { value, currency } = localPrice(money, locale.value);
+  return formatPrice(value, currency);
 };
 </script>
 
 <template>
-  <article class="product">
+  <article v-if="data" class="product">
     <div class="product-promo">
       <div>
         <div class="product-subTitle">{{ product?.title }}</div>
         <h1 class="product-title">{{ product?.name || data.article }}</h1>
-        <div>{{ product?.sub_title }}</div>
+        <div>{{ product?.subtitle }}</div>
       </div>
 
       <div class="product-coverWrapper">
@@ -52,7 +48,6 @@ const getPriceWithCurrencyIcon = (price: number) => {
           sizes="xs:100vw sm:50vw lg:552px"
           format="webp"
           quality="80"
-          loading="lazy"
         />
       </div>
     </div>
@@ -87,44 +82,44 @@ const getPriceWithCurrencyIcon = (price: number) => {
       </div>
 
       <aside class="product-orderInfo" v-if="!product?.discontinued">
-        <div class="product-price" v-if="product?.price">
-          <sup class="product-priceUnit" v-if="locale === 'en'">€</sup>{{ toTriads(product.price) }}<sup class="product-priceUnit" v-if="locale === 'ru'">₽</sup>
+        <div class="product-price" v-if="bigPrice?.value">
+          <sup v-if="bigPrice.currency === 'EUR'" class="product-priceUnit">€</sup>{{ formatAmount(bigPrice.value, bigPrice.currency) }}<sup v-if="bigPrice.currency === 'RUB'" class="product-priceUnit">₽</sup>
         </div>
-        <div class="product-note">{{ t('retailPrice') }} <span v-if="product?.price_max">{{ t('from') }} {{ getPriceWithCurrencyIcon(product.price) }} {{ t('to') }} {{ getPriceWithCurrencyIcon(product.price_max) }} {{ t('dependsOnOptions') }}</span></div>
+        <div class="product-note">{{ t('retailPrice') }} <span v-if="product?.has_price_range && product.price_min.rub !== product.price_max.rub">{{ t('from') }} {{ priceText(product.price_min) }} {{ t('to') }} {{ priceText(product.price_max) }} {{ t('dependsOnOptions') }}</span></div>
         <div class="product-availability">
-          <template v-if="!product?.items.available && !invTotal">
+          <template v-if="!product?.stock.available && !invTotal">
             {{ t('notAvailable') }}
           </template>
 
           <template v-else>
-            <span>{{ t('inStock', { n: toTriads(product?.items.available as number) }) }}</span>
+            <span>{{ t('inStock', { n: toTriads(product?.stock.available ?? 0) }) }}</span>
             <span v-if="invTotal">, {{ t('scheduled', { n: toTriads(invTotal) }) }}</span>
           </template>
 
           <ul v-if="invTotal" class="product-scheduled">
-            <li v-if="product?.items.inv_final_assembly">
-              {{ t('invFinalAssembly', { n: toTriads(product.items.inv_final_assembly) }) }}
+            <li v-if="product?.stock.expected.final_assembly">
+              {{ t('invFinalAssembly', { n: toTriads(product.stock.expected.final_assembly) }) }}
             </li>
-            <li v-if="product?.items.inv_ready_to_assembly">
-              {{ t('invReadyToAssembly', { n: toTriads(product.items.inv_ready_to_assembly) }) }}
+            <li v-if="product?.stock.expected.ready_to_assembly">
+              {{ t('invReadyToAssembly', { n: toTriads(product.stock.expected.ready_to_assembly) }) }}
             </li>
-            <li v-if="product?.items.inv_scheduled">
-              {{ t('invScheduled', { n: toTriads(product.items.inv_scheduled) }) }}
+            <li v-if="product?.stock.expected.scheduled">
+              {{ t('invScheduled', { n: toTriads(product.stock.expected.scheduled) }) }}
             </li>
           </ul>
         </div>
         <button
           :class="{
             'product-orderButton': true,
-            'add-to-basket-set': (product?.options?.length || product?.components?.length),
-            'add-to-basket': !(product?.options?.length || product?.components?.length),
+            'add-to-basket-set': product?.has_calculator,
+            'add-to-basket': !product?.has_calculator,
           }"
           :data-product_id="product?.id"
           data-count="1"
           type="button"
           :disabled="!product?.can_order"
         >
-          {{ (product?.options?.length || product?.components?.length) ? t('chooseOptions') : t('addToBasket') }}
+          {{ product?.has_calculator ? t('chooseOptions') : t('addToBasket') }}
         </button>
       </aside>
     </div>

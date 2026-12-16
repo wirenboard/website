@@ -1,19 +1,53 @@
-import type { ApiOptions } from '~/composables/useApi';
-import type { Pricelist, Product } from '#shared/types';
+import type { AsyncDataOptions } from '#app';
+import type {
+  CatalogCategory,
+  CatalogCategoryWithProducts,
+  CatalogProduct,
+  CatalogProductDetail,
+  CatalogResponse,
+  Pricelist,
+} from '#shared/types';
 
-// Shared by the prefill (X-WB-Product) and the request, so that hydration takes the payload.
-export const productKey = (locale: string, article: string) =>
-  `${locale}:/product/${encodeURIComponent(article)}/?locale=${locale}`;
-
-export const useProductInfo = (article: string, opts?: ApiOptions<Product>) => {
+const useCatalogFetch = () => {
   const { locale } = useI18n();
-  return useApi<Product>(`/product/${encodeURIComponent(article)}/?locale=${locale.value}`, null, {
-    key: productKey(locale.value, article),
-    ...opts,
-  });
+  const requestFetch = useRequestFetch();
+  return {
+    locale,
+    fetchApi: <T>(path: string) => requestFetch<T>(`/api${path}`, { query: { locale: locale.value } }),
+  };
 };
 
-export const usePricelist = (opts?: ApiOptions<Pricelist>) => {
-  const { locale } = useI18n();
-  return useApi<Pricelist>(`/pricelist?locale=${locale.value}`, null, opts);
+export const useProductInfo = (article: string, opts?: AsyncDataOptions<CatalogProductDetail>) => {
+  const { locale, fetchApi } = useCatalogFetch();
+  return useAsyncData(
+    `${locale.value}:catalog-product:${article.toLowerCase()}`,
+    () => fetchApi<CatalogProductDetail>(`/catalog/products/by-sku/${encodeURIComponent(article)}`),
+    opts,
+  );
 };
+
+export const usePricelist = () => {
+  const { locale, fetchApi } = useCatalogFetch();
+  return useAsyncData(`${locale.value}:pricelist`, () => fetchApi<Pricelist>('/catalog/pricelist'));
+};
+
+export const useCatalogCategories = () => {
+  const { locale, fetchApi } = useCatalogFetch();
+  return useAsyncData(`${locale.value}:catalog-categories`, () => fetchApi<CatalogCategory[]>('/catalog/categories'));
+};
+
+export const useCatalogCategory = (slug: string) => {
+  const { locale, fetchApi } = useCatalogFetch();
+  return useAsyncData(
+    `${locale.value}:catalog-category:${slug}`,
+    () => fetchApi<CatalogCategoryWithProducts>(`/catalog/categories/${encodeURIComponent(slug)}`),
+  );
+};
+
+export const useCatalog = () => {
+  const { locale, fetchApi } = useCatalogFetch();
+  return useAsyncData(`${locale.value}:catalog`, () => fetchApi<CatalogResponse>('/catalog'));
+};
+
+export const searchCatalog = (locale: string, query: string, signal?: AbortSignal) =>
+  $fetch<CatalogProduct[]>('/api/catalog/search', { params: { q: query, locale }, signal });
