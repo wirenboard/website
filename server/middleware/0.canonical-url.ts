@@ -1,4 +1,5 @@
 import type { H3Event } from 'h3';
+import { OLD_PAGE_ALIASES } from '../utils/oldPageAliases';
 import { DEFAULT_LOCALE, isSiteLocale, LOCALE_COOKIE, localizedPath, type SiteLocale, splitLocale } from '#shared/seo';
 
 // One address per page (named 0.* to run before the other middleware). Every page lives at
@@ -16,20 +17,6 @@ import { DEFAULT_LOCALE, isSiteLocale, LOCALE_COOKIE, localizedPath, type SiteLo
 // Not pages: assets, APIs, Nuxt and Vite internals, anything with a file extension.
 // '/_…' — Nuxt, images, content, sitemap sources and the SEO modules' own routes
 const SKIP = /^\/(?:_|api|@|node_modules|\.well-known)|^\/(?:ru|en)\/ng\/|\.[a-z0-9]{2,5}$/i;
-
-// From redirects.php of the PHP site. Articles and solutions of the same name need no line.
-const OLD_PAGE_ALIASES: Record<string, string> = {
-  'sh-articles': '/articles',
-  'educational-videos': '/video',
-  'leak-system': '/articles/leakage_protection',
-  'sh-principles': '/articles/smart_home_design_principles',
-  'sh-principles-part2': '/articles/smart_home_design_principles_part2',
-  gate_control: '/articles/automatic_gates',
-  'selection-of-replacements': '/articles/analogs_foreign_hardware',
-  'interview-zhelezno-bulychev': '/articles/first_smart_boolichev',
-  'interview-zhelezno-bulychev-part2': '/articles/first_smart_boolichev_part2',
-  'solutions-zhelezno': '/articles/zhelezno',
-};
 
 /**
  * The current address of a page by an address of the old PHP site or an earlier one of this site.

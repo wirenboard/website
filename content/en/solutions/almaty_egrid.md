@@ -140,7 +140,7 @@ The owner prioritized functionality by leaving several access hatches throughout
         ["almaty_egrid/22.jpeg", "Air diffusers in the hallway, a ventilation maintenance hatch on the right, and spotlights further down"],
         ["almaty_egrid/23.jpeg", "Exhaust fan in the bathroom"],
         ["almaty_egrid/24.jpeg", "Electrothermal actuators for underfloor heating, with the circulation pump on the left"],
-        ["almaty_egrid/25.jpeg", "Comfovent air handling unit"]
+        ["almaty_egrid/25.jpeg", "Komfovent air handling unit"]
     ]'
 }
 

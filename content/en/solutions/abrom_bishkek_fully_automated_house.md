@@ -180,5 +180,5 @@ Wiren Board designs and provides a wide range of devices for automation and disp
 The company provides a two-year warranty on all equipment, offering replacement without the need for prior dispatch to a service center. Their technical support engineers are readily available to assist with both standard and unique challenges.
 
 ::related-materials
-- [Automation of a One-Bedroom Apartment in a New Development](https://wirenboard.com/en/contents/solutions/abrom_bishkek_apartment)
+- [Automation of a One-Bedroom Apartment in a New Development](https://wirenboard.com/en/solutions/abrom_bishkek_apartment)
 ::

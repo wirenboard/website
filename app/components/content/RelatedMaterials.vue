@@ -1,7 +1,17 @@
 <script setup lang="ts">
-defineProps<{ hideTitle?: boolean }>();
-const { t } = useI18n();
-const { locale } = useI18n();
+// kind: what the page is, for the links of "More": other pages of its own kind come first
+const props = withDefaults(defineProps<{ hideTitle?: boolean; kind?: 'solution' | 'article' }>(), {
+  kind: 'solution',
+});
+const { t, locale } = useI18n();
+
+const moreLinks = computed(() => {
+  const articles = { to: `/${locale.value}/articles` };
+  const solutions = { to: `/${locale.value}/solutions` };
+  return props.kind === 'article'
+    ? [{ ...articles, label: t('otherArticles') }, { ...solutions, label: t('caseStudies') }]
+    : [{ ...solutions, label: t('otherCaseStudies') }, { ...articles, label: t('articles') }];
+});
 </script>
 
 <template>
@@ -13,8 +23,7 @@ const { locale } = useI18n();
     <div class="related-materials-more">
       <div v-if="!hideTitle" class="related-materials-subtitle">{{ t('more') }}</div>
       <ul>
-        <li><NuxtLink :to="`/${locale}/solutions`">{{ t('solutions') }}</NuxtLink></li>
-        <li><NuxtLink :to="`/${locale}/articles`">{{ t('articles') }}</NuxtLink></li>
+        <li v-for="link in moreLinks" :key="link.to"><NuxtLink :to="link.to">{{ link.label }}</NuxtLink></li>
       </ul>
     </div>
   </div>
@@ -25,14 +34,18 @@ const { locale } = useI18n();
   "ru": {
     "title": "Дополнительные материалы",
     "more": "Прочее",
-    "solutions": "Примеры других внедрений",
-    "articles": "Статьи о подборе оборудования и рассказы пользователей"
+    "otherCaseStudies": "Примеры других внедрений",
+    "articles": "Статьи о подборе оборудования и рассказы пользователей",
+    "otherArticles": "Другие статьи о подборе оборудования",
+    "caseStudies": "Примеры внедрений"
   },
   "en": {
     "title": "Additional Materials",
     "more": "More",
-    "solutions": "More case studies",
-    "articles": "Articles about equipment and user stories"
+    "otherCaseStudies": "More case studies",
+    "articles": "Articles about equipment and user stories",
+    "otherArticles": "More articles about choosing equipment",
+    "caseStudies": "Case studies"
   }
 }
 </i18n>

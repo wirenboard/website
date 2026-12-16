@@ -49,7 +49,7 @@ category: commercial_estate_monitoring
 
 Управление сушильной машиной реализовано через подачу электропитания после оплаты — на заданное время, соответствующее циклу сушки.
 
-Подробное описание интеграции с платежной системой вынесено в [отдельный кейс](https://wirenboard.com/ru/contents/solutions/acquiring_sbp).
+Подробное описание интеграции с платежной системой вынесено в [отдельный кейс](https://wirenboard.com/ru/solutions/acquiring_sbp).
 
 :gallery{
     :data='[
@@ -170,5 +170,5 @@ category: commercial_estate_monitoring
 
 ::related-materials
 - [Как я автоматизировал автокемпинг в Геленджике и прикрутил вендинг к стиралкам](https://habr.com/ru/companies/wirenboard/articles/977898/)
-- [Интеграция  приема платежей по СБП в систему автоматизации](https://wirenboard.com/ru/contents/solutions/acquiring_sbp)
+- [Интеграция  приема платежей по СБП в систему автоматизации](https://wirenboard.com/ru/solutions/acquiring_sbp)
 ::

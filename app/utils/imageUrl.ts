@@ -28,7 +28,8 @@ export const getImageUrl = (url?: string) => {
   const { locale } = useI18n();
   const parentTree = useParentTree();
 
-  let folder = route.path.split('/').at(-2);
+  // the dev server opens content pages with a trailing slash (/ru/solutions/x/)
+  let folder = route.path.replace(/\/+$/, '').split('/').at(-2);
 
   if (parentTree.includes('Page')) {
     folder = 'pages';

@@ -173,7 +173,7 @@ C Wiren Board Минуллин Магди познакомился в 2019 го�
 
 ::related-materials
 - [Умный дом босса: что бывает, когда привыкаешь к Алисе](https://habr.com/ru/companies/wirenboard/articles/881962/)
-- [Автоматизация двухкомнатной квартиры в новостройке](https://wirenboard.com/ru/contents/solutions/abrom_bishkek_kvartira/)
-- [Умная квартира 180 м² с примыкающей террасой 50 м² на крыше](https://wirenboard.com/ru/pages/abrom-terrace-smart-home/)
-- [Модульный умный дом: купил, привёз, поставил и живёшь](https://wirenboard.com/ru/pages/solutions-abrom-module-house/)
+- [Автоматизация двухкомнатной квартиры в новостройке](https://wirenboard.com/ru/solutions/abrom_bishkek_kvartira)
+- [Умная квартира 180 м² с примыкающей террасой 50 м² на крыше](https://wirenboard.com/ru/solutions/abrom_terrace_smart_home)
+- [Модульный умный дом: купил, привёз, поставил и живёшь](https://wirenboard.com/ru/solutions/abrom_module_house)
 ::

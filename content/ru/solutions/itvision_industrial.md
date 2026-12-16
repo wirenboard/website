@@ -79,5 +79,5 @@ IT Vision сотрудничает с ведущими производител�
 
 ::related-materials
 - [Мониторинг vs расчеты: где взять недостающую электрическую мощность и попутно решить проблемы](https://habr.com/ru/companies/wirenboard/articles/869138/)
-- [Мониторинг инженерных систем офисных помещений](https://wirenboard.com/ru/contents/solutions/itvision_office)
+- [Мониторинг инженерных систем офисных помещений](https://wirenboard.com/ru/solutions/itvision_office)
 ::
