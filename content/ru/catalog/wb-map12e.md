@@ -54,6 +54,8 @@ WB-MAP12E включен в [реестр](https://gisp.gov.ru/goods/#/product/5
 - возможно нанесение логотипа вашей компании.
 
 Поддерживает [Быстрый Modbus](https://wirenboard.com/wiki/Fast_Modbus) ⚡, что позволяет мгновенно доставлять значение действующего напряжения в контроллер Wiren Board.
+
+<br>
 ::
 
 ::product-section{title="Аппаратная часть"}
