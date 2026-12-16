@@ -5,6 +5,7 @@ catalogCover: "wb-map12e/catalog-cover.png"
 images: [
   ["wb-map12e/cover.png"],
   ["wb-map12e/wb-map12e-9.png"],
+  ["wb-map12e/wb-map12e-10.png"],
   ["wb-map12e/wb-map12e-11.png"],
   ["wb-map12e/wb-map12e-12.png"]
 ]
@@ -76,6 +77,8 @@ WB-MAP12E включен в [реестр](https://gisp.gov.ru/goods/#/product/5
 - интерфейс: RS-485, Modbus RTU;
 - расширенный диапазон температуры эксплуатации: -40…+80 °С;
 - корпус на DIN-рейку, 6М (108 x 90 x 58 мм).
+
+<br>
 ::
 
 ::product-section{title="Монтаж без вмешательства в систему электроснабжения"}

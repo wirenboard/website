@@ -64,7 +64,7 @@ Specifications:
 - Supply voltage: 9…28 V DC and 230 V AC.
 - Interface: RS-485, Modbus RTU.
 - Extended operating temperature range: -40…+80 °C.
-- DIN rail housing, 6 modules.
+- DIN rail housing, 3 modules.
 ::
 
 ::product-section{title="Installation without interfering with the power supply system"}

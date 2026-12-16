@@ -79,7 +79,7 @@ Measured parameters:
 
 ::product-section{title="ZigBee technology"}
 :photo{
-  src="wb-msw4-zigbee/wb-msw4-zigbee-3.jpeg"
+  src="wb-msw4-zigbee/wb-msw4-zigbee-3.png"
   width="500px"
   float="right"
 }
