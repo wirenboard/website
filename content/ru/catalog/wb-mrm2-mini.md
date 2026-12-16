@@ -67,7 +67,7 @@ video: [
 
 ::product-section{title="Аппаратная часть"}
 :photo{
-  src="wb-mrm2-mini/wb-mrm2-mini-hardware.png"
+  src="wb-mrm2-mini/wb-mrm2-mini-no-board-angle.png"
   width="500px"
   float="right"
 }
