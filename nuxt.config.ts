@@ -23,8 +23,13 @@ export default defineNuxtConfig({
   serverHandlers: [
     ...['/api/catalog', '/api/catalog/**']
       .map((route) => ({ route, method: 'get' as const, handler: '~~/server/handlers/catalogApi.ts' })),
-    ...['/api/auth/**', '/api/profile', '/api/profile/**']
+    ...['/api/auth/**', '/api/profile', '/api/profile/**', '/api/basket', '/api/basket/**']
       .map((route) => ({ route, handler: '~~/server/handlers/accountApi.ts' })),
+    {
+      route: '/api/catalog/products/*/configure',
+      method: 'post' as const,
+      handler: '~~/server/handlers/accountApi.ts',
+    },
   ],
   runtimeConfig: {
     apiUrl: process.env.NUXT_API_URL,

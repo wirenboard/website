@@ -68,17 +68,25 @@ const cachedCatalogContent = defineCachedFunction(
   },
 );
 
+const catalogContentBySlug = async (event: H3Event, locale: SiteLocale) =>
+  new Map((await cachedCatalogContent(event, locale)).map((entry) => [entry.slug, entry]));
+
+const contentCover = (entry: CatalogContentEntry | undefined, locale: string) => {
+  const image = entry && (entry.catalogCover || entry.cover);
+  return image ? { image: contentPicture(locale, image) } : {};
+};
+
 // the cover and description of the product's content page replace the shop's.
 export const withCatalogContent = async (event: H3Event, locale: SiteLocale, products: CatalogProduct[]) => {
-  const content = new Map((await cachedCatalogContent(event, locale)).map((entry) => [entry.slug, entry]));
+  const content = await catalogContentBySlug(event, locale);
   return products.map((product) => {
     const entry = product.slug ? content.get(product.slug.toLowerCase()) : undefined;
     if (!entry) return product;
-    const image = entry.catalogCover || entry.cover;
-    return {
-      ...product,
-      description: entry.description,
-      ...(image ? { image: contentPicture(locale, image) } : {}),
-    };
+    return { ...product, description: entry.description, ...contentCover(entry, locale) };
   });
+};
+
+export const withCatalogCover = async <T extends CatalogProduct>(event: H3Event, locale: SiteLocale, product: T) => {
+  const entry = product.slug ? (await catalogContentBySlug(event, locale)).get(product.slug.toLowerCase()) : undefined;
+  return { ...product, ...contentCover(entry, locale) };
 };

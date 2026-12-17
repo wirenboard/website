@@ -607,3 +607,132 @@ export interface NewsItem extends NewsListItem {
   content: string;
   related: NewsListItem[];
 }
+
+export interface BasketItemOption {
+  option_id: number;
+  name: string;
+  value_id: number | null;
+  value: string;
+}
+
+export interface BasketItemComponent {
+  component_id: number;
+  product_id: number;
+  sku: string | null;
+  name: string;
+  image: CatalogPicture | null;
+  qty: number;
+  price: CatalogMoney;
+  in_stock: boolean;
+  backorder: boolean;
+  lead_time_days: number | null;
+}
+
+export interface BasketItem {
+  id: string;
+  product: {
+    id: number;
+    slug: string;
+    sku: string | null;
+    name: string;
+    image: CatalogPicture | null;
+    /** 0: no limit */
+    max_per_order: number;
+    has_calculator: boolean;
+  };
+  count: number;
+  options: BasketItemOption[];
+  components: BasketItemComponent[];
+  set: { id: number; name: string | null; sku: string | null } | null;
+  sku: string | null;
+  retail_price: CatalogMoney;
+  price: CatalogMoney;
+  discount: { percent: number; description: string; applied: boolean } | null;
+  components_price: CatalogMoney;
+  total_price: CatalogMoney;
+  sum: CatalogMoney;
+  in_stock: boolean;
+  backorder: boolean;
+  lead_time_days: number | null;
+  can_exchange_lead_time: boolean;
+  exchange_lead_time: boolean;
+}
+
+export interface BasketLimited {
+  component_id: number;
+  name: string | null;
+  max_qty: number;
+  requested: number;
+  message: string;
+}
+
+export interface Basket {
+  items: BasketItem[];
+  count: number;
+  currency: Currency;
+  items_sum: CatalogMoney;
+  promocode_discount: CatalogMoney;
+  bulk_discount: CatalogMoney;
+  partner_discount: CatalogMoney;
+  sum: CatalogMoney;
+  discount: CatalogMoney;
+  total: CatalogMoney;
+  weight: number;
+  promocode: {
+    code: string;
+    kind: 'percent' | 'fix' | 'delivery';
+    notices: { type: string; severity: 'warning' | 'info'; message: string }[];
+  } | null;
+  free_delivery: boolean;
+  order_allowed: boolean;
+  max_lead_time_days: number | null;
+  limited: BasketLimited[];
+  merged: boolean;
+}
+
+export interface BasketComponentChoice {
+  component_id: number;
+  product_id: number;
+  qty: number;
+}
+
+export interface BasketItemChoice {
+  count: number;
+  options: Record<number, number>;
+  components: BasketComponentChoice[];
+}
+
+export interface CatalogConfiguration {
+  product_id: number;
+  count: number;
+  can_order: boolean;
+  options: {
+    option_id: number;
+    value_id: number | null;
+    name: string;
+    value: string;
+    price: CatalogMoney;
+    key: string;
+  }[];
+  components: {
+    component_id: number;
+    product_id: number;
+    sku: string;
+    name: string;
+    qty: number;
+    price: CatalogMoney;
+    key: string;
+  }[];
+  set: { id: number; name: string; sku: string | null } | null;
+  sku: string | null;
+  price: CatalogMoney;
+  components_price: CatalogMoney;
+  total: CatalogMoney;
+  sum: CatalogMoney;
+  available: number;
+  in_stock: boolean;
+  lead_time_days: number | null;
+  production_time_days: number | null;
+  conflicts: { key: string; conflicts_with: string }[];
+  limited: { component_id: number; name: string; max_qty: number; requested: number }[];
+}

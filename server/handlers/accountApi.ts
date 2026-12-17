@@ -1,6 +1,11 @@
 import { appendResponseHeader } from 'h3';
 
-const allowedPath = /^(?:auth\/(?:me|csrf|code|code\/verify|logout)|profile(?:\/emails(?:\/(?:verify|\d+))?)?)$/;
+const allowedPath = new RegExp(`^(?:${[
+  String.raw`auth/(?:me|csrf|code|code/verify|logout)`,
+  String.raw`profile(?:/emails(?:/(?:verify|\d+))?)?`,
+  String.raw`basket(?:/items(?:/[\w-]+)?)?`,
+  String.raw`catalog/products/\d+/configure`,
+].join('|')})$`);
 
 const FORWARDED_REQUEST_HEADERS = ['cookie', 'content-type', 'x-csrftoken'];
 const FORWARDED_RESPONSE_HEADERS = ['content-type', 'retry-after'];

@@ -1,4 +1,4 @@
-import type { CatalogCategoryWithProducts, CatalogProduct, CatalogResponse } from '#shared/types';
+import type { CatalogCategoryWithProducts, CatalogProduct, CatalogProductDetail, CatalogResponse } from '#shared/types';
 
 // only the paths of the catalog API: anything else (.., other endpoints of the gateway) is 404
 const allowedPath = /^(?:search|pricelist(?:\.xlsx)?|categories(?:\/[^/]+)?|products\/(?:by-sku\/)?[^/]+)?$/;
@@ -37,6 +37,9 @@ export default defineEventHandler(async (event) => {
   if (segments[0] === 'categories' && segments.length === 2) {
     const category = await fetchCatalogApi<CatalogCategoryWithProducts>(event, locale, apiPath);
     return { ...category, products: await withCatalogContent(event, locale, category.products) };
+  }
+  if (segments[0] === 'products') {
+    return withCatalogCover(event, locale, await fetchCatalogApi<CatalogProductDetail>(event, locale, apiPath));
   }
   return fetchCatalogApi(event, locale, apiPath);
 });

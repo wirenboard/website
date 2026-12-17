@@ -16,6 +16,7 @@ const { data } = await useLocalizedData(`/catalog/${slug}`);
 // the page shows this component only with its document, so this is a <product> put somewhere else
 if (!data.value) throw createError({ statusCode: 404, statusMessage: 'Product not found' });
 const { data: product } = await useProduct(data.value.article);
+const { open: openCalculator } = useCalculator();
 
 const invTotal = computed(() => {
   const expected = product.value?.stock.expected;
@@ -109,17 +110,23 @@ const priceText = (money: CatalogMoney) => {
           </ul>
         </div>
         <button
-          :class="{
-            'product-orderButton': true,
-            'add-to-basket-set': product?.has_calculator,
-            'add-to-basket': !product?.has_calculator,
-          }"
+          v-if="product?.has_calculator"
+          class="product-orderButton"
+          type="button"
+          :disabled="!product.can_order"
+          @click="openCalculator({ product })"
+        >
+          {{ t('chooseOptions') }}
+        </button>
+        <button
+          v-else
+          class="product-orderButton add-to-basket"
           :data-product_id="product?.id"
           data-count="1"
           type="button"
           :disabled="!product?.can_order"
         >
-          {{ product?.has_calculator ? t('chooseOptions') : t('addToBasket') }}
+          {{ t('addToBasket') }}
         </button>
       </aside>
     </div>
@@ -146,12 +153,12 @@ const priceText = (money: CatalogMoney) => {
 
     <div class="product-section" id="options" v-if="product?.options?.length">
       <h2>{{ t('options') }}</h2>
-      <ProductOptions :product-id="product.id" type="option" :options="product.options" />
+      <ProductOptions :product="product" type="option" :options="product.options" />
     </div>
 
     <div class="product-section" id="components" v-if="product?.components?.length">
       <h2>{{ t('components') }}</h2>
-      <ProductOptions :product-id="product.id" type="component" :options="product.components" />
+      <ProductOptions :product="product" type="component" :options="product.components" />
     </div>
   </article>
 </template>

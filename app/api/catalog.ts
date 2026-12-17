@@ -1,6 +1,8 @@
 import type { AsyncDataOptions } from '#app';
 import type {
+  BasketItemChoice,
   CatalogCategory,
+  CatalogConfiguration,
   CatalogCategoryWithProducts,
   CatalogProduct,
   CatalogProductDetail,
@@ -51,3 +53,20 @@ export const useCatalog = () => {
 
 export const searchCatalog = (locale: string, query: string, signal?: AbortSignal) =>
   $fetch<CatalogProduct[]>('/api/catalog/search', { params: { q: query, locale }, signal });
+
+export const fetchCatalogProduct = (locale: string, by: { sku: string } | { slug: string }) => {
+  const path = 'sku' in by ? `by-sku/${encodeURIComponent(by.sku)}` : encodeURIComponent(by.slug);
+  return $fetch<CatalogProductDetail>(`/api/catalog/products/${path}`, { query: { locale } });
+};
+
+export const configureCatalogProduct = (
+  locale: string,
+  id: number,
+  body: BasketItemChoice,
+  signal?: AbortSignal,
+) => $fetch<CatalogConfiguration>(`/api/catalog/products/${id}/configure`, {
+  method: 'POST',
+  body,
+  query: { locale },
+  signal,
+});

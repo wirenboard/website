@@ -1,5 +1,6 @@
 import { appendResponseHeader } from 'h3';
 import type { FetchError } from 'ofetch';
+import { sendApi as send } from '~/api/gateway';
 import type { CodeSent, ProfileEmail, SessionUser, UserProfile } from '#shared/types';
 
 const isUnauthorized = (error: unknown) => (error as FetchError).statusCode === 401;
@@ -18,18 +19,6 @@ export const fetchSession = async (): Promise<SessionUser | null> => {
     if (isUnauthorized(error)) return null;
     throw error;
   }
-};
-
-const csrfToken = () => document.cookie.match(/(?:^|;\s*)csrftoken=([^;]*)/)?.[1];
-
-const send = async <T>(path: string, method: 'POST' | 'PATCH' | 'DELETE', body?: object, locale?: string) => {
-  if (!csrfToken()) await $fetch('/api/auth/csrf');
-  return $fetch<T>(`/api${path}`, {
-    method,
-    body,
-    query: locale ? { locale } : undefined,
-    headers: { 'X-CSRFToken': csrfToken() ?? '' },
-  });
 };
 
 export const requestLoginCode = (locale: string, body: { email: string; captcha: string }) =>

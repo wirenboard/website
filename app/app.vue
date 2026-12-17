@@ -35,6 +35,7 @@ const alternates = computed(() => {
 });
 
 const contacts = computed(() => siteContacts(locale.value));
+const { requested: calculatorRequested } = useCalculator();
 
 useHead({
   // the page language for screen readers, hyphenation and translators
@@ -89,6 +90,7 @@ watch(locale, (value) => {
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>
+  <LazyCalculator v-if="calculatorRequested" />
 </template>
 
 <i18n>

@@ -8,6 +8,7 @@ const props = defineProps<{
 
 const { t, locale } = useI18n();
 const { resolve } = useSiteLink();
+const { open: openCalculator } = useCalculator();
 
 const productUrl = computed(() => (props.product.slug ? resolve(`/product/${props.product.slug.toLowerCase()}`) : undefined));
 
@@ -81,9 +82,8 @@ const prices = computed(() => {
               <button
                 v-if="product.has_calculator"
                 type="button"
-                class="productCard-btn add-to-basket-set"
-                :data-product_id="product.id"
-                data-count="1"
+                class="productCard-btn"
+                @click="openCalculator({ sku: product.sku })"
               >
                 {{ t('openCalc') }}
               </button>
