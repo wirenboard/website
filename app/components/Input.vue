@@ -14,7 +14,7 @@ const props = defineProps<{
   pattern?: string;
   title?: string;
   errorMessage?: string;
-  size?: 'default' | 'large';
+  size?: 'small' | 'default' | 'large';
 }>();
 
 const model = defineModel<string>();
@@ -53,7 +53,8 @@ const hasError = computed(() => error.value || !!props.errorMessage);
           'input-filled': !!model,
           'input-error': hasError,
           'input-hasAction': !!$slots.action,
-          'input-large': size === 'large'
+          'input-large': size === 'large',
+          'input-small': size === 'small'
         }"
         :id="id"
         :autofocus="autofocus"
@@ -146,6 +147,22 @@ const hasError = computed(() => error.value || !!props.errorMessage);
 
 .input:disabled + .input-label {
   color: #aaa;
+}
+
+.input-small {
+  padding: 22px 12px 6px;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.input-small + .input-label {
+  font-size: 15px;
+}
+
+.input-small:not(:placeholder-shown) + .input-label,
+.input-small:focus + .input-label {
+  top: 6px;
+  font-size: 12px;
 }
 
 .input-large {

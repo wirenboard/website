@@ -21,5 +21,3 @@ export const cancelUserOrder = (locale: string, id: number) =>
   );
 
 export const userOrderUpdUrl = (locale: string, id: number) => `/${locale}/ng/api/v1/user/orders/${id}/upd/`;
-
-export const checkSignedIn = (locale: string) => $fetch(`/${locale}/ng/api/v1/user/orders/`);

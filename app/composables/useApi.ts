@@ -14,14 +14,8 @@ export type ApiOptions<T> = AsyncDataOptions<T> & {
   prefill?: () => T | null | undefined;
 };
 
-export const useApi = async <T>(
-  url: string,
-  params?: MaybeRef<Record<string, any>> | null,
-  opts?: ApiOptions<T>,
-): Promise<_AsyncData<PickFrom<T, KeysOf<T>> | null, NuxtError<unknown> | null>> => {
+export const apiHeaders = (): Record<string, string> => {
   const config = useRuntimeConfig();
-  const { locale } = useI18n();
-
   const headers: Record<string, string> = {};
 
   if (import.meta.server) {
@@ -43,10 +37,24 @@ export const useApi = async <T>(
       headers['Authorization'] = `Basic ${btoa(`${config.public.siteLogin}:${config.public.sitePassword}`)}`;
     }
   }
+  return headers;
+};
+
+export const apiBaseUrl = (locale: string) => {
+  const apiBase = import.meta.server ? (useRuntimeConfig().apiUrl || '') : '';
+  return `${apiBase}/${locale}/ng/api/v1`;
+};
+
+export const useApi = async <T>(
+  url: string,
+  params?: MaybeRef<Record<string, any>> | null,
+  opts?: ApiOptions<T>,
+): Promise<_AsyncData<PickFrom<T, KeysOf<T>> | undefined, NuxtError<unknown> | undefined>> => {
+  const { locale } = useI18n();
+  const headers = apiHeaders();
 
   const userId = import.meta.server ? useRequestHeader('x-wb-user-id') : undefined;
-  const apiBase = import.meta.server ? (config.apiUrl || '') : '';
-  const baseURL = `${apiBase}/${locale.value}/ng/api/v1`;
+  const baseURL = apiBaseUrl(locale.value);
 
   const { method, body, key, prefill, ...asyncDataOpts } = opts ?? {};
 

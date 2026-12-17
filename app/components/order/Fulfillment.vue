@@ -13,7 +13,7 @@ const props = defineProps<{
   basketData: BasketData;
   recentAddresses?: RecentAddress[];
   fieldErrors?: Record<string, string>;
-  deliveryInfo: AvailableDeliveriesInfo | null;
+  deliveryInfo: AvailableDeliveriesInfo | null | undefined;
   deliveryErrorKind: DeliveryError | null;
 }>();
 const { basketData, recentAddresses, fieldErrors, deliveryInfo, deliveryErrorKind } = toRefs(props);

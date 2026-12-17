@@ -2,7 +2,7 @@
 import type { PaymentsInfo } from '#shared/types';
 import Alert from '~/components/Alert.vue';
 
-const props = defineProps<{ paymentsInfo: PaymentsInfo | null; country?: number }>();
+const props = defineProps<{ paymentsInfo: PaymentsInfo | null | undefined; country?: number }>();
 const paymentType = defineModel<string>('paymentType');
 
 const BELARUS_COUNTRY_ID = 112;

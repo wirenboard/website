@@ -48,6 +48,8 @@ const reopen = (label: string) => {
 <style scoped>
 .siteNav-list {
   display: flex;
+  justify-content: space-between;
+  gap: 18px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -55,11 +57,6 @@ const reopen = (label: string) => {
 
 .siteNav-item {
   position: relative;
-  margin-right: 30px;
-}
-
-.siteNav-item:last-child {
-  margin-right: 0;
 }
 
 .siteNav-link {
@@ -162,7 +159,7 @@ const reopen = (label: string) => {
 }
 
 .siteNav-drop li + li {
-  margin-top: 24px;
+  margin-top: 18px;
 }
 
 .siteNav-dropLink {

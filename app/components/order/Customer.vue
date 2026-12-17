@@ -61,11 +61,11 @@ const validateInn = (value: string): string => {
   if (!/^\d{10}$|^\d{12}$/.test(inn)) return t('innInvalid');
   const d = inn.split('').map(Number);
   if (d.length === 10) {
-    const check = [2, 4, 10, 3, 5, 9, 4, 6, 8].reduce((s, w, i) => s + w * d[i], 0) % 11 % 10;
+    const check = [2, 4, 10, 3, 5, 9, 4, 6, 8].reduce((s, w, i) => s + w * d[i]!, 0) % 11 % 10;
     if (check !== d[9]) return t('innChecksum');
   } else {
-    const c1 = [7, 2, 4, 10, 3, 5, 9, 4, 6, 8].reduce((s, w, i) => s + w * d[i], 0) % 11 % 10;
-    const c2 = [3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8].reduce((s, w, i) => s + w * d[i], 0) % 11 % 10;
+    const c1 = [7, 2, 4, 10, 3, 5, 9, 4, 6, 8].reduce((s, w, i) => s + w * d[i]!, 0) % 11 % 10;
+    const c2 = [3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8].reduce((s, w, i) => s + w * d[i]!, 0) % 11 % 10;
     if (c1 !== d[10] || c2 !== d[11]) return t('innChecksum');
   }
   return '';

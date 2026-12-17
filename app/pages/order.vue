@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import Alert from '~/components/Alert.vue';
 import Button from '~/components/Button.vue';
+import SectionCard from '~/components/SectionCard.vue';
 import {
   DeliveryType,
   OrderErrorKind,
@@ -107,7 +108,7 @@ const { submitPending, orderError, orderErrorKind, fieldErrors, makeOrder } = aw
   <form v-else ref="formRef" class="order" @submit.prevent="makeOrder">
     <div class="order-layout">
       <div class="order-mainColumn">
-        <fieldset class="order-sectionCard">
+        <SectionCard>
           <OrderCustomer
             v-model:payerType="payerType"
             v-model:individual="individual"
@@ -118,9 +119,9 @@ const { submitPending, orderError, orderErrorKind, fieldErrors, makeOrder } = aw
             :recentOrgs="orderInfo!.recentOrgs"
             :fieldErrors="fieldErrors"
           />
-        </fieldset>
+        </SectionCard>
 
-        <fieldset class="order-sectionCard">
+        <SectionCard>
           <OrderFulfillment
             v-model:deliveryType="deliveryType"
             v-model:deliveryData="deliveryData"
@@ -131,19 +132,19 @@ const { submitPending, orderError, orderErrorKind, fieldErrors, makeOrder } = aw
             :recentAddresses="orderInfo!.recentAddresses"
             :fieldErrors="fieldErrors"
           />
-        </fieldset>
+        </SectionCard>
 
-        <fieldset class="order-sectionCard">
+        <SectionCard>
           <OrderPayment
             v-model:paymentType="paymentType"
             :paymentsInfo="paymentsInfo"
             :country="country"
           />
-        </fieldset>
+        </SectionCard>
       </div>
 
       <div class="order-checkoutColumn">
-        <div class="order-sectionCard order-checkoutCard">
+        <div class="order-checkoutCard">
           <Alert v-if="orderError && !Object.keys(fieldErrors).length" variant="error" class="order-error">
             <i18n-t :keypath="orderErrorKind === OrderErrorKind.Payment ? 'paymentError' : 'error'">
               <template #office>
@@ -213,28 +214,6 @@ const { submitPending, orderError, orderErrorKind, fieldErrors, makeOrder } = aw
   gap: 24px;
 }
 
-.order-sectionCard {
-  background: #fff;
-  border-radius: 12px;
-  padding: 20px;
-  border: 1px solid var(--border-color) !important;
-}
-
-fieldset.order-sectionCard {
-  border: none;
-  margin: 0;
-  min-width: 0;
-}
-
-.order-sectionCard legend {
-  text-transform: uppercase;
-  font-size: 28px;
-  font-weight: 500;
-  line-height: 1em;
-  margin-bottom: 4px;
-  padding: 0 6px;
-}
-
 #wrapper {
   overflow: visible;
 }
@@ -247,6 +226,12 @@ fieldset.order-sectionCard {
 }
 
 .order-checkoutCard {
+  box-sizing: border-box;
+  padding: 24px;
+  border: 1px solid var(--card-border-color);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: var(--card-shadow);
   width: 100%;
   z-index: 10;
   margin-top: 14px;
@@ -273,8 +258,8 @@ fieldset.order-sectionCard {
 }
 
 @media (max-width: 768px) {
-  .order-sectionCard {
-    padding: 16px;
+  .order-checkoutCard {
+    padding: 16px 20px;
   }
 }
 

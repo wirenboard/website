@@ -187,9 +187,9 @@ export const siteNavigation = (locale: string, placement: 'header' | 'footer') =
 export const siteContacts = (locale: string) => contacts[locale] ?? contacts.ru!;
 
 export const organizationAddress = (locale: string) => (locale === 'en'
-  ? { '@type': 'PostalAddress', addressLocality: 'Astana', addressCountry: 'KZ' }
+  ? { '@type': 'PostalAddress' as const, addressLocality: 'Astana', addressCountry: 'KZ' }
   : {
-    '@type': 'PostalAddress',
+    '@type': 'PostalAddress' as const,
     streetAddress: 'Лихачевский проезд, 6с1, 4 этаж',
     addressLocality: 'Долгопрудный',
     addressRegion: 'Московская область',
@@ -200,20 +200,20 @@ const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
 
 export const organizationContactPoints = (locale: string, siteContacts: SiteContacts) => [
   {
-    '@type': 'ContactPoint',
+    '@type': 'ContactPoint' as const,
     contactType: 'sales',
     telephone: siteContacts.phones.map((phone) => phone.href.replace(/^tel:/, '')),
     email: siteContacts.email,
     availableLanguage: locale === 'en' ? ['English', 'Russian'] : ['Russian'],
     hoursAvailable: {
-      '@type': 'OpeningHoursSpecification',
+      '@type': 'OpeningHoursSpecification' as const,
       dayOfWeek: WEEKDAYS,
       opens: locale === 'en' ? '09:00:00+01:00' : '10:00:00+03:00',
       closes: locale === 'en' ? '16:00:00+01:00' : '18:00:00+03:00',
     },
   },
   {
-    '@type': 'ContactPoint',
+    '@type': 'ContactPoint' as const,
     contactType: 'technical support',
     url: 'https://support.wirenboard.com/',
     availableLanguage: ['Russian', 'English'],

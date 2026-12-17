@@ -21,13 +21,13 @@ const { resolve } = useSiteLink();
 // The same trail for search engines (JSON-LD BreadcrumbList): home, the crumbs with a link, the
 // page itself (a crumb without `item` is the current page).
 useSchemaOrg([
-  defineBreadcrumb({
-    itemListElement: () => [
+  defineBreadcrumb(computed(() => ({
+    itemListElement: [
       { name: t('home'), item: resolve('/') },
       ...props.breadcrumbs.filter((crumb) => crumb.to).map((crumb) => ({ name: crumb.label, item: resolve(crumb.to!) })),
       { name: props.pageName ?? props.title },
     ],
-  }),
+  }))),
 ]);
 </script>
 

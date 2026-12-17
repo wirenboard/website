@@ -59,10 +59,13 @@ pnpm dev
 файл не попадает.
 
 ```bash
-# Магазин на PHP: вход, корзина, заказы, новости
+# Магазин на PHP: корзина, заказы, новости
 NUXT_API_URL=http://localhost:8321
-# API gateway (api_v2): каталог, категории, товары, цены, поиск, прайс-лист
+# API gateway (api_v2): каталог, категории, товары, цены, поиск, прайс-лист, вход и профиль
 NUXT_API_GATEWAY=http://localhost:8543
+# reCAPTCHA v2 формы входа: ключ сайта в паре с RECAPTCHA_V2_SECRET_KEY у api_v2;
+# пустой — форма без капчи (api_v2 тогда тоже не должен её требовать)
+NUXT_PUBLIC_RECAPTCHA_SITE_KEY=
 
 # Basic-авторизация, если магазин стоит на закрытом тестовом стенде
 NUXT_SITE_LOGIN=
@@ -90,6 +93,7 @@ NUXT_PUBLIC_CARTO_API_KEY=
 | Адрес на сайте | Куда уходит |
 | --- | --- |
 | `/api/catalog/…?locale=ru` | `NUXT_API_GATEWAY/api_v2/catalog/…` |
+| `/api/auth/…`, `/api/profile/…` | `NUXT_API_GATEWAY/api_v2/auth/…`, `…/profile/…` (вход по коду, профиль; кука `PHPSESSID` не передаётся) |
 | `/ru/ng/api/…`, `/en/ng/api/…` | `NUXT_API_URL` |
 
 ### Полезные команды

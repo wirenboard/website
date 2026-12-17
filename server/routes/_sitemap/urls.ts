@@ -1,3 +1,5 @@
+// explicit: the auto-import type of the app's queryCollection (no event) shadows the server one
+import { queryCollection } from '@nuxt/content/nitro';
 import type { H3Event } from 'h3';
 import type { ContentSection } from '#shared/content-sections';
 import {

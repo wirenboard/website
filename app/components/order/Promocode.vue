@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import Button from '~/components/Button.vue';
 import Alert from '~/components/Alert.vue';
-import type { PromocodeNotice } from '#shared/types';
+import type { AvailableDeliveriesInfo, BasketPricingResponse, PromocodeNotice } from '#shared/types';
 import { usePromocodeCheck } from '~/api/order';
 
 const { t } = useI18n();

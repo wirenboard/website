@@ -1,4 +1,6 @@
 import type { H3Event } from 'h3';
+// explicit: the auto-import type of the app's queryCollection (no event) shadows the server one
+import { queryCollection } from '@nuxt/content/nitro';
 import { toHtml } from 'hast-util-to-html';
 import { type Handler, toHast } from 'mdast-util-to-hast';
 import { isMinimarkTree, minimarkToMdc, type MinimarkNode } from '#shared/minimark';

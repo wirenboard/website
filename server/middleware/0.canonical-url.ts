@@ -9,6 +9,10 @@ import { DEFAULT_LOCALE, isSiteLocale, LOCALE_COOKIE, localizedPath, type SiteLo
 //   /ru/pages/contacts/              → /ru/contacts       (old PHP site address)
 //   /ru/pages/reliability/           → /ru/articles/reliability  (an article there)
 //   /ru/user/login2/                 → /ru/login          (the login page of the old site)
+//   /ru/user/login2/code/?email=…&code=…  → /ru/login?email=…&code=…  (its link in the email)
+//   /ru/user/emails/…, /ru/user/logout/  → /ru/user/settings  (other pages of the old account)
+//   /ru/user/emails/create/code/?email=…&code=…  → /ru/user/settings?addEmail=…&code=…
+//                                      (the link in its email that adds an address)
 //   /ru/contents/product/WB-MGE-v3/  → /ru/product/wb-mge-v3  (earlier address of this site;
 //                                      product slugs are lower case in content/)
 // The root / has no page of its own: it sends to the visitor's locale with a 302 — the cookie of
@@ -32,10 +36,17 @@ const currentPagePath = async (event: H3Event, locale: SiteLocale, path: string)
     }
   }
   return path
-    .replace(/^\/user\/login2?$/, '/login')
+    .replace(/^\/user\/login2?(?:\/code)?$/, '/login')
+    .replace(/^\/user\/(?:emails(?:\/.*)?|logout)$/, '/user/settings')
     .replace(/^\/news\/product\/([^/]+)$/, '/product/$1')
     .replace(/^\/(?:contents|pages)(?=\/|$)/, '')
     .replace(/^\/product\/([^/]+)$/, (all, slug: string) => `/product/${slug.toLowerCase()}`);
+};
+
+const currentQuery = (path: string, query: URLSearchParams) => {
+  if (/^\/user\/emails\/create\/code$/.test(path)) {
+    return `?${new URLSearchParams({ addEmail: query.get('email') ?? '', code: query.get('code') ?? '' })}`;
+  }
 };
 
 // Languages of visitors who read Russian more likely than English.
@@ -83,6 +94,6 @@ export default defineEventHandler(async (event) => {
   // only, so there the slash is dropped as everywhere.
   if (import.meta.dev && original === `${encodeURI(target)}/`) return;
   if (encodeURI(target) !== original) {
-    return sendRedirect(event, `${encodeURI(target)}${url.search}`, 301);
+    return sendRedirect(event, `${encodeURI(target)}${currentQuery(path, url.searchParams) ?? url.search}`, 301);
   }
 });

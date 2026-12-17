@@ -2,12 +2,12 @@ import { FilterDateKeys } from '#shared/constants';
 import type { Category } from '#shared/types';
 import type { ContentDocument } from '~/composables/localizedData';
 
-export const getFilteredByCategory = (data: ContentDocument[] | null, category: Category) => data!
+export const getFilteredByCategory = (data: ContentDocument[] | null | undefined, category: Category) => data!
   .filter((item) => item.category === category.name)
   .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
 // a copy: sorting the reactive array in place during render would re-trigger the render
-export const getFilteredByDate = (data: ContentDocument[] | null, dateFilter?: string) => [...data!]
+export const getFilteredByDate = (data: ContentDocument[] | null | undefined, dateFilter?: string) => [...data!]
   .sort((a, b) => dateFilter === FilterDateKeys.ASC
     ? new Date(b.date).getTime() - new Date(a.date).getTime() : new Date(a.date).getTime() - new Date(b.date).getTime() );
 

@@ -9,6 +9,14 @@ const open = defineModel<boolean>('open', { required: true });
 const { t } = useI18n();
 const { resolve, isActive } = useSiteLink();
 const homePath = computed(() => resolve('/'));
+const user = useUser();
+const localePath = useLocalePath();
+const { logOut, pending: loggingOut } = useLogOut();
+
+const logOutAndClose = async () => {
+  close();
+  await logOut();
+};
 
 // The section of the current page starts expanded.
 const expanded = ref<string | null>(null);
@@ -88,6 +96,12 @@ onBeforeUnmount(() => {
           </NuxtLink>
         </li>
       </ul>
+
+      <div v-if="user" class="mobileNav-account">
+        <NuxtLink :to="localePath('/user/orders')" class="mobileNav-link" @click="close">{{ t('orders') }}</NuxtLink>
+        <NuxtLink :to="localePath('/user/settings')" class="mobileNav-link" @click="close">{{ t('settings') }}</NuxtLink>
+        <button type="button" class="mobileNav-link" :disabled="loggingOut" @click="logOutAndClose">{{ t('logout') }}</button>
+      </div>
     </div>
   </div>
 </template>
@@ -222,6 +236,11 @@ onBeforeUnmount(() => {
   padding: 0 0 8px;
 }
 
+.mobileNav-account {
+  padding: 8px 0 24px;
+  border-top: 1px solid var(--site-border-color);
+}
+
 .mobileNav-sublink {
   display: block;
   padding: 8px 20px 8px 36px;
@@ -236,11 +255,17 @@ onBeforeUnmount(() => {
 {
   "ru": {
     "menu": "Меню",
-    "close": "Закрыть меню"
+    "close": "Закрыть меню",
+    "orders": "Мои заказы",
+    "settings": "Настройки",
+    "logout": "Выйти"
   },
   "en": {
     "menu": "Menu",
-    "close": "Close menu"
+    "close": "Close menu",
+    "orders": "My orders",
+    "settings": "Settings",
+    "logout": "Log out"
   }
 }
 </i18n>

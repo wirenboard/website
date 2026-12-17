@@ -19,9 +19,13 @@ export default defineNuxtConfig({
       useAsyncData: { deep: true },
     },
   },
-  // one handler for the catalog API: /** does not match /api/catalog itself
-  serverHandlers: ['/api/catalog', '/api/catalog/**']
-    .map((route) => ({ route, method: 'get' as const, handler: '~~/server/handlers/catalogApi.ts' })),
+  // one handler per API: /** does not match /api/catalog itself
+  serverHandlers: [
+    ...['/api/catalog', '/api/catalog/**']
+      .map((route) => ({ route, method: 'get' as const, handler: '~~/server/handlers/catalogApi.ts' })),
+    ...['/api/auth/**', '/api/profile', '/api/profile/**']
+      .map((route) => ({ route, handler: '~~/server/handlers/accountApi.ts' })),
+  ],
   runtimeConfig: {
     apiUrl: process.env.NUXT_API_URL,
     apiGateway: process.env.NUXT_API_GATEWAY,
@@ -37,6 +41,7 @@ export default defineNuxtConfig({
       dadataKey: process.env.NUXT_PUBLIC_DADATA_KEY,
       yaMapKey: process.env.NUXT_PUBLIC_YA_MAP_KEY,
       cartoApiKey: process.env.NUXT_PUBLIC_CARTO_API_KEY,
+      recaptchaSiteKey: process.env.NUXT_PUBLIC_RECAPTCHA_SITE_KEY,
       siteUrl,
       // Site-wide counters (app/plugins/analytics.client.ts), on the production site only:
       // test stands set NUXT_SITE_ENV=staging (app/composables/useCountersEnabled.ts).
@@ -218,13 +223,12 @@ export default defineNuxtConfig({
       },
       '/ru/ng/api/**': { proxy: `${process.env.NUXT_API_URL}/ru/ng/api/**` },
       '/en/ng/api/**': { proxy: `${process.env.NUXT_API_URL}/en/ng/api/**` },
-      // service pages: out of search results (and out of sitemap.xml)
       '/ru/order': { robots: false },
       '/en/order': { robots: false },
-      '/ru/login': { robots: false },
-      '/en/login': { robots: false },
-      '/ru/user/**': { robots: false },
-      '/en/user/**': { robots: false },
+      '/ru/login': { robots: false, headers: { 'cache-control': 'private, no-store' } },
+      '/en/login': { robots: false, headers: { 'cache-control': 'private, no-store' } },
+      '/ru/user/**': { robots: false, headers: { 'cache-control': 'private, no-store' } },
+      '/en/user/**': { robots: false, headers: { 'cache-control': 'private, no-store' } },
     },
   },
 });

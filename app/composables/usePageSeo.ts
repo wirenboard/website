@@ -34,7 +34,8 @@ export const usePageSeo = (seo: PageSeo) => {
     ogTitle: title,
     ogDescription: description,
     ogImage: image,
-    ogType: () => toValue(seo.type) ?? 'website',
+    // unhead's types know no og:type product (Open Graph products of Facebook and Pinterest)
+    ogType: () => (toValue(seo.type) ?? 'website') as 'website',
     twitterCard: 'summary_large_image',
   });
 

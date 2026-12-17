@@ -1,4 +1,1 @@
-export default defineNuxtRouteMiddleware(() => {
-  if (import.meta.server) return;
-  return requireLogin();
-});
+export default defineNuxtRouteMiddleware((to) => requireLogin(to));

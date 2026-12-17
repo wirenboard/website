@@ -11,7 +11,7 @@ const route = useRoute();
 const pageLocales = useState<string[]>('page-locales', () => []);
 const linkTo = (code: string) => withHomeSlash(
   !pageLocales.value.length || pageLocales.value.includes(code)
-    ? switchLocalePath(code)
+    ? switchLocalePath(code as SiteLocale)
     : localizedPath(code as SiteLocale, otherLocaleFallback(splitLocale(route.path).path)),
 );
 
@@ -146,7 +146,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick));
 }
 
 .languageSwitch-drop li + li {
-  margin-top: 24px;
+  margin-top: 18px;
 }
 
 .languageSwitch-link {

@@ -12,7 +12,7 @@ const DELIVERY_DATA_KEYS = [
 const normalizeDeliveryData = (value: Record<string, any>) =>
   DELIVERY_DATA_KEYS.map((key) => `${key}=${value[key] ?? ''}`).join('|');
 
-export const useOrderDelivery = async (orderInfo: Ref<OrderInfo | null>, country: Ref<number>, prefill?: OrderPrefill) => {
+export const useOrderDelivery = async (orderInfo: Ref<OrderInfo | null | undefined>, country: Ref<number>, prefill?: OrderPrefill) => {
   const deliveryData = ref(orderInfo.value!.deliveryData);
   const deliveryType = ref(orderInfo.value!.deliveryType);
 

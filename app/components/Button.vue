@@ -5,8 +5,8 @@ withDefaults(defineProps<{
   id?: string;
   label: string;
   type?: 'button' | 'submit';
-  variant: 'primary' | 'secondary';
-  outlined: boolean;
+  variant?: 'primary' | 'secondary';
+  outlined?: boolean;
   size?: 'small' | 'default' | 'large';
   isLoading?: boolean;
 }>(), {

@@ -9,6 +9,8 @@ const props = withDefaults(defineProps<{ id: string; label?: string; withoutScri
 onMounted(() => {
   if (!props.withoutScript) {
     useHead({
+      // The loader reads its settings from the text of its own tag; the types of unhead allow no text
+      // in a tag with src (a browser does not run it).
       script: [{
         src: 'https://timepad.ru/js/tpwf/loader/min/loader.js',
         defer: true,
@@ -16,7 +18,7 @@ onMounted(() => {
         'data-timepad-customized': 166726,
         'data-timepad-widget-v2': 'event_register',
         innerHTML: `(function(){return {"event" : {"id" : ${props.id} }, "hidePreloading" : true, "display" : "popup", "popup" : {"triggerSelector" : "#timepad_twf_register_${props.id}"}}})();`
-      }]
+      } as unknown as { src: string }]
     });
   }
 });

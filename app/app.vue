@@ -29,8 +29,8 @@ const alternates = computed(() => {
   if (pageLocales.value.length < 2 || listPage.value) return [];
   const xDefault = isHome.value ? '/' : localizedPath(DEFAULT_LOCALE, pagePath.value);
   return [
-    ...pageLocales.value.map((code) => ({ rel: 'alternate', hreflang: code, href: url(localizedPath(code, pagePath.value)) })),
-    { rel: 'alternate', hreflang: 'x-default', href: url(xDefault) },
+    ...pageLocales.value.map((code) => ({ rel: 'alternate' as const, hreflang: code, href: url(localizedPath(code, pagePath.value)) })),
+    { rel: 'alternate' as const, hreflang: 'x-default', href: url(xDefault) },
   ];
 });
 
@@ -50,17 +50,18 @@ useHead({
 // JSON-LD (nuxt-schema-org): the organization, the site and the page. Pages add their own
 // entities to the same graph: breadcrumbs (PageHeading), Article (useContentHead), Product.
 useSchemaOrg([
-  defineOrganization({
+  defineOrganization(computed(() => ({
     name: 'Wiren Board',
     // search engines want a square logo; og-image.png is a wide banner
     logo: '/img/favicon.png',
     foundingDate: '2013',
-    email: () => contacts.value.email,
-    telephone: () => contacts.value.phones.map((phone) => phone.href.replace(/^tel:/, '')),
-    sameAs: () => contacts.value.socials.map((social) => social.href),
-    address: () => organizationAddress(locale.value),
-    contactPoint: () => organizationContactPoints(locale.value, contacts.value),
-  }),
+    email: contacts.value.email,
+    // all the phones: JSON-LD allows a list, the types of schema-org only one
+    telephone: contacts.value.phones.map((phone) => phone.href.replace(/^tel:/, '')) as unknown as string,
+    sameAs: contacts.value.socials.map((social) => social.href),
+    address: organizationAddress(locale.value),
+    contactPoint: organizationContactPoints(locale.value, contacts.value),
+  }))),
   defineWebSite({ name: 'Wiren Board' }),
   defineWebPage(),
 ]);

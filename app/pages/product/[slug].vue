@@ -50,19 +50,19 @@ const offerPrice = computed(() => {
 });
 
 useSchemaOrg([
-  defineProduct({
-    name: productTitle,
-    sku: () => data.value!.article,
-    brand: { '@type': 'Brand', name: 'Wiren Board' },
-    image: () => image.value || undefined,
-    description: () => data.value!.metaDescription || undefined,
-    offers: () => (product.value && offerPrice.value
+  defineProduct(computed(() => ({
+    name: productTitle.value,
+    sku: data.value!.article,
+    brand: { '@type': 'Brand' as const, name: 'Wiren Board' },
+    image: image.value || undefined,
+    description: data.value!.metaDescription || undefined,
+    offers: product.value && offerPrice.value
       ? [{
           ...offerPrice.value,
-          availability: product.value.discontinued ? 'Discontinued' : product.value.can_order ? 'InStock' : 'OutOfStock',
+          availability: product.value.discontinued ? 'Discontinued' as const : product.value.can_order ? 'InStock' as const : 'OutOfStock' as const,
         }]
-      : undefined),
-  }),
+      : undefined,
+  }))),
 ]);
 </script>
 

@@ -6,9 +6,7 @@ export interface Category {
   sub_category?: Category[];
 }
 
-export interface Categories {
-  [locale: Locale]: Category[];
-}
+export type Categories = Record<Locale, Category[]>;
 
 export interface District {
   value: string;
@@ -17,9 +15,7 @@ export interface District {
   zoom: number;
 }
 
-export interface Districts {
-  [locale: Locale]: District[];
-}
+export type Districts = Record<Locale, District[]>;
 
 /**
  * X-WB-Order: всё, что страница оформления заказа запрашивала бы при SSR у PHP
@@ -218,6 +214,45 @@ export interface OrdersPrefill {
   locale: string;
   query: Record<string, any>;
   data: UserOrdersResponse;
+}
+
+export interface SessionUser {
+  id: number;
+  email: string | null;
+}
+
+export interface ProfileEmail {
+  id: number | null;
+  email: string;
+  primary: boolean;
+}
+
+export interface ProfileDiscount {
+  kind: string;
+  title: string;
+  percent_min: number;
+  percent_max: number;
+}
+
+export interface UserProfile {
+  id: number;
+  email: string | null;
+  name: string;
+  surname: string;
+  patronymic: string;
+  emails: ProfileEmail[];
+  discounts: ProfileDiscount[];
+}
+
+export interface CodeSent {
+  email: string;
+  resend_after: number;
+}
+
+export interface ApiErrorResponse {
+  code: string;
+  message: string;
+  errors?: Record<string, string[]>;
 }
 
 declare module 'h3' {

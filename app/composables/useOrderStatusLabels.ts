@@ -1,4 +1,4 @@
-const STATUS_LABELS: Record<string, Record<number, string>> = {
+const STATUS_LABELS: { ru: Record<number, string> } & Record<string, Record<number, string> | undefined> = {
   ru: {
     0: 'Новый',
     2: 'Передан в сборку',
@@ -20,7 +20,7 @@ const STATUS_LABELS: Record<string, Record<number, string>> = {
     100: 'Cancelled',
   },
 };
-const PAY_STATUS_LABELS: Record<string, Record<number, string>> = {
+const PAY_STATUS_LABELS: { ru: Record<number, string> } & Record<string, Record<number, string> | undefined> = {
   ru: { 0: 'Не оплачен', 1: 'Оплачен', 2: 'Частично оплачен' },
   en: { 0: 'Not paid', 1: 'Paid', 2: 'Partially paid' },
 };

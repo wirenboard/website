@@ -21,8 +21,9 @@ const src = computed(() => {
 
   if (isYoutube) {
     source.pathname = 'embed/'
-    if (url.searchParams.get('list')) {
-      source.searchParams.append('list', url.searchParams.get('list'));
+    const list = url.searchParams.get('list');
+    if (list) {
+      source.searchParams.append('list', list);
     }
   } else {
     if (url.pathname.includes('video-playlists')) {

@@ -7,10 +7,8 @@ import { useUserOrder } from '~/api/orders';
 
 definePageMeta({
   middleware: [
-    (to) => {
-      if (import.meta.server || !/^\d+$/.test(String(to.params.id))) return;
-      return requireLogin();
-    },
+    // an order opened by its hash needs no login, as the old order/info/?hash=…
+    (to) => (/^\d+$/.test(String(to.params.id)) ? requireLogin(to) : undefined),
   ],
 });
 
@@ -165,7 +163,7 @@ const productUrl = (slug: string) => `/${locale.value}/product/${slug}/`;
         <Alert v-else-if="order.isGuest" variant="info">
           <i18n-t keypath="loginToSeeData">
             <template #link>
-              <a :href="`/${locale}/user/login2/`">{{ t('loginLink') }}</a>
+              <NuxtLink :to="loginPath(locale, route.fullPath)">{{ t('loginLink') }}</NuxtLink>
             </template>
           </i18n-t>
         </Alert>

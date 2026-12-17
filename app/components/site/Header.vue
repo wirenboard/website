@@ -8,6 +8,11 @@ const localePath = useLocalePath();
 const { resolve } = useSiteLink();
 const homePath = computed(() => resolve('/'));
 const route = useRoute();
+const user = useUser();
+
+const loginLink = computed(() => (
+  route.path === localePath('/login') ? localePath('/login') : loginPath(locale.value, route.fullPath)
+));
 
 const items = computed(() => siteNavigation(locale.value, 'header'));
 const mobileNavOpen = ref(false);
@@ -59,9 +64,12 @@ onBeforeUnmount(() => {
 
         <div class="siteHeader-actions">
           <NuxtLink :to="localePath('/order')" class="siteHeader-cart" :aria-label="t('cart')">
-            <BasketIcon aria-hidden="true" />
+            <BasketIcon filled aria-hidden="true" />
           </NuxtLink>
-          <NuxtLink :to="localePath('/login')" class="siteHeader-login">{{ t('login') }}</NuxtLink>
+          <Transition name="siteHeader-account" mode="out-in">
+            <SiteAccountMenu v-if="user" />
+            <NuxtLink v-else :to="loginLink" class="siteHeader-login">{{ t('login') }}</NuxtLink>
+          </Transition>
           <SiteLanguageSwitch class="siteHeader-language" />
         </div>
       </div>
@@ -94,23 +102,23 @@ onBeforeUnmount(() => {
 }
 
 .siteHeader-inner {
-  position: relative;
+  display: flex;
+  align-items: center;
   max-width: 1208px;
-  height: 100%;
+  height: 100px;
   margin: 0 auto;
   padding: 0 20px;
-  transition: all 0.1s linear;
+  transition: height 0.1s linear;
 }
 
 .siteHeader--compact .siteHeader-inner {
-  margin-top: -17px;
+  height: 64px;
 }
 
 .siteHeader-logo {
-  position: absolute;
-  top: 30px;
-  left: 20px;
   display: flex;
+  flex-shrink: 0;
+  margin-right: 40px;
   color: var(--primary-color);
 }
 
@@ -120,17 +128,15 @@ onBeforeUnmount(() => {
 }
 
 .siteHeader-nav {
-  position: absolute;
-  top: 36px;
-  left: 200px;
+  flex: 1;
+  min-width: 0;
+  margin-right: 32px;
 }
 
 .siteHeader-actions {
-  position: absolute;
-  top: 31px;
-  right: 20px;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
+  margin-left: auto;
 }
 
 .siteHeader-cart {
@@ -148,7 +154,7 @@ onBeforeUnmount(() => {
 .siteHeader-login {
   font-size: 15px;
   font-weight: 700;
-  line-height: 33px;
+  line-height: 24px;
   letter-spacing: 1px;
   text-transform: uppercase;
   color: var(--site-text-color);
@@ -157,7 +163,7 @@ onBeforeUnmount(() => {
 }
 
 .siteHeader-language {
-  margin: 5px 0 0 20px;
+  margin-left: 20px;
 }
 
 .siteHeader-cart:hover,
@@ -165,15 +171,44 @@ onBeforeUnmount(() => {
   color: var(--primary-color);
 }
 
+.siteHeader-account-enter-active,
+.siteHeader-account-leave-active {
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.siteHeader-account-leave-to,
+.siteHeader-account-enter-from {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.siteHeader-login.siteHeader-account-enter-from {
+  transform: translateY(6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .siteHeader-account-enter-active,
+  .siteHeader-account-leave-active {
+    transition: opacity 0.15s linear;
+  }
+
+  .siteHeader-account-leave-to,
+  .siteHeader-account-enter-from,
+  .siteHeader-login.siteHeader-account-enter-from {
+    transform: none;
+  }
+}
+
 .siteHeader-burger {
-  position: absolute;
-  top: 29px;
-  left: 1px;
   display: none;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 64px;
-  height: 64px;
+  width: 48px;
+  height: 48px;
+  margin: 0 12px 0 -12px;
   padding: 0;
   border: 0;
   background: none;
@@ -182,17 +217,31 @@ onBeforeUnmount(() => {
 }
 
 .siteHeader-burger svg {
-  width: 43px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
+}
+
+@media (max-width: 1280px) {
+  .siteHeader-logo {
+    margin-right: 32px;
+  }
+
+  .siteHeader-nav {
+    margin-right: 24px;
+  }
+
+  .siteHeader-cart {
+    margin-right: 20px;
+  }
+
+  .siteHeader-language {
+    margin-left: 14px;
+  }
 }
 
 @media (max-width: 1170px) {
   .siteHeader-burger {
     display: flex;
-  }
-
-  .siteHeader-logo {
-    left: 84px;
   }
 
   .siteHeader-nav,
@@ -211,9 +260,12 @@ onBeforeUnmount(() => {
     border-bottom: 1px solid var(--site-border-color);
   }
 
+  .siteHeader-inner {
+    height: 100%;
+  }
+
   .siteHeader-burger {
-    top: 2px;
-    left: 0;
+    margin: 0 8px 0 -15px;
   }
 
   .siteHeader-burger svg {
@@ -221,24 +273,14 @@ onBeforeUnmount(() => {
     height: 24px;
   }
 
-  .siteHeader-logo {
-    top: 16px;
-    left: 72px;
+  .siteHeader-cart svg {
+    width: 24px;
+    height: 24px;
   }
 
   .siteHeader-logo svg {
     width: 128px;
     height: 32px;
-  }
-
-  .siteHeader-actions {
-    top: 18px;
-  }
-}
-
-@media (max-width: 339px) {
-  .siteHeader-logo {
-    left: 64px;
   }
 }
 </style>

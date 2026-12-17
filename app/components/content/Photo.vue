@@ -91,7 +91,6 @@ const isGif = computed(() => props.src.toLowerCase().endsWith('.gif'));
           sizes="(max-width: 1920px) 90vw, 1920px"
           densities="x1"
           :style="slotProps.style"
-          @click="slotProps.onClick"
         />
         <button v-if="isGallery" class="photo-button photo-button-next" @click="$emit('openOtherPhoto', Directions.Next)">
           <ArrowRight />

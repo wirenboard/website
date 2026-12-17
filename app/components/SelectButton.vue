@@ -5,7 +5,7 @@ defineProps<{ options: string[]; }>();
 
 const model = defineModel();
 
-const change = ({ value }) => {
+const change = ({ value }: { value: unknown }) => {
   if (!value) {
     const reValue = model.value;
     setTimeout(() => {
