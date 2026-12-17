@@ -690,6 +690,12 @@ export interface Basket {
   merged: boolean;
 }
 
+export interface BasketValidation {
+  ok: boolean;
+  unavailable: string[];
+  message: string | null;
+}
+
 export interface BasketComponentChoice {
   component_id: number;
   product_id: number;

@@ -80,26 +80,6 @@ const updUrl = (id: number) => userOrderUpdUrl(locale.value, id);
   height: 17px;
 }
 
-[role="tooltip"] {
-  position: absolute;
-  z-index: 1100;
-}
-
-[role="tooltip"] [data-pc-section="text"] {
-  background: #1f2937;
-  color: #fff;
-  padding: 6px 10px;
-  border-radius: 4px;
-  font-size: 12px;
-  font-family: 'Plumb', sans-serif;
-  white-space: nowrap;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-}
-
-[role="tooltip"] [data-pc-section="arrow"] {
-  display: none;
-}
-
 .orders-action:hover:not(:disabled) {
   text-decoration: underline;
 }

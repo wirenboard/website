@@ -9,6 +9,7 @@ const props = defineProps<{
 const { t, locale } = useI18n();
 const { resolve } = useSiteLink();
 const { open: openCalculator } = useCalculator();
+const { add: addToBasket, adding, error: addError } = useAddToBasket();
 
 const productUrl = computed(() => (props.product.slug ? resolve(`/product/${props.product.slug.toLowerCase()}`) : undefined));
 
@@ -87,16 +88,16 @@ const prices = computed(() => {
               >
                 {{ t('openCalc') }}
               </button>
-              <button
+              <BasketAddButton
                 v-else
-                type="button"
-                class="productCard-btn add-to-basket"
-                :data-product_id="product.id"
-                data-count="1"
+                class="productCard-btn"
+                :busy="adding"
                 :disabled="!product.can_order"
+                @click="addToBasket(product.id)"
               >
                 {{ t('buy') }}
-              </button>
+              </BasketAddButton>
+              <p v-if="addError" class="productCard-error" role="alert">{{ addError }}</p>
             </div>
           </template>
         </div>
@@ -241,6 +242,13 @@ const prices = computed(() => {
 .productCard-buyBtn {
   width: 240px;
   margin-left: 24px;
+}
+
+.productCard-error {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--danger-color);
 }
 
 .productCard-btn {

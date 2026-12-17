@@ -1,14 +1,16 @@
 import { appendResponseHeader } from 'h3';
+import { isSiteLocale } from '#shared/seo';
+import type { Basket } from '#shared/types';
 
 const allowedPath = new RegExp(`^(?:${[
   String.raw`auth/(?:me|csrf|code|code/verify|logout)`,
   String.raw`profile(?:/emails(?:/(?:verify|\d+))?)?`,
-  String.raw`basket(?:/items(?:/[\w-]+)?)?`,
+  String.raw`basket(?:/(?:items(?:/[\w-]+)?|promocode|validate|export))?`,
   String.raw`catalog/products/\d+/configure`,
 ].join('|')})$`);
 
 const FORWARDED_REQUEST_HEADERS = ['cookie', 'content-type', 'x-csrftoken'];
-const FORWARDED_RESPONSE_HEADERS = ['content-type', 'retry-after'];
+const FORWARDED_RESPONSE_HEADERS = ['content-type', 'content-disposition', 'cache-control', 'retry-after'];
 
 // Django checks Origin against its own host, which is the gateway's behind this proxy, and refuses
 // every POST of the site. So the check is made here, against the site's host, and Origin goes no
@@ -61,5 +63,11 @@ export default defineEventHandler(async (event) => {
     const value = response.headers.get(name);
     if (value) setResponseHeader(event, name, value);
   }
-  return response.status === 204 ? null : Buffer.from(await response.arrayBuffer());
+  if (response.status === 204) return null;
+  const isJson = response.headers.get('content-type')?.includes('json');
+  if (response.ok && isJson && /^basket(?:\/(?:items|promocode).*)?$/.test(path)) {
+    const { locale } = getQuery(event);
+    return withBasketCovers(event, isSiteLocale(locale) ? locale : 'ru', await response.json() as Basket);
+  }
+  return Buffer.from(await response.arrayBuffer());
 });

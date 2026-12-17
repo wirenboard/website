@@ -9,6 +9,11 @@ const { resolve } = useSiteLink();
 const homePath = computed(() => resolve('/'));
 const route = useRoute();
 const user = useUser();
+const { basket, load: loadBasket, open: openBasket } = useBasket();
+const basketCount = computed(() => basket.value?.count ?? 0);
+watch(() => (user.value === undefined ? undefined : user.value?.id ?? null), (now, before) => {
+  if (now !== before && before !== undefined) loadBasket().catch(() => {});
+});
 
 const loginLink = computed(() => (
   route.path === localePath('/login') ? localePath('/login') : loginPath(locale.value, route.fullPath)
@@ -30,6 +35,7 @@ const updateCompact = () => {
 };
 
 onMounted(() => {
+  if (!basket.value) loadBasket().catch(() => {});
   updateCompact();
   window.addEventListener('scroll', updateCompact, { passive: true });
   window.addEventListener('resize', updateCompact, { passive: true });
@@ -63,9 +69,16 @@ onBeforeUnmount(() => {
         <SiteNav :items="items" class="siteHeader-nav" />
 
         <div class="siteHeader-actions">
-          <NuxtLink :to="localePath('/order')" class="siteHeader-cart" :aria-label="t('cart')">
+          <button
+            type="button"
+            class="siteHeader-cart"
+            :aria-label="basketCount ? t('cartCount', { n: basketCount }) : t('cart')"
+            aria-haspopup="dialog"
+            @click="openBasket"
+          >
             <BasketIcon filled aria-hidden="true" />
-          </NuxtLink>
+            <span v-if="basketCount" class="siteHeader-cartCount" aria-hidden="true">{{ basketCount }}</span>
+          </button>
           <Transition name="siteHeader-account" mode="out-in">
             <SiteAccountMenu v-if="user" />
             <NuxtLink v-else :to="loginLink" class="siteHeader-login">{{ t('login') }}</NuxtLink>
@@ -140,10 +153,32 @@ onBeforeUnmount(() => {
 }
 
 .siteHeader-cart {
+  position: relative;
   display: flex;
   margin-right: 30px;
+  padding: 0;
+  border: none;
+  background: none;
   color: var(--site-text-color);
+  cursor: pointer;
   transition: color 0.2s linear;
+}
+
+.siteHeader-cartCount {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: var(--primary-color);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
 }
 
 .siteHeader-cart svg {
@@ -290,11 +325,13 @@ onBeforeUnmount(() => {
   "ru": {
     "openMenu": "Открыть меню",
     "cart": "Корзина",
+    "cartCount": "Корзина, товаров: {n}",
     "login": "Войти"
   },
   "en": {
     "openMenu": "Open menu",
     "cart": "Cart",
+    "cartCount": "Cart, {n} items",
     "login": "Log in"
   }
 }

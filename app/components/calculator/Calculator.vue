@@ -10,7 +10,7 @@ import { choiceRequest, defaultChoice, itemChoice, type CalculatorChoice } from 
 const { t, locale } = useI18n();
 const { resolve } = useSiteLink();
 const { isOpen, context, close } = useCalculator();
-const { load: loadBasket, addItem, changeItem } = useBasket();
+const { load: loadBasket, addItem, changeItem, open: openBasket, highlighted } = useBasket();
 
 const product = shallowRef<CatalogProductDetail | null>(null);
 const initialChoice = shallowRef<CalculatorChoice | null>(null);
@@ -57,8 +57,12 @@ let opener: HTMLElement | null = null;
 watch(isOpen, (open) => {
   if (open) opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
 }, { immediate: true });
-const restoreFocus = () => {
-  if (opener?.isConnected) opener.focus();
+// the basket takes the focus itself when the calculator hands over to it
+const returnToBasket = ref(false);
+const afterHide = () => {
+  if (returnToBasket.value || context.value?.itemId) openBasket();
+  else if (opener?.isConnected) opener.focus();
+  returnToBasket.value = false;
   opener = null;
 };
 
@@ -88,22 +92,7 @@ watch([isOpen, context], async ([open, ctx]) => {
   }
 }, { immediate: true });
 
-// PrimeVue's own block-scroll waits for transitionend, which this build does not fire;
-// <html> needs overflow: hidden too, or the page still scrolls in some browsers
-let scrollLockWidth: string | null = null;
-const lockBodyScroll = () => {
-  const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
-  scrollLockWidth = document.body.style.paddingRight;
-  document.documentElement.style.overflow = 'hidden';
-  document.body.style.overflow = 'hidden';
-  if (scrollbarWidth > 0) document.body.style.paddingRight = `${scrollbarWidth}px`;
-};
-const unlockBodyScroll = () => {
-  document.documentElement.style.overflow = '';
-  document.body.style.overflow = '';
-  document.body.style.paddingRight = scrollLockWidth ?? '';
-};
-watch(isOpen, (open) => (open ? lockBodyScroll() : unlockBodyScroll()), { immediate: true });
+useBodyScrollLock(isOpen);
 
 const money = (value: CatalogMoney) => {
   const { value: amount, currency } = localPrice(value, locale.value);
@@ -207,8 +196,12 @@ const submit = async () => {
   const request = choiceRequest(product.value, choice.value, itemCount.value);
   try {
     const itemId = context.value?.itemId;
-    if (itemId) await changeItem(itemId, request);
+    if (itemId) {
+      await changeItem(itemId, request);
+      highlighted.value = itemId;
+    }
     else await addItem(product.value.id, request);
+    returnToBasket.value = true;
     close();
   } catch (e) {
     submitError.value = errorMessage(e);
@@ -231,7 +224,6 @@ onMounted(() => {
 onUnmounted(() => {
   document.removeEventListener('click', closePopovers);
   mobileQuery?.removeEventListener('change', handleMobileQueryChange);
-  if (isOpen.value) unlockBodyScroll();
 });
 
 const handleCardKeydown = (event: KeyboardEvent, category: Category, item: CategoryItem) => {
@@ -288,7 +280,7 @@ const productImage = computed(() => product.value?.image ?? product.value?.main_
     :aria-labelledby="product ? 'calculator-title' : undefined"
     :close-button-props="{ 'aria-label': t('close') }"
     @hide="close"
-    @after-hide="restoreFocus"
+    @after-hide="afterHide"
   >
     <template #header>
       <div class="calculator-title-wrap">
@@ -665,15 +657,13 @@ const productImage = computed(() => product.value?.image ?? product.value?.main_
 }
 
 .calculator[data-pc-section="root"] {
-  /* --primary-color is below 3:1 for a focus ring */
   --focus-color: #448500;
   width: 100%;
-  height: 100vh;
+  height: 100%;
   background: #fff;
   box-shadow: -2px 0 16px rgba(0, 0, 0, 0.15);
   display: flex;
   flex-direction: column;
-  /* a foreign [data-pc-section="root"] rule sets line-height: 0, which clips small text */
   line-height: normal;
 }
 

@@ -12,6 +12,8 @@ import {
 import { useOrderPrefillInfo } from '~/api/order';
 
 const { t, locale } = useI18n();
+const { resolve } = useSiteLink();
+const termsAccepted = ref(false);
 
 usePageSeo({ title: t('title'), noindex: true });
 
@@ -177,6 +179,17 @@ const { submitPending, orderError, orderErrorKind, fieldErrors, makeOrder } = aw
             @applied="onPromocodeApplied"
           />
 
+          <label class="order-terms">
+            <input v-model="termsAccepted" type="checkbox" required>
+            <span>
+              <i18n-t keypath="accept">
+                <template #terms>
+                  <a :href="resolve('/legal-purchase-terms')" target="_blank" rel="noopener">{{ t('terms') }}</a>
+                </template>
+              </i18n-t>
+            </span>
+          </label>
+
           <div class="order-finalize">
             <Button
               type="submit"
@@ -243,6 +256,32 @@ const { submitPending, orderError, orderErrorKind, fieldErrors, makeOrder } = aw
   margin-bottom: 24px;
 }
 
+.order-terms {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.order-terms input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--primary-color);
+  cursor: pointer;
+}
+
+.order-terms a {
+  color: var(--link-color);
+  text-decoration: none;
+}
+
+.order-terms a:hover {
+  text-decoration: underline;
+}
+
 .order-finalize {
   display: flex;
   align-items: center;
@@ -287,7 +326,9 @@ const { submitPending, orderError, orderErrorKind, fieldErrors, makeOrder } = aw
     "checkout": "Оформить заказ",
     "error": "При создании заказа возникла ошибка. Попробуйте позднее или свяжитесь с {office}.",
     "paymentError": "Возникла проблема с выбранным способом оплаты. Попробуйте другой способ, повторите попытку позже или свяжитесь с нашим {office}.",
-    "office": "офисом"
+    "office": "офисом",
+    "accept": "Я принимаю {terms}",
+    "terms": "условия покупки"
   },
   "en": {
     "title": "Order",
@@ -295,7 +336,9 @@ const { submitPending, orderError, orderErrorKind, fieldErrors, makeOrder } = aw
     "checkout": "Checkout",
     "error": "An error occurred while creating the order. Please try again later or contact our {office}.",
     "paymentError": "There was an issue with your selected payment method. Please try another payment method, try again later, or contact our {office}.",
-    "office": "office"
+    "office": "office",
+    "accept": "I accept the {terms}",
+    "terms": "purchase terms"
   }
 }
 </i18n>

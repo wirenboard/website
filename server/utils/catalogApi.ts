@@ -1,7 +1,7 @@
 import type { H3Event } from 'h3';
 import type { FetchError } from 'ofetch';
 import { isSiteLocale, type SiteLocale } from '#shared/seo';
-import type { CatalogPicture, CatalogProduct } from '#shared/types';
+import type { Basket, CatalogPicture, CatalogProduct } from '#shared/types';
 
 export const apiQueryLocale = (event: H3Event): SiteLocale => {
   const { locale } = getQuery(event);
@@ -89,4 +89,23 @@ export const withCatalogContent = async (event: H3Event, locale: SiteLocale, pro
 export const withCatalogCover = async <T extends CatalogProduct>(event: H3Event, locale: SiteLocale, product: T) => {
   const entry = product.slug ? (await catalogContentBySlug(event, locale)).get(product.slug.toLowerCase()) : undefined;
   return { ...product, ...contentCover(entry, locale) };
+};
+
+export const withBasketCovers = async (event: H3Event, locale: SiteLocale, basket: Basket): Promise<Basket> => {
+  if (!basket.items.length) return basket;
+  const entries = await cachedCatalogContent(event, locale);
+  const bySlug = new Map(entries.map((entry) => [entry.slug, entry]));
+  const byArticle = new Map(entries.map((entry) => [entry.article.toLowerCase(), entry]));
+  const cover = (entry: CatalogContentEntry | undefined) => contentCover(entry, locale).image;
+  return {
+    ...basket,
+    items: basket.items.map((item) => ({
+      ...item,
+      product: { ...item.product, image: cover(bySlug.get(item.product.slug.toLowerCase())) ?? item.product.image },
+      components: item.components.map((component) => ({
+        ...component,
+        image: (component.sku && cover(byArticle.get(component.sku.toLowerCase()))) || component.image,
+      })),
+    })),
+  };
 };

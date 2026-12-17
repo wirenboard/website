@@ -17,6 +17,7 @@ const { data } = await useLocalizedData(`/catalog/${slug}`);
 if (!data.value) throw createError({ statusCode: 404, statusMessage: 'Product not found' });
 const { data: product } = await useProduct(data.value.article);
 const { open: openCalculator } = useCalculator();
+const { add: addToBasket, adding, error: addError } = useAddToBasket();
 
 const invTotal = computed(() => {
   const expected = product.value?.stock.expected;
@@ -118,16 +119,16 @@ const priceText = (money: CatalogMoney) => {
         >
           {{ t('chooseOptions') }}
         </button>
-        <button
+        <BasketAddButton
           v-else
-          class="product-orderButton add-to-basket"
-          :data-product_id="product?.id"
-          data-count="1"
-          type="button"
+          class="product-orderButton"
+          :busy="adding"
           :disabled="!product?.can_order"
+          @click="product && addToBasket(product.id)"
         >
           {{ t('addToBasket') }}
-        </button>
+        </BasketAddButton>
+        <p v-if="addError" class="product-orderError" role="alert">{{ addError }}</p>
       </aside>
     </div>
 
@@ -414,6 +415,12 @@ const priceText = (money: CatalogMoney) => {
 
 .product-contactLink {
   text-decoration: underline;
+}
+
+.product-orderError {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--danger-color);
 }
 
 .product-orderButton {

@@ -36,6 +36,7 @@ const alternates = computed(() => {
 
 const contacts = computed(() => siteContacts(locale.value));
 const { requested: calculatorRequested } = useCalculator();
+const { requested: basketRequested } = useBasket();
 
 useHead({
   // the page language for screen readers, hyphenation and translators
@@ -91,6 +92,7 @@ watch(locale, (value) => {
     <NuxtPage />
   </NuxtLayout>
   <LazyCalculator v-if="calculatorRequested" />
+  <LazyBasket v-if="basketRequested" />
 </template>
 
 <i18n>
