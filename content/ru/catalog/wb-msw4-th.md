@@ -5,8 +5,7 @@ catalogCover: "wb-msw4-th/catalog-cover.png"
 images: [
   ["wb-msw4-th/cover.png"],
   ["wb-msw4-th/wb-msw4-th-6.png"],
-  ["wb-msw4-th/wb-msw4-th-7.png"],
-  ["wb-msw4-th/wb-msw4-th-8.png"]
+  ["wb-msw4-th/wb-msw4-th-7.png"]
 ]
 documentation: "https://wirenboard.com/wiki/WB-MSW_v.4_Modbus_Sensor"
 meta: "Настенный датчик c RS-485, Modbus RTU"
