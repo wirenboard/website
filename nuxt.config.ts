@@ -19,8 +19,12 @@ export default defineNuxtConfig({
       useAsyncData: { deep: true },
     },
   },
+  // one handler for the catalog API: /** does not match /api/catalog itself
+  serverHandlers: ['/api/catalog', '/api/catalog/**']
+    .map((route) => ({ route, method: 'get' as const, handler: '~~/server/handlers/catalogApi.ts' })),
   runtimeConfig: {
     apiUrl: process.env.NUXT_API_URL,
+    apiGateway: process.env.NUXT_API_GATEWAY,
     siteLogin: process.env.NUXT_SITE_LOGIN,
     sitePassword: process.env.NUXT_SITE_PASSWORD,
     // WB-2026-015: server-only shared secret for the internal product endpoint.
@@ -45,7 +49,6 @@ export default defineNuxtConfig({
   css: [
     '~/assets/css/variables.css',
     '~/assets/css/globals.css',
-    '~/assets/css/fonts.css',
   ],
   modules: [
     // nuxt-content-assets must come before @nuxt/content, see its README.
@@ -127,6 +130,15 @@ export default defineNuxtConfig({
           type: 'image/png',
           href: '/img/favicon.png',
         },
+        // not bundled: Vite re-inserts bundled CSS after load in dev, and the fonts flash
+        { rel: 'stylesheet', href: '/fonts/fonts.css' },
+        ...['re', 'bo', 'bl'].map((weight) => ({
+          rel: 'preload',
+          as: 'font',
+          type: 'font/woff2',
+          href: `/fonts/plumb-${weight}-webfont.woff2`,
+          crossorigin: 'anonymous',
+        }) as const),
       ],
     },
   },
@@ -213,12 +225,6 @@ export default defineNuxtConfig({
       '/en/login': { robots: false },
       '/ru/user/**': { robots: false },
       '/en/user/**': { robots: false },
-    },
-    devProxy: {
-      '/api': {
-        target: process.env.NUXT_API_URL,
-        changeOrigin: true,
-      },
     },
   },
 });

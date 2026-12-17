@@ -1,12 +1,11 @@
 <script setup lang="ts">
-interface Option {
-  id: number;
-  name: string;
-  image: string | null;
-  description: string;
-}
+import type { CatalogProductComponent, CatalogProductOption } from '#shared/types';
 
-defineProps<{ type: 'option' | 'component'; productId: number; options: Option[] }>();
+defineProps<{
+  type: 'option' | 'component';
+  productId: number;
+  options: (CatalogProductOption | CatalogProductComponent)[];
+}>();
 const calculatorClass = 'add-to-basket-set activate_option';
 </script>
 
@@ -22,18 +21,9 @@ const calculatorClass = 'add-to-basket-set activate_option';
       data-count="1"
       :key="option.id"
     >
-      <!-- Обычный img, а не NuxtImg: магазин отдаёт уже готовый адрес — нужного размера и с
-           подписью glide. Повторная обработка не нужна, а любая добавка к query-строке сломала
-           бы подпись.
-           v-if: картинка есть не у всех опций и комплектаций (в админке поле необязательное),
-           а <img> без src браузер рисует значком битой картинки. -->
-      <img
-        v-if="option.image"
-        class="product-optionImage"
-        :src="option.image"
-        :alt="option.name"
-        loading="lazy"
-      />
+      <!-- Не NuxtImg: магазин отдаёт готовые адреса нужного размера с подписью glide, любая
+           добавка к query-строке сломала бы подпись. Картинка есть не у всех опций. -->
+      <CatalogPicture v-if="option.image" class="product-optionImage" :image="option.image" :alt="option.name" />
       <div class="product-optionName">{{ option.name }}</div>
       <div v-html="option.description" class="product-optionDescription"></div>
     </div>
@@ -70,7 +60,11 @@ const calculatorClass = 'add-to-basket-set activate_option';
 }
 
 .product-optionImage {
+  display: block;
   background: #f7f7f7;
+}
+
+.product-optionImage img {
   max-height: 242px;
   object-fit: contain;
 }

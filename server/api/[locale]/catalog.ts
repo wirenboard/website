@@ -1,57 +1,15 @@
-import { toHtml } from 'hast-util-to-html';
-import { toHast } from 'mdast-util-to-hast';
-import { isMinimarkTree, minimarkToMdc, type MinimarkNode } from '#shared/minimark';
+// Covers and descriptions of the content product pages by article, for the catalog of the PHP site.
+const SIZES = { 120: 'q_70', 160: 'q_70', 240: 'q_80', 320: 'q_80', 360: 'q_90', 480: 'q_100' } as const;
+
+const coverSet = (image: string | undefined) => Object.fromEntries(Object.entries(SIZES)
+  .map(([height, quality]) => [height, `https://wirenboard.com/_ipx/h_${height}&${quality}&f_webp/${image}`]));
 
 export default defineEventHandler(async (event) => {
-  const locale = getRouterParam(event, 'locale');
-
-  // Frontmatter fields are in `meta` (content.config.ts).
-  const products = (await queryCollection(event, 'catalog')
-    .where('path', 'LIKE', `/${locale}/catalog/%`)
-    .all())
-    .map(({ meta, ...rest }) => ({ ...meta, ...rest }));
-
-  return products.reduce((acc: any, product: any) => {
-    // The page body is one ::product block; its #description slot is a <template v-slot:description>.
-    const productBlock = isMinimarkTree(product.body) ? product.body.value[0] : undefined;
-    const descriptionNode = Array.isArray(productBlock)
-      ? (productBlock.slice(2) as MinimarkNode[]).find(
-        (item) => Array.isArray(item) && item[1] && Object.hasOwn(item[1], 'v-slot:description'),
-      )
-      : undefined;
-
-    if (!descriptionNode) return acc;
-
-    // @ts-ignore
-    const hast = toHast(minimarkToMdc(descriptionNode), {
-      unknownHandler(state, node) {
-        return {
-          type: 'element',
-          tagName: node.tag === 'a' ? 'span' : 'div',
-          children: state.all(node)
-        };
-      },
-    });
-
-    acc[product.article] = {
-      covers: {
-        120: `https://wirenboard.com/_ipx/h_120&q_70&f_webp/${product.cover}`,
-        160: `https://wirenboard.com/_ipx/h_160&q_70&f_webp/${product.cover}`,
-        240: `https://wirenboard.com/_ipx/h_240&q_80&f_webp/${product.cover}`,
-        320: `https://wirenboard.com/_ipx/h_320&q_80&f_webp/${product.cover}`,
-        360: `https://wirenboard.com/_ipx/h_360&q_90&f_webp/${product.cover}`,
-        480: `https://wirenboard.com/_ipx/h_480&q_100&f_webp/${product.cover}`,
-      },
-      catalogCovers: {
-        120: `https://wirenboard.com/_ipx/h_120&q_70&f_webp/${product.catalogCover}`,
-        160: `https://wirenboard.com/_ipx/h_160&q_70&f_webp/${product.catalogCover}`,
-        240: `https://wirenboard.com/_ipx/h_240&q_80&f_webp/${product.catalogCover}`,
-        320: `https://wirenboard.com/_ipx/h_320&q_80&f_webp/${product.catalogCover}`,
-        360: `https://wirenboard.com/_ipx/h_360&q_90&f_webp/${product.catalogCover}`,
-        480: `https://wirenboard.com/_ipx/h_480&q_100&f_webp/${product.catalogCover}`,
-      },
-      description: toHtml(hast, { allowDangerousHtml: true })
-    }
-    return acc;
-  }, {});
+  const locale = getRouterParam(event, 'locale')!;
+  const entries = await catalogContentEntries(event, locale);
+  return Object.fromEntries(entries.map((entry) => [entry.article, {
+    covers: coverSet(entry.cover),
+    catalogCovers: coverSet(entry.catalogCover),
+    description: entry.description,
+  }]));
 });

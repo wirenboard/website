@@ -3,9 +3,8 @@ import type { OrderPrefill } from '#shared/types';
 /**
  * Подсказка X-WB-Order от PHP для страницы оформления заказа (server/middleware/order-prefill.ts):
  * всё, что страница при SSR иначе запрашивала бы у /order/prefill-info/, /order/payments/ и
- * /order/delivery/ — обратно у того же PHP, который в это время ждёт ответа Nuxt. Тот же приём,
- * что X-WB-Product для карточки товара (useProduct). Только на сервере; в браузере — undefined,
- * и все запросы идут в эндпоинты как обычно.
+ * /order/delivery/ — обратно у того же PHP, который в это время ждёт ответа Nuxt. Только на
+ * сервере; в браузере — undefined, и все запросы идут в эндпоинты как обычно.
  */
 export const useOrderPrefill = (): OrderPrefill | undefined => {
   if (!import.meta.server) return undefined;

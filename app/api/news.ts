@@ -9,15 +9,6 @@ export const useNewsList = (page: number, pageSize?: number) => {
   );
 };
 
-export const useProductNews = (article: string, limit: number) => {
-  const { locale } = useI18n();
-  return useApi<NewsListResponse>(
-    '/news/',
-    { product: article, pageSize: limit },
-    { key: `product-news:${locale.value}:${article}` },
-  );
-};
-
 export const useNewsItem = (id: number) => useApi<NewsItem>(`/news/${id}/`, null, { key: `news-item:${id}` });
 
 // Counted from the browser, not on SSR: the server render also serves crawlers.

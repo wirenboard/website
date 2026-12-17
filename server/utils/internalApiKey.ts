@@ -1,7 +1,7 @@
 import { timingSafeEqual } from 'node:crypto';
 
 /**
- * Проверка X-Internal-Api-Key, которым PHP подписывает подсказки X-WB-Product и X-WB-Order:
+ * Проверка X-Internal-Api-Key, которым PHP подписывает подсказки X-WB-Order, X-WB-Orders и X-WB-OrderInfo:
  * без верного ключа заголовки с данными страницы игнорируются.
  */
 export const isValidInternalApiKey = (given: string | undefined, expected: string | undefined): boolean => {

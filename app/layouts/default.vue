@@ -1,6 +1,6 @@
 <!--
   The layout of every page: the site header with the menu, the page itself in <main> (which may
-  start with <PageHeading>), the "any questions?" banner and the footer.
+  start with <PageHeading>), the "any questions?" banner, the footer and the scroll-to-top button.
 -->
 <script setup lang="ts">
 const { t } = useI18n();
@@ -16,6 +16,7 @@ const { t } = useI18n();
     </main>
     <SiteContactBanner />
     <SiteFooter />
+    <ScrollTopButton />
   </div>
 </template>
 

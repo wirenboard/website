@@ -2,14 +2,14 @@
 import { usePricelist } from '~/api/catalog';
 
 const { t, locale } = useI18n();
+const { resolve } = useSiteLink();
 
 usePageSeo({
   title: t('title'),
   description: t('description'),
 });
 
-const pricelistPrefill = usePricelistPrefill();
-const { data: pricelist } = await usePricelist({ prefill: () => pricelistPrefill });
+const { data: pricelist } = await usePricelist();
 
 if (!pricelist.value) {
   throw createError({
@@ -26,7 +26,7 @@ defineOptions({
 <template>
   <PageHeading :title="t('title')" />
   <div class="pricelist">
-    <div v-for="category in pricelist.categories" :key="category.name" class="pricelist-category">
+    <div v-for="category in pricelist?.categories" :key="category.name" class="pricelist-category">
       <h3 class="pricelist-categoryTitle">{{ category.name }}</h3>
 
       <table class="pricelist-table">
@@ -37,50 +37,52 @@ defineOptions({
             <th class="pricelist-colPrice">{{ t('fieldPrice') }}</th>
           </tr>
         </thead>
-        <tbody v-for="product in category.products" :key="product.slug">
+        <tbody v-for="(product, index) in category.products" :key="product.slug ?? index">
           <template v-if="product.type === 'detailed'">
             <tr>
               <td colspan="4" class="pricelist-productHeading">
                 {{ product.short_desc }}
-                <a :href="`/${locale}/product/${product.slug}`">{{ product.name }}</a>
+                <NuxtLink v-if="product.slug" :to="resolve(`/product/${product.slug}`)">{{ product.name }}</NuxtLink>
+                <template v-else>{{ product.name }}</template>
               </td>
             </tr>
             <tr>
               <td colspan="2">{{ t('baseConfig') }}</td>
               <td class="pricelist-colSku">{{ product.sku }}</td>
               <td class="pricelist-colPrice">
-                <PricelistPrice :price="product.base_config_price!" />
+                <PricelistPrice v-if="product.price" :money="product.price" />
+                <template v-else>-</template>
               </td>
             </tr>
 
-            <template v-if="product.options?.length">
+            <template v-if="product.options.length">
               <tr>
                 <td colspan="4" class="pricelist-sectionHeading">{{ t('options') }}</td>
               </tr>
               <template v-for="option in product.options" :key="option.name">
-                <tr v-for="(value, i) in option.values" :key="value.label">
+                <tr v-for="(value, i) in option.values" :key="value.name">
                   <td v-if="i === 0" :rowspan="option.values.length">{{ option.name }}</td>
-                  <td colspan="2">{{ value.label }}</td>
+                  <td colspan="2">{{ value.name }}</td>
                   <td class="pricelist-colPrice">
-                    <template v-if="value.delta">{{ value.delta.sign }}<PricelistPrice :price="value.delta" /></template>
+                    <template v-if="value.price.rub">{{ value.price.rub > 0 ? '+' : '−' }}<PricelistPrice :money="value.price" /></template>
                     <template v-else>-</template>
                   </td>
                 </tr>
               </template>
             </template>
 
-            <template v-if="product.sets?.length">
+            <template v-if="product.sets.length">
               <tr>
                 <td colspan="4" class="pricelist-sectionHeading">{{ t('standardSets') }}</td>
               </tr>
-              <tr v-for="set in product.sets" :key="set.sku">
+              <tr v-for="set in product.sets" :key="set.sku ?? set.name">
                 <td colspan="2">
                   {{ set.name }}
                   <br v-if="set.options.length" />
                   <template v-for="opt in set.options" :key="opt.name">{{ opt.name }}: {{ opt.value }}<br /></template>
                 </td>
                 <td class="pricelist-colSku">{{ set.sku }}</td>
-                <td class="pricelist-colPrice"><PricelistPrice :price="set.price" /></td>
+                <td class="pricelist-colPrice"><PricelistPrice :money="set.price" /></td>
               </tr>
             </template>
           </template>
@@ -88,11 +90,12 @@ defineOptions({
           <tr v-else>
             <td colspan="2">
               {{ product.short_desc }}
-              <a :href="`/${locale}/product/${product.slug}`">{{ product.name }}</a>
+              <NuxtLink v-if="product.slug" :to="resolve(`/product/${product.slug}`)">{{ product.name }}</NuxtLink>
+              <template v-else>{{ product.name }}</template>
             </td>
             <td class="pricelist-colSku">{{ product.sku }}</td>
             <td class="pricelist-colPrice">
-              <PricelistPrice v-if="product.price" :price="product.price" />
+              <PricelistPrice v-if="product.price" :money="product.price" />
               <template v-else>-</template>
             </td>
           </tr>
@@ -100,7 +103,7 @@ defineOptions({
       </table>
     </div>
 
-    <a :href="`/${locale}/catalog/pricelist-download`" class="pricelist-exportLink">{{ t('export') }}</a>
+    <a :href="`/api/catalog/pricelist.xlsx?locale=${locale}`" class="pricelist-exportLink" download>{{ t('export') }}</a>
   </div>
 </template>
 

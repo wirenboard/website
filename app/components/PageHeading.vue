@@ -6,12 +6,13 @@
  * pages between home and the current one.
  *
  * With `pageName` the band title is not the h1: the page has its own further down (a news item).
+ * With `flush` there is no space below: the page goes on with a band of its own (the catalog search).
  */
 import type { Breadcrumb } from '~/utils/siteNavigation';
 
 const props = withDefaults(
-  defineProps<{ title: string; breadcrumbs?: Breadcrumb[]; pageName?: string }>(),
-  { breadcrumbs: () => [], pageName: undefined },
+  defineProps<{ title: string; breadcrumbs?: Breadcrumb[]; pageName?: string; flush?: boolean }>(),
+  { breadcrumbs: () => [], pageName: undefined, flush: false },
 );
 
 const { t } = useI18n();
@@ -31,7 +32,7 @@ useSchemaOrg([
 </script>
 
 <template>
-  <div class="pageHeading">
+  <div class="pageHeading" :class="{ 'pageHeading--flush': flush }">
     <nav :aria-label="t('breadcrumbs')">
       <ol class="pageHeading-crumbs">
         <li><NuxtLink :to="resolve('/')">{{ t('home') }}</NuxtLink></li>
@@ -55,6 +56,10 @@ useSchemaOrg([
   background: var(--gray-color);
   box-shadow: 0 0 0 100vmax var(--gray-color);
   clip-path: inset(0 -100vmax);
+}
+
+.pageHeading.pageHeading--flush {
+  margin-bottom: 0;
 }
 
 .pageHeading-crumbs {

@@ -11,8 +11,9 @@ const { resolve } = useSiteLink();
 // hiding the drop takes the focus off the clicked link, and the drop would open again at once.)
 const closedItem = ref<string | null>(null);
 
-const close = (label: string) => {
+const close = (label: string, event: MouseEvent) => {
   closedItem.value = label;
+  (event.currentTarget as HTMLElement | null)?.blur();
 };
 
 const reopen = (label: string) => {
@@ -31,10 +32,10 @@ const reopen = (label: string) => {
         @mouseleave="reopen(item.label)"
         @focusin="reopen(item.label)"
       >
-        <NuxtLink :to="resolve(item.to)" class="siteNav-link" @click="close(item.label)">{{ item.label }}</NuxtLink>
+        <NuxtLink :to="resolve(item.to)" class="siteNav-link" @click="close(item.label, $event)">{{ item.label }}</NuxtLink>
         <ul v-if="item.children?.length" class="siteNav-drop">
           <li v-for="child in item.children" :key="child.label">
-            <NuxtLink :to="resolve(child.to)" class="siteNav-dropLink" @click="close(item.label)">
+            <NuxtLink :to="resolve(child.to)" class="siteNav-dropLink" @click="close(item.label, $event)">
               {{ child.label }}
             </NuxtLink>
           </li>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none">
+  <ellipse cx="112" cy="152" rx="100" ry="5" fill="#f4f4f4"/>
+
+  <!-- Wiren Board 8, front -->
+  <rect x="84" y="138" width="22" height="8" rx="1.5" fill="#ebebeb" stroke="#d6d6d6"/>
+  <rect x="18" y="10" width="154" height="132" rx="5" fill="#f2f2f2" stroke="#d6d6d6" stroke-width="1.5"/>
+
+  <!-- top row: power, Ethernet 1 and 2, mod out 1–4 -->
+  <g fill="#cfcfcf">
+    <rect x="24" y="15" width="22" height="18" rx="1.5"/>
+    <rect x="96" y="15" width="16" height="18" rx="1.5"/>
+    <rect x="114" y="15" width="16" height="18" rx="1.5"/>
+    <rect x="132" y="15" width="16" height="18" rx="1.5"/>
+    <rect x="150" y="15" width="16" height="18" rx="1.5"/>
+  </g>
+  <g fill="#e2e2e2" stroke="#cacaca">
+    <rect x="52" y="15" width="18" height="18" rx="1"/>
+    <rect x="74" y="15" width="18" height="18" rx="1"/>
+  </g>
+  <g fill="#c8c8c8"><rect x="56" y="22" width="10" height="7"/><rect x="78" y="22" width="10" height="7"/></g>
+  <g fill="#fafafa" stroke="#adadad" stroke-width="0.8">
+    <circle cx="29" cy="24" r="2.4"/><circle cx="35" cy="24" r="2.4"/><circle cx="41" cy="24" r="2.4"/>
+    <circle cx="99.5" cy="24" r="2.2"/><circle cx="104" cy="24" r="2.2"/><circle cx="108.5" cy="24" r="2.2"/>
+    <circle cx="117.5" cy="24" r="2.2"/><circle cx="122" cy="24" r="2.2"/><circle cx="126.5" cy="24" r="2.2"/>
+    <circle cx="135.5" cy="24" r="2.2"/><circle cx="140" cy="24" r="2.2"/><circle cx="144.5" cy="24" r="2.2"/>
+    <circle cx="153.5" cy="24" r="2.2"/><circle cx="158" cy="24" r="2.2"/><circle cx="162.5" cy="24" r="2.2"/>
+  </g>
+
+  <!-- front panel -->
+  <rect x="22" y="40" width="146" height="66" rx="3" fill="#fbfbfb" stroke="#dedede"/>
+  <circle cx="33" cy="51" r="3.4" fill="#cdcdcd"/>
+  <text x="68" y="64" font-family="Ubuntu, 'Segoe UI', Arial, sans-serif" font-size="13" fill="#9a9a9a">Wiren Board 8</text>
+  <path d="M70 72h86" stroke="#cfcfcf" stroke-width="1.8"/>
+  <g stroke="#bdbdbd" stroke-width="1" fill="#fff">
+    <rect x="29" y="69" width="11" height="7" rx="1"/>
+    <rect x="29" y="88" width="11" height="7" rx="1"/>
+  </g>
+
+  <!-- bottom row: USB-C, Wi-Fi antenna, terminals -->
+  <rect x="26" y="120" width="7" height="14" rx="3.5" fill="#cdcdcd"/>
+  <circle cx="44" cy="127" r="5.5" fill="#e2e2e2" stroke="#c4c4c4"/>
+  <circle cx="44" cy="127" r="2" fill="#c4c4c4"/>
+  <g fill="#cfcfcf">
+    <rect x="58" y="117" width="30" height="18" rx="1.5"/>
+    <rect x="96" y="117" width="22" height="18" rx="1.5"/>
+    <rect x="120" y="117" width="22" height="18" rx="1.5"/>
+    <rect x="144" y="117" width="22" height="18" rx="1.5"/>
+  </g>
+  <g fill="#fafafa" stroke="#adadad" stroke-width="0.8">
+    <circle cx="63.5" cy="126" r="2.3"/><circle cx="70" cy="126" r="2.3"/><circle cx="76.5" cy="126" r="2.3"/><circle cx="83" cy="126" r="2.3"/>
+    <circle cx="101" cy="126" r="2.3"/><circle cx="107" cy="126" r="2.3"/><circle cx="113" cy="126" r="2.3"/>
+    <circle cx="125" cy="126" r="2.3"/><circle cx="131" cy="126" r="2.3"/><circle cx="137" cy="126" r="2.3"/>
+    <circle cx="149" cy="126" r="2.3"/><circle cx="155" cy="126" r="2.3"/><circle cx="161" cy="126" r="2.3"/>
+  </g>
+
+  <!-- magnifier -->
+  <path d="M209 125l19 19" stroke="#a3a3a3" stroke-width="11" stroke-linecap="round"/>
+  <circle cx="192" cy="108" r="27" fill="#fff" fill-opacity="0.94" stroke="#bababa" stroke-width="6.5"/>
+  <path d="M184 102a8.5 8.5 0 1 1 12 7.7c-2.6 1.3-4 3-4 5.9v1.1" stroke="#b0b0b0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="192" cy="123" r="2.9" fill="#b0b0b0"/>
+</svg>
