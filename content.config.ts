@@ -28,10 +28,5 @@ const sectionCollections = Object.fromEntries(
 export default defineContentConfig({
   collections: {
     ...sectionCollections,
-    // content/index.md: the content navigator for local development, served at /.
-    home: defineCollection({
-      type: 'page',
-      source: 'index.md',
-    }),
   },
 });
