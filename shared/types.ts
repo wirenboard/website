@@ -517,46 +517,39 @@ export interface Destination {
   dimensions: any;
 }
 
-export interface NewsListItem {
+export interface NewsRow {
   id: number;
   alias: string;
   title: string;
-  date: number; // unix time, seconds
-  updated: number;
+  created: number;
+  preview: CatalogPicture | null;
+}
+
+export interface NewsListItem extends NewsRow {
   snippet: string;
-  preview: NewsPreview | null;
-}
-
-export interface NewsPicture {
-  url: string;
-  // null when the shop could not read the file
-  width: number | null;
-  height: number | null;
-}
-
-export interface NewsPreview extends NewsPicture {
-  urlSmall: string;
-  urlJpeg: string;
+  views: number;
 }
 
 export interface NewsListResponse {
-  items: NewsListItem[];
+  news: NewsListItem[];
   pagination: {
     page: number;
-    pageSize: number;
-    pageCount: number;
-    totalCount: number;
+    per_page: number;
+    pages: number;
+    total: number;
   };
 }
 
 export interface NewsItem extends NewsListItem {
-  language: string;
-  seoTitle: string | null;
-  seoDescription: string | null;
-  image: NewsPicture | null;
-  ogImage: string | null;
+  language: string | null;
+  updated: number;
   content: string;
-  related: NewsListItem[];
+  image: CatalogPicture | null;
+  seo_title: string;
+  seo_description: string;
+  seo_keywords: string;
+  products: { id: number; slug: string | null; name: string | null }[];
+  neighbours: NewsRow[];
 }
 
 export interface BasketItemOption {

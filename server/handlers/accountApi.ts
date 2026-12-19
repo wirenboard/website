@@ -9,6 +9,7 @@ const allowedPath = new RegExp(`^(?:${[
   String.raw`catalog/products/\d+/configure`,
   String.raw`checkout/(?:prefill|delivery|payments|cdek)`,
   String.raw`orders(?:/[\w-]+(?:/(?:payment(?:/qr\.png)?|pay|repeat|cancel|upd))?)?`,
+  String.raw`news(?:/\d+(?:/view)?)?`,
 ].join('|')})$`);
 
 const FORWARDED_REQUEST_HEADERS = ['cookie', 'content-type', 'x-csrftoken'];

@@ -28,12 +28,12 @@ const DOCUMENT_SECTIONS: ContentSection[] = ['pages', 'articles', 'solutions', '
 
 // Without the shop the sitemap goes without news rather than failing.
 const fetchNews = async (event: H3Event, locale: SiteLocale) => {
-  const items: NewsListResponse['items'] = [];
+  const items: NewsListResponse['news'] = [];
   try {
     for (let page = 1, pageCount = 1; page <= pageCount; page++) {
       const data = await fetchNewsPage(event, locale, page, 100);
-      items.push(...data.items);
-      pageCount = data.pagination.pageCount;
+      items.push(...data.news);
+      pageCount = data.pagination.pages;
     }
   } catch (error) {
     console.error(`[sitemap] news of ${locale} are not available:`, error);
@@ -92,7 +92,7 @@ export default defineSitemapEventHandler(async (event) => {
       add(`/catalog/${slug}`, locale);
     }
     for (const item of await fetchNews(event, locale)) {
-      add(newsPath(item), locale, new Date(item.updated * 1000).toISOString().slice(0, 10));
+      add(newsPath(item), locale, new Date(item.created * 1000).toISOString().slice(0, 10));
     }
   }
 
@@ -101,9 +101,9 @@ export default defineSitemapEventHandler(async (event) => {
     // which picks the language
     const alternatives = locales.size > 1
       ? [
-          ...[...locales.keys()].map((code) => ({ hreflang: code, href: localizedPath(code, path) })),
-          { hreflang: 'x-default', href: path ? localizedPath(DEFAULT_LOCALE, path) : '/' },
-        ]
+        ...[...locales.keys()].map((code) => ({ hreflang: code, href: localizedPath(code, path) })),
+        { hreflang: 'x-default', href: path ? localizedPath(DEFAULT_LOCALE, path) : '/' },
+      ]
       : undefined;
     return [...locales.entries()].map(([locale, lastmod]): SitemapUrlInput => ({
       loc: localizedPath(locale, path),

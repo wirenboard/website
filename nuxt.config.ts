@@ -9,6 +9,18 @@ const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'https://wirenboard.com';
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  // not in dev, where edits would not show for 10 minutes
+  $production: {
+    nitro: {
+      routeRules: {
+        // nothing on these pages depends on the visitor, so one cached render serves everyone
+        '/ru/news': { swr: 600 },
+        '/en/news': { swr: 600 },
+        '/ru/news/**': { swr: 600 },
+        '/en/news/**': { swr: 600 },
+      },
+    },
+  },
   ssr: true,
   experimental: {
     payloadExtraction: false,
@@ -25,7 +37,7 @@ export default defineNuxtConfig({
       .map((route) => ({ route, method: 'get' as const, handler: '~~/server/handlers/catalogApi.ts' })),
     ...[
       '/api/auth/**', '/api/profile', '/api/profile/**', '/api/basket', '/api/basket/**',
-      '/api/checkout/**', '/api/orders', '/api/orders/**',
+      '/api/checkout/**', '/api/orders', '/api/orders/**', '/api/news', '/api/news/**',
     ]
       .map((route) => ({ route, handler: '~~/server/handlers/accountApi.ts' })),
     {

@@ -1,26 +1,25 @@
+import { sendApi } from '~/api/gateway';
 import type { NewsItem, NewsListResponse } from '#shared/types';
 
-export const useNewsList = (page: number, pageSize?: number) => {
+export const useNewsList = (page: number, perPage?: number) => {
   const { locale } = useI18n();
-  return useApi<NewsListResponse>(
-    '/news/',
-    { page, ...(pageSize ? { pageSize } : {}) },
-    { key: `news:${locale.value}:${page}:${pageSize ?? ''}` },
+  const requestFetch = useRequestFetch();
+  return useAsyncData(
+    `${locale.value}:news:${page}:${perPage ?? ''}`,
+    () => requestFetch<NewsListResponse>('/api/news', {
+      query: { locale: locale.value, page, ...(perPage ? { per_page: perPage } : {}) },
+    }),
   );
 };
 
-export const useNewsItem = (id: number) => useApi<NewsItem>(`/news/${id}/`, null, { key: `news-item:${id}` });
-
-// Counted from the browser, not on SSR: the server render also serves crawlers.
-export const useNewsViewCounter = async (id: number) => {
-  const { execute } = await useApi(`/news/${id}/view/`, null, {
-    method: 'POST',
-    immediate: false,
-    server: false,
-    key: `news-view:${id}`,
-  });
-  return execute;
+export const useNewsItem = (id: number) => {
+  const { locale } = useI18n();
+  const requestFetch = useRequestFetch();
+  return useAsyncData(
+    `${locale.value}:news-item:${id}`,
+    () => requestFetch<NewsItem>(`/api/news/${id}`, { query: { locale: locale.value } }),
+  );
 };
 
-export const fetchNewsPage = (locale: string, page: number, pageSize: number) =>
-  $fetch<NewsListResponse>(`/${locale}/ng/api/v1/news/`, { params: { page, pageSize } });
+// Counted from the browser, not on SSR: the server render also serves crawlers.
+export const countNewsView = (id: number) => sendApi(`/news/${id}/view`, 'POST');
