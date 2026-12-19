@@ -12,6 +12,9 @@ export const useNewsList = (page: number, perPage?: number) => {
   );
 };
 
+export const fetchNewsPage = (locale: string, page: number, perPage: number) =>
+  $fetch<NewsListResponse>('/api/news', { query: { locale, page, per_page: perPage } });
+
 export const useNewsItem = (id: number) => {
   const { locale } = useI18n();
   const requestFetch = useRequestFetch();

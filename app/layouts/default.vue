@@ -1,14 +1,9 @@
-<!--
-  The layout of every page: the site header with the menu, the page itself in <main> (which may
-  start with <PageHeading>), the "any questions?" banner, the footer and the scroll-to-top button.
--->
 <script setup lang="ts">
 const { t } = useI18n();
 </script>
 
 <template>
   <div class="siteLayout">
-    <!-- The first stop of the Tab key: past the menu of some 50 links straight to the page. -->
     <a href="#content" class="siteLayout-skip">{{ t('skipToContent') }}</a>
     <SiteHeader />
     <main id="content" class="siteLayout-main" tabindex="-1">
@@ -25,13 +20,13 @@ const { t } = useI18n();
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  overflow-x: clip;
 }
 
 .siteLayout-main {
   flex: 1;
   width: 100%;
   padding-bottom: 48px;
-  /* below the fixed header when the skip link scrolls to it */
   scroll-margin-top: var(--app-bar-height);
 }
 
@@ -39,7 +34,6 @@ const { t } = useI18n();
   outline: none;
 }
 
-/* Hidden until focused with the keyboard, then shown above the header. */
 .siteLayout-skip {
   position: fixed;
   top: 8px;
