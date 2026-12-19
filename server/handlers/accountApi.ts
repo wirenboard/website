@@ -1,12 +1,14 @@
 import { appendResponseHeader } from 'h3';
 import { isSiteLocale } from '#shared/seo';
-import type { Basket } from '#shared/types';
+import type { Basket, UserOrderInfo, UserOrderRepeated } from '#shared/types';
 
 const allowedPath = new RegExp(`^(?:${[
   String.raw`auth/(?:me|csrf|code|code/verify|logout)`,
   String.raw`profile(?:/emails(?:/(?:verify|\d+))?)?`,
   String.raw`basket(?:/(?:items(?:/[\w-]+)?|promocode|validate|export))?`,
   String.raw`catalog/products/\d+/configure`,
+  String.raw`checkout/(?:prefill|delivery|payments|cdek)`,
+  String.raw`orders(?:/[\w-]+(?:/(?:payment(?:/qr\.png)?|pay|repeat|cancel|upd))?)?`,
 ].join('|')})$`);
 
 const FORWARDED_REQUEST_HEADERS = ['cookie', 'content-type', 'x-csrftoken'];
@@ -65,9 +67,17 @@ export default defineEventHandler(async (event) => {
   }
   if (response.status === 204) return null;
   const isJson = response.headers.get('content-type')?.includes('json');
-  if (response.ok && isJson && /^basket(?:\/(?:items|promocode).*)?$/.test(path)) {
-    const { locale } = getQuery(event);
-    return withBasketCovers(event, isSiteLocale(locale) ? locale : 'ru', await response.json() as Basket);
+  if (response.ok && isJson) {
+    const { locale: asked } = getQuery(event);
+    const locale = isSiteLocale(asked) ? asked : 'ru';
+    if (/^basket(?:\/(?:items|promocode).*)?$/.test(path)) {
+      return withBasketCovers(event, locale, await response.json() as Basket);
+    }
+    if (/^orders\/\d+\/repeat$/.test(path)) {
+      const repeated = await response.json() as UserOrderRepeated;
+      return { ...repeated, basket: await withBasketCovers(event, locale, repeated.basket) };
+    }
+    if (/^orders\/[\w-]+$/.test(path)) return withOrderCovers(event, locale, await response.json() as UserOrderInfo);
   }
   return Buffer.from(await response.arrayBuffer());
 });

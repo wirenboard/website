@@ -2,39 +2,41 @@
 import Alert from '~/components/Alert.vue';
 import type { UserOrder } from '#shared/types';
 import { useUserOrders } from '~/api/orders';
-import { isSameQuery } from '~/composables/useOrderPrefill';
 
 definePageMeta({ middleware: ['auth'] });
 
-const { t, locale } = useI18n();
+const { t } = useI18n();
 
 usePageSeo({ title: t('title'), noindex: true });
 
-const { filters, dateRange, page, pageSize, sortAttr, sortDesc, toggleSort, queryParams } = useOrdersFilters();
+const { filters, dateRange, page, pageSize, sort, sortAttr, sortDesc, toggleSort, queryParams } = useOrdersFilters();
+const setSort = (value: string) => {
+  sort.value = value;
+  page.value = 1;
+};
 
-// При SSR всё, что нужно странице, PHP уже передал в заголовке X-WB-Orders (useOrdersPrefill):
-// иначе этот запрос шёл бы из Nuxt обратно в тот же PHP, который в это время ждёт ответа Nuxt.
-const ordersPrefill = useOrdersPrefill();
-const { data, pending } = await useUserOrders(
-  queryParams,
-  {
-    watch: [queryParams],
-    prefill: () => (ordersPrefill && isSameQuery(ordersPrefill.query, queryParams.value) ? ordersPrefill.data : undefined),
-  },
-);
+const { data, pending } = await useUserOrders(queryParams);
 
-const { repeatingId, cancelingId, repeatOrder: postRepeat, cancelOrder: postCancel } = useOrderRowActions();
+const {
+  repeatingId, cancelingId, updId, repeatOrder: postRepeat, cancelOrder: postCancel, openUpd: postUpd,
+} = useOrderRowActions();
 const actionMessage = ref<{ type: 'success' | 'warning' | 'error'; text: string; orderId?: number } | null>(null);
 
 const repeatOrder = async (id: number) => {
   const res = await postRepeat(id);
-  if (!res) {
-    actionMessage.value = { type: 'error', text: t('genericError') };
+  if (!res) return;
+  if ('error' in res) {
+    actionMessage.value = { type: 'error', text: res.error ?? t('genericError') };
     return;
   }
-  actionMessage.value = res.unavailableProducts.length
-    ? { type: 'warning', text: t('repeatPartial', { products: res.unavailableProducts.join(', ') }) }
-    : { type: 'success', text: t('repeatSuccess') };
+  actionMessage.value = res.unavailable.length
+    ? { type: 'warning', text: t('repeatPartial', { products: res.unavailable.join(', ') }) }
+    : null;
+};
+
+const openUpd = async (order: UserOrder) => {
+  const res = await postUpd(order);
+  if (res && 'error' in res) actionMessage.value = { type: 'error', text: res.error ?? t('updError') };
 };
 
 const cancelDialogOrder = ref<UserOrder | null>(null);
@@ -47,16 +49,14 @@ const confirmCancelOrder = async () => {
   cancelDialogOrder.value = null;
   if (!order) return;
   const res = await postCancel(order);
-  if (!res) {
-    actionMessage.value = { type: 'error', text: t('genericError') };
-    return;
-  }
-  actionMessage.value = res.success
-    ? { type: 'success', text: '', orderId: order.id }
-    : { type: 'error', text: t('cancelError') };
+  if (!res) return;
+  actionMessage.value = 'error' in res
+    ? { type: 'error', text: res.error ?? t('cancelError') }
+    : { type: 'success', text: '', orderId: order.id };
 };
 
-const orderInfoUrl = (id: number) => `/${locale.value}/user/orders/${id}/`;
+const localePath = useLocalePath();
+const orderInfoUrl = (id: number) => localePath(`/user/orders/${id}`);
 </script>
 
 <template>
@@ -81,22 +81,25 @@ const orderInfoUrl = (id: number) => `/${locale.value}/user/orders/${id}/`;
       :sortDesc="sortDesc"
       :repeatingId="repeatingId"
       :cancelingId="cancelingId"
+      :updId="updId"
       @toggle-sort="toggleSort"
+      @set-sort="setSort"
       @repeat="repeatOrder"
       @cancel="cancelOrder"
+      @upd="openUpd"
     />
 
     <OrdersPager
       v-if="data && data.orders.length"
       v-model:page="page"
       v-model:pageSize="pageSize"
-      :pageCount="data.pagination.pageCount"
+      :pageCount="data.pagination.pages"
     />
 
     <Alert variant="info" class="orders-hint">
       <i18n-t keypath="hint">
         <template #settings>
-          <a :href="`/${locale}/user/settings/`">{{ t('hintSettingsLink') }}</a>
+          <NuxtLink :to="localePath('/user/settings')">{{ t('hintSettingsLink') }}</NuxtLink>
         </template>
       </i18n-t>
     </Alert>
@@ -145,7 +148,7 @@ const orderInfoUrl = (id: number) => `/${locale.value}/user/orders/${id}/`;
     "cancelConfirm": "Вы уверены, что хотите отменить этот заказ?",
     "cancelSuccess": "Заказ {order} был отменён",
     "cancelError": "Невозможно отменить этот заказ",
-    "repeatSuccess": "Товары заказа были успешно добавлены в корзину",
+    "updError": "Не удалось получить документы. Попробуйте позже",
     "repeatPartial": "Часть товаров заказа не удалось добавить в корзину, так как они не доступны к продаже: {products}",
     "genericError": "Произошла ошибка"
   },
@@ -156,7 +159,7 @@ const orderInfoUrl = (id: number) => `/${locale.value}/user/orders/${id}/`;
     "cancelConfirm": "Are you sure you want to cancel this order?",
     "cancelSuccess": "Order {order} has been cancelled",
     "cancelError": "Unable to cancel this order",
-    "repeatSuccess": "Order items have been added to the cart",
+    "updError": "The documents could not be taken. Try again later",
     "repeatPartial": "Some order items could not be added to the cart as they are no longer available: {products}",
     "genericError": "An error occurred"
   }

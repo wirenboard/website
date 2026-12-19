@@ -2,14 +2,8 @@
 import Alert from '~/components/Alert.vue';
 import Button from '~/components/Button.vue';
 import SectionCard from '~/components/SectionCard.vue';
-import {
-  DeliveryType,
-  OrderErrorKind,
-  type AvailableDeliveriesInfo,
-  type BasketPricing,
-  type BasketPricingResponse,
-} from '#shared/types';
-import { useOrderPrefillInfo } from '~/api/order';
+import { DeliveryType, OrderErrorKind, type Basket, type CatalogMoney, type PromocodeNotice } from '#shared/types';
+import { useCheckoutPrefill } from '~/api/order';
 
 const { t, locale } = useI18n();
 const { resolve } = useSiteLink();
@@ -17,74 +11,54 @@ const termsAccepted = ref(false);
 
 usePageSeo({ title: t('title'), noindex: true });
 
-// При SSR всё, что нужно странице, PHP уже передал в заголовке X-WB-Order (useOrderPrefill):
-// иначе этот запрос и два следующих (payments, delivery) шли бы из Nuxt обратно в тот же PHP,
-// который в это время ждёт ответа Nuxt. Чего в заголовке нет — запрашивается у API как обычно.
-const orderPrefill = useOrderPrefill();
-const { data: orderInfo } = await useOrderPrefillInfo({ prefill: () => orderPrefill?.orderInfo });
+const { data: prefill, error: prefillError } = await useCheckoutPrefill();
+if (prefillError.value || !prefill.value) {
+  throw createError({ statusCode: prefillError.value?.statusCode ?? 502, statusMessage: 'Checkout unavailable', fatal: true });
+}
+const start = prefill.value;
 
-const payerType = ref(orderInfo.value!.payerType);
-const individual = ref(orderInfo.value!.payerData.individual);
-const entity = ref(orderInfo.value!.payerData.entity);
-const country = ref(Number(orderInfo.value!.deliveryData.country));
+const payerType = ref(start.payer_type);
+const { fio, phone, additional, email } = start.payer;
+const individual = ref({ fio, phone, additional, email, comment: '' });
+const entity = ref({
+  fio, phone, additional, email, comment: '',
+  inn: start.payer.inn, kpp: start.payer.kpp, orgName: start.payer.org_name, address: start.payer.address,
+});
+const country = ref(Number(start.delivery.country));
 
-const { paymentsInfo, paymentType } = await useOrderPayment(payerType, country, orderPrefill);
+const { paymentsInfo, paymentType } = await useOrderPayment(payerType, country, start.payments);
 
 const {
   deliveryData,
   deliveryType,
-  deliveryQuery,
   deliveryInfo,
   deliveryInfoPending,
+  refreshDelivery,
   selectedDeliveryItem,
   deliveryErrorKind,
   fulfillmentDeliveryError,
   deliveryPrice,
   deliveryPricePending,
   deliveryPromocodeIneffective,
-} = await useOrderDelivery(orderInfo, country, orderPrefill);
+} = await useOrderDelivery({ type: start.delivery_type, data: start.delivery }, country);
 
-// Все суммы приходят с бэкенда уже в валюте локали (basketData.currency) — фронт их не
-// пересчитывает и не выбирает валюту по локали сам. Откат на переходный период: если бэкенд новых
-// полей не прислал (не выкачен или откачен), берём старые *Rub — они всегда в рублях, поэтому и
-// валюта RUB; на en это даст рубли вместо евро, но не нули.
-const normalizePricing = (data: BasketPricingResponse): BasketPricing => {
-  if (data.itemsSum === undefined) {
-    console.warn('[order] basketData without itemsSum/currency, falling back to legacy *Rub fields');
-  }
-  return {
-    currency: data.currency ?? 'RUB',
-    itemsSum: data.itemsSum ?? data.itemsSumRub ?? 0,
-    promocodeDiscount: data.promocodeDiscount ?? data.promocodeDiscountRub ?? 0,
-    bulkDiscount: data.bulkDiscount ?? data.bulkDiscountRub ?? 0,
-    partnerDiscount: data.partnerDiscount ?? data.partnerDiscountRub ?? 0,
-  };
+const { basket: sharedBasket } = useBasket();
+const basket = ref<Basket>(start.basket);
+sharedBasket.value = start.basket;
+
+const initialNotices: PromocodeNotice[] = start.promocode_rejected
+  ? [{ type: 'promocode_payer_type', severity: 'error', message: start.promocode_rejected }]
+  : start.basket.promocode?.notices ?? [];
+
+const amount = (money: CatalogMoney) => (basket.value.currency === 'EUR' ? money.usd : money.rub);
+
+const onPromocodeApplied = (fresh: Basket) => {
+  basket.value = fresh;
+  sharedBasket.value = fresh;
+  refreshDelivery();
 };
 
-const pricing = ref(normalizePricing(orderInfo.value!.basketData));
-
-const onPromocodeApplied = (
-  basketData: BasketPricingResponse,
-  deliveryOptions?: AvailableDeliveriesInfo,
-) => {
-  pricing.value = normalizePricing(basketData);
-  if (deliveryOptions) {
-    deliveryInfo.value = deliveryOptions;
-  }
-};
-
-// «ИТОГО» — total выбранной доставки из /order/delivery/ (и из deliveryOptions ответа промокода):
-// одно число в валюте локали, которое бэкенд считает из тех же сумм, что и строки выше и виджет
-// корзины (см. CheckoutCurrency в PHP). Сумму строк считаем сами только пока выбранного варианта
-// доставки ещё нет.
-const linesSum = computed(() =>
-  pricing.value.itemsSum
-  - pricing.value.promocodeDiscount
-  - pricing.value.bulkDiscount
-  - pricing.value.partnerDiscount
-  + deliveryPrice.value
-);
-const totalSum = computed(() => selectedDeliveryItem.value?.total ?? linesSum.value);
+const totalSum = computed(() => selectedDeliveryItem.value?.total ?? amount(basket.value.total) + deliveryPrice.value);
 
 const promocodeRef = ref<{ applying: boolean } | null>(null);
 const promocodeApplying = computed(() => promocodeRef.value?.applying ?? false);
@@ -92,7 +66,7 @@ const promocodeApplying = computed(() => promocodeRef.value?.applying ?? false);
 const formRef = ref<HTMLFormElement | null>(null);
 const submitBlocked = computed(() => fulfillmentDeliveryError.value || promocodeApplying.value);
 
-const { submitPending, orderError, orderErrorKind, fieldErrors, makeOrder } = await useOrderSubmit({
+const { submitPending, orderError, orderErrorKind, orderErrorMessage, fieldErrors, makeOrder } = useOrderSubmit({
   formRef,
   payerType,
   individual,
@@ -100,13 +74,14 @@ const { submitPending, orderError, orderErrorKind, fieldErrors, makeOrder } = aw
   paymentType,
   deliveryType,
   deliveryData,
+  country,
   blocked: submitBlocked,
 });
 </script>
 
 <template>
   <PageHeading :title="t('title')" />
-  <p v-if="orderInfo!.basketData.cost === 0" class="order-empty">{{ t('emptyCart') }}</p>
+  <p v-if="!basket.items.length" class="order-empty">{{ t('emptyCart') }}</p>
   <form v-else ref="formRef" class="order" @submit.prevent="makeOrder">
     <div class="order-layout">
       <div class="order-mainColumn">
@@ -116,9 +91,9 @@ const { submitPending, orderError, orderErrorKind, fieldErrors, makeOrder } = aw
             v-model:individual="individual"
             v-model:entity="entity"
             v-model:country="country"
-            :countries="orderInfo!.countries"
-            :cdekCountries="orderInfo!.cdekCountries"
-            :recentOrgs="orderInfo!.recentOrgs"
+            :countries="start.countries"
+            :cdekCountries="start.cdek_countries"
+            :recentOrgs="start.recent_orgs"
             :fieldErrors="fieldErrors"
           />
         </SectionCard>
@@ -130,8 +105,8 @@ const { submitPending, orderError, orderErrorKind, fieldErrors, makeOrder } = aw
             v-model:country="country"
             :deliveryInfo="deliveryInfo"
             :deliveryErrorKind="deliveryErrorKind"
-            :basketData="orderInfo!.basketData"
-            :recentAddresses="orderInfo!.recentAddresses"
+            :weight="basket.weight"
+            :recentAddresses="start.recent_addresses"
             :fieldErrors="fieldErrors"
           />
         </SectionCard>
@@ -147,7 +122,8 @@ const { submitPending, orderError, orderErrorKind, fieldErrors, makeOrder } = aw
 
       <div class="order-checkoutColumn">
         <div class="order-checkoutCard">
-          <Alert v-if="orderError && !Object.keys(fieldErrors).length" variant="error" class="order-error">
+          <Alert v-if="orderError && orderErrorMessage" variant="error" class="order-error">{{ orderErrorMessage }}</Alert>
+          <Alert v-else-if="orderError && !Object.keys(fieldErrors).length" variant="error" class="order-error">
             <i18n-t :keypath="orderErrorKind === OrderErrorKind.Payment ? 'paymentError' : 'error'">
               <template #office>
                 <a :href="`https://wirenboard.com/${locale}/pages/contacts/`" target="_blank">{{ t('office') }}</a>
@@ -156,11 +132,11 @@ const { submitPending, orderError, orderErrorKind, fieldErrors, makeOrder } = aw
           </Alert>
 
           <OrderSummary
-            :currency="pricing.currency"
-            :itemsSum="pricing.itemsSum"
-            :promocodeDiscount="pricing.promocodeDiscount"
-            :bulkDiscount="pricing.bulkDiscount"
-            :partnerDiscount="pricing.partnerDiscount"
+            :currency="basket.currency"
+            :itemsSum="amount(basket.items_sum)"
+            :promocodeDiscount="amount(basket.promocode_discount)"
+            :bulkDiscount="amount(basket.bulk_discount)"
+            :partnerDiscount="amount(basket.partner_discount)"
             :showDelivery="selectedDeliveryItem?.type !== DeliveryType.Pickup"
             :deliveryPending="deliveryInfoPending"
             :deliveryPricePending="deliveryPricePending"
@@ -171,11 +147,10 @@ const { submitPending, orderError, orderErrorKind, fieldErrors, makeOrder } = aw
           <OrderPromocode
             ref="promocodeRef"
             :payerType="payerType"
-            :initialCode="orderInfo!.promocode"
-            :initialNotices="orderInfo!.promocodeNotices"
+            :initialCode="start.basket.promocode?.code"
+            :initialNotices="initialNotices"
             :fieldErrors="fieldErrors"
             :deliveryPromocodeIneffective="deliveryPromocodeIneffective"
-            :deliveryQuery="deliveryQuery"
             @applied="onPromocodeApplied"
           />
 

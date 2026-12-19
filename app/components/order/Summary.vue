@@ -16,7 +16,6 @@ const props = defineProps<{
   totalSum: number;
 }>();
 
-// Валюту называет бэкенд (basketData.currency), суммы приходят уже в ней — по локали здесь ничего
 const formatMoney = (value: number) => formatPrice(value, props.currency);
 </script>
 

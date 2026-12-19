@@ -1,7 +1,7 @@
 import type { H3Event } from 'h3';
 import type { FetchError } from 'ofetch';
 import { isSiteLocale, type SiteLocale } from '#shared/seo';
-import type { Basket, CatalogPicture, CatalogProduct } from '#shared/types';
+import type { Basket, CatalogPicture, CatalogProduct, UserOrderInfo } from '#shared/types';
 
 export const apiQueryLocale = (event: H3Event): SiteLocale => {
   const { locale } = getQuery(event);
@@ -107,5 +107,24 @@ export const withBasketCovers = async (event: H3Event, locale: SiteLocale, baske
         image: (component.sku && cover(byArticle.get(component.sku.toLowerCase()))) || component.image,
       })),
     })),
+  };
+};
+
+export const withOrderCovers = async (
+  event: H3Event,
+  locale: SiteLocale,
+  order: UserOrderInfo,
+): Promise<UserOrderInfo> => {
+  if (!order.items.length) return order;
+  const entries = await cachedCatalogContent(event, locale);
+  const bySlug = new Map(entries.map((entry) => [entry.slug, entry]));
+  const byArticle = new Map(entries.map((entry) => [entry.article.toLowerCase(), entry]));
+  return {
+    ...order,
+    items: order.items.map((item) => {
+      const entry = (item.slug && bySlug.get(item.slug.toLowerCase()))
+        || (item.sku && byArticle.get(item.sku.toLowerCase()));
+      return { ...item, image: contentCover(entry || undefined, locale).image?.src ?? item.image };
+    }),
   };
 };

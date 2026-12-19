@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import Alert from '~/components/Alert.vue';
 import Button from '~/components/Button.vue';
-import {RUSSIA_ID, DeliveryType, DeliveryError, type AvailableDelivery, type AvailableDeliveriesInfo, type BasketData, type Destination, type Tariff, type RecentAddress } from '#shared/types';
+import { CDEK_SERVICE_PATH } from '~/api/order';
+import { RUSSIA_ID, DeliveryType, DeliveryError, type AvailableDelivery, type AvailableDeliveriesInfo, type Destination, type Tariff, type RecentAddress } from '#shared/types';
 
 const { t } = useI18n();
 const config = useRuntimeConfig();
@@ -10,13 +11,13 @@ const selectedDeliveryType = defineModel<string>('deliveryType');
 const country = defineModel<number>('country');
 
 const props = defineProps<{
-  basketData: BasketData;
+  weight: number;
   recentAddresses?: RecentAddress[];
   fieldErrors?: Record<string, string>;
   deliveryInfo: AvailableDeliveriesInfo | null | undefined;
   deliveryErrorKind: DeliveryError | null;
 }>();
-const { basketData, recentAddresses, fieldErrors, deliveryInfo, deliveryErrorKind } = toRefs(props);
+const { weight, recentAddresses, fieldErrors, deliveryInfo, deliveryErrorKind } = toRefs(props);
 
 const recentSuggestions = computed(() =>
   (recentAddresses.value ?? []).map(addr => ({
@@ -81,14 +82,14 @@ const selectItems = computed(() => {
     title: item.title,
     img: `/img/delivery/${item.id}.png`,
     comment: (() => {
-      if (item.daysMin == null || item.daysMax == null) return undefined;
+      if (item.days_min == null || item.days_max == null) return undefined;
       let price = '';
       if (item.type !== DeliveryType.Pickup && item.price != null) {
         price = item.price === 0 ? ` • ${t('priceFree')}` : ` • ${t('price', { n: item.price })}`;
         if (item.id === 'msk') price += `, ${t('moscowOnly')}`;
       }
-      if (item.daysMin !== item.daysMax) return `${item.daysMin}–${item.daysMax} ${t('days', item.daysMax)}${price}`;
-      return `${item.daysMin} ${t('days', item.daysMin)}${price}`;
+      if (item.days_min !== item.days_max) return `${item.days_min}–${item.days_max} ${t('days', item.days_max)}${price}`;
+      return `${item.days_min} ${t('days', item.days_min)}${price}`;
     })()
   }));
 });
@@ -161,6 +162,7 @@ const initCdekWidget = (): Promise<void> => {
       // @ts-ignore
       cdekWidget.value = new window.CDEKWidget({
         apiKey: config.public.yaMapKey,
+        servicePath: CDEK_SERVICE_PATH,
         defaultLocation: 'Москва',
         popup: true,
         canChoose: true,
@@ -186,14 +188,13 @@ const initCdekWidget = (): Promise<void> => {
           address: 'Лихачёвский проезд, 6с1',
         },
         // Объявленную ценность в виджет не передаём (cost: 0), как и раньше (сюда уходил undefined):
-        // виджет нужен только для выбора ПВЗ, цена доставки на странице берётся из /order/delivery/.
-        goods: [{ width: 1, height: 1, length: 1, weight: (basketData.value.weight * 1000), cost: 0 }],
+        goods: [{ width: 1, height: 1, length: 1, weight: (weight.value * 1000), cost: 0 }],
         onChoose: (type: string, tariff: Tariff, destination: Destination) => {
           cdekPvzData.value = { tariff, destination };
           cdekWidget.value!.close();
         },
         onCalculate: ({ office }: { office: Tariff[] }) => {
-          const cdekPvzFree = availableDeliveries.value.find(item => item.id === 'cdek_pvz')?.freeDelivery;
+          const cdekPvzFree = availableDeliveries.value.find(item => item.id === 'cdek_pvz')?.free_delivery;
           if (cdekPvzFree) {
             office.map((item: Tariff) => {
               item.delivery_sum = 0;
@@ -234,7 +235,7 @@ const openCdekWidget = async () => {
       >
         <p class="fulfillment-chooseTitle">{{ t('pickupSelected') }}</p>
         <p>
-          <a v-if="selectedDelivery?.mapUrl" :href="selectedDelivery.mapUrl" target="_blank">{{ selectedDelivery?.address }}</a>
+          <a v-if="selectedDelivery?.map_url" :href="selectedDelivery.map_url" target="_blank">{{ selectedDelivery?.address }}</a>
           <template v-else>{{ selectedDelivery?.address }}</template>
         </p>
         <p>{{ t('pickupHours') }}</p>

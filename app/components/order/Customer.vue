@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import Textarea from '~/components/Textarea.vue';
 import Select from '~/components/Select.vue';
-import { RUSSIA_ID, type RecentOrg } from '#shared/types';
+import { RUSSIA_ID, type CheckoutCountry, type RecentOrg } from '#shared/types';
 
 const { t } = useI18n();
 const payerType = defineModel<string>('payerType');
@@ -10,7 +10,7 @@ const entity = defineModel<{ fio: string; phone: string; additional: string; inn
 const country = defineModel<number>('country');
 
 const props = defineProps<{
-  countries: Record<number, string>;
+  countries: CheckoutCountry[];
   cdekCountries: number[];
   recentOrgs?: RecentOrg[];
   fieldErrors?: Record<string, string>;
@@ -19,12 +19,12 @@ const { countries, cdekCountries, recentOrgs, fieldErrors } = toRefs(props);
 
 const recentOrgSuggestions = computed(() =>
   (recentOrgs.value ?? []).map(org => ({
-    value: org.orgName,
+    value: org.org_name,
     data: {
-      inn: org.inn,
-      kpp: org.kpp,
-      name: { short_with_opf: org.orgName },
-      address: { unrestricted_value: org.address },
+      inn: org.inn ?? '',
+      kpp: org.kpp ?? '',
+      name: { short_with_opf: org.org_name },
+      address: { unrestricted_value: org.address ?? '' },
     },
   }))
 );
@@ -95,7 +95,7 @@ const onOrgSelect = ({ orgName, inn, kpp, address }: { orgName: string; inn: str
       v-model="country"
       optionLabel="label"
       optionValue="id"
-      :options="Object.entries(countries).map(([id, label]) => ({ id: Number(id), label }))"
+      :options="countries.map(({ code, name }) => ({ id: code, label: name }))"
       :placeholder="t('country')"
       is-searchable
       :show-clear="false"

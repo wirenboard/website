@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import DatePicker from 'primevue/datepicker';
 import { usePrimeVue } from 'primevue/config';
+import type { PrimeVueLocaleOptions } from 'primevue/config';
 
 const dateRange = defineModel<(Date | null)[] | null>();
 
@@ -38,11 +39,10 @@ const EN_CALENDAR_LOCALE = {
   dateFormat: 'mm/dd/yy',
 };
 watchEffect(() => {
-  // @ts-ignore
   primevue.config.locale = {
-    ...primevue.config.locale,
+    ...toRaw(primevue.config).locale,
     ...(locale.value === 'ru' ? RU_CALENDAR_LOCALE : EN_CALENDAR_LOCALE),
-  };
+  } as PrimeVueLocaleOptions;
 });
 
 // Quick ranges from the old kartik\daterange\DateRangePicker widget this filter replaced —

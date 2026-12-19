@@ -22,6 +22,8 @@ import { DEFAULT_LOCALE, isSiteLocale, LOCALE_COOKIE, localizedPath, type SiteLo
 // '/_…' — Nuxt, images, content, sitemap sources and the SEO modules' own routes
 const SKIP = /^\/(?:_|api|@|node_modules|\.well-known)|^\/(?:ru|en)\/ng\/|\.[a-z0-9]{2,5}$/i;
 
+const OLD_PAY_PAGE = /^\/order\/(?:step4|pay-result-(?:oda|smart-systems))(?:\/([0-9a-f]{16,}))?$/i;
+
 /**
  * The current address of a page by an address of the old PHP site or an earlier one of this site.
  * An old /pages/<slug> may also be an article or a solution (the PHP site served them there).
@@ -39,6 +41,7 @@ const currentPagePath = async (event: H3Event, locale: SiteLocale, path: string)
     .replace(/^\/user\/login2?(?:\/code)?$/, '/login')
     .replace(/^\/user\/(?:emails(?:\/.*)?|logout)$/, '/user/settings')
     .replace(/^\/news\/product\/([^/]+)$/, '/product/$1')
+    .replace(OLD_PAY_PAGE, '/order/pay')
     .replace(/^\/(?:contents|pages)(?=\/|$)/, '')
     .replace(/^\/product\/([^/]+)$/, (all, slug: string) => `/product/${slug.toLowerCase()}`);
 };
@@ -46,6 +49,12 @@ const currentPagePath = async (event: H3Event, locale: SiteLocale, path: string)
 const currentQuery = (path: string, query: URLSearchParams) => {
   if (/^\/user\/emails\/create\/code$/.test(path)) {
     return `?${new URLSearchParams({ addEmail: query.get('email') ?? '', code: query.get('code') ?? '' })}`;
+  }
+  const hash = path.match(OLD_PAY_PAGE)?.[1];
+  if (hash) {
+    const withHash = new URLSearchParams(query);
+    withHash.set('hash', hash);
+    return `?${withHash}`;
   }
 };
 

@@ -17,22 +17,6 @@ export interface District {
 
 export type Districts = Record<Locale, District[]>;
 
-/**
- * X-WB-Order: всё, что страница оформления заказа запрашивала бы при SSR у PHP
- * (/order/prefill-info/, /order/payments/, /order/delivery/), собранное PHP заранее и переданное
- * вместе с запросом (server/middleware/order-prefill.ts, app/composables/useOrderPrefill.ts).
- * params/query — с какими параметрами собраны payments и deliveryOptions: подсказка годится,
- * только если страница стартует с них же.
- * Любая часть может отсутствовать (PHP её не прислал или middleware отбросил как невалидную) —
- * тогда страница запрашивает именно её у API как обычно, остальные части используются.
- */
-export interface OrderPrefill {
-  locale: string;
-  orderInfo?: OrderInfo;
-  payments?: { params: Record<string, any>; data: PaymentsInfo };
-  deliveryOptions?: { query: Record<string, any>; data: AvailableDeliveriesInfo };
-}
-
 interface PricelistOption {
   name: string;
   /** the price is what the value adds to the product, maybe below zero */
@@ -210,12 +194,6 @@ export interface CatalogProductDetail extends CatalogProduct {
   };
 }
 
-export interface OrdersPrefill {
-  locale: string;
-  query: Record<string, any>;
-  data: UserOrdersResponse;
-}
-
 export interface SessionUser {
   id: number;
   email: string | null;
@@ -255,14 +233,6 @@ export interface ApiErrorResponse {
   errors?: Record<string, string[]>;
 }
 
-declare module 'h3' {
-  interface H3EventContext {
-    wbOrder?: OrderPrefill;
-    wbOrders?: OrdersPrefill;
-    wbOrderInfo?: OrderInfoPrefill;
-  }
-}
-
 export type Video = [string, string, string, any?];
 
 export type PhotoLink = [string, string, string?, string?];
@@ -285,27 +255,31 @@ export enum DeliveryError {
 }
 
 export enum OrderErrorKind {
-  Payment = 'payment_error', // payment method rejected/unavailable
+  Payment = 'payment_unavailable',
 }
+
+export type PayerType = 'individual' | 'entity';
+export type PaymentType = 'requisites' | 'card' | 'qr';
 
 export interface AvailableDelivery {
   id: string;
-  type: string;
-  daysMin: number | null;
-  daysMax: number | null;
+  type: DeliveryType;
   title: string;
+  days_min: number | null;
+  days_max: number | null;
   address: string | null;
-  mapUrl: string | null;
-  price: number | null; // цена доставки в валюте локали; null — ещё не посчитана / ошибка
-  total: number; // итог заказа с этой доставкой в той же валюте (то, что покажет «ИТОГО»)
-  error?: DeliveryError | false | null; // false/null - no error
-  freeDelivery: boolean;
+  map_url: string | null;
+  price: number | null;
+  total: number;
+  currency: Currency;
+  error: DeliveryError | null;
+  free_delivery: boolean;
 }
 
 export type AvailableDeliveriesInfo = AvailableDelivery[];
 
-export interface CustomerData{
-  individual:{
+export interface CustomerData {
+  individual: {
     fio: string;
     phone: string;
     additional: string;
@@ -323,78 +297,85 @@ export interface CustomerData{
     email: string;
     comment: string;
   };
-  payerType: 'individual' | 'entity';
+}
+
+export interface CheckoutPayer {
+  fio: string;
+  phone: string;
+  additional: string;
+  email: string;
+  inn: string;
+  kpp: string;
+  org_name: string;
+  address: string;
+}
+
+export interface CheckoutCountry {
+  code: number;
+  name: string;
 }
 
 export interface RecentAddress {
   city: string;
-  postcode: string;
   address: string;
 }
 
 export interface RecentOrg {
-  inn: string;
-  kpp: string;
-  orgName: string;
-  address: string;
+  org_name: string;
+  inn: string | null;
+  kpp: string | null;
+  address: string | null;
 }
 
 export interface PaymentsInfo {
-  methods: string[];
-  default: string;
+  methods: PaymentType[];
+  default: PaymentType;
 }
 
 export interface PromocodeNotice {
-  type: 'invalid_code' | 'payer_type' | 'sum_from' | 'capped' | 'outbid';
+  type: string;
   message: string;
   severity: 'error' | 'warning' | 'info';
 }
 
 export type Currency = 'RUB' | 'EUR';
 
-/**
- * Разбивка суммы корзины для страницы оформления заказа (/order/prefill-info/ и /basket/promocode/).
- * Суммы — в валюте `currency`; её выбирает бэкенд по локали (ru — рубли, иначе евро), фронт
- * только форматирует. Итог заказа — `AvailableDelivery.total` у выбранной доставки, в той же валюте.
- */
-export interface BasketPricing {
+export interface CheckoutPrefill {
+  payer_type: PayerType;
+  payer: CheckoutPayer;
+  delivery_type: string;
+  delivery: Record<string, string | number>;
+  countries: CheckoutCountry[];
+  cdek_countries: number[];
+  recent_addresses: RecentAddress[];
+  recent_orgs: RecentOrg[];
+  payments: PaymentsInfo;
+  promocode_rejected: string | null;
+  basket: Basket;
+}
+
+export interface OrderCreated {
+  id: number;
+  hash: string;
+  payment_type: PaymentType;
+  total: number;
   currency: Currency;
-  itemsSum: number;
-  promocodeDiscount: number;
-  bulkDiscount: number;
-  partnerDiscount: number;
 }
 
-/**
- * basketData как его шлёт бэкенд: новые поля BasketPricing плюс старые *Rub (всегда рубли), которые
- * бэкенд оставляет на переходный период. Если новых полей нет (PHP ещё не выкачен или откачен), фронт
- * берёт старые и считает валюту рублями — см. normalizePricing в app/pages/order.vue.
- * TODO: убрать *Rub и Partial, когда бэкенд с новыми полями подтверждённо выкачен везде.
- */
-export interface BasketPricingResponse extends Partial<BasketPricing> {
-  itemsSumRub?: number;
-  promocodeDiscountRub?: number;
-  bulkDiscountRub?: number;
-  partnerDiscountRub?: number;
-}
+export type OrderStatusName = 'new' | 'agreed' | 'ready_to_ship' | 'sent' | 'partial_sent' | 'ready_for_pickup'
+  | 'partial_ready_for_pickup' | 'cancelled';
 
-export interface BasketData extends BasketPricingResponse {
-  cost: number; // сумма корзины в рублях — для проверки «корзина пуста»
-  weight: number; // кг
-}
-
-export interface OrderInfo {
-  payerType: string;
-  payerData: CustomerData;
-  deliveryType: string;
-  deliveryData: Record<string, string>;
-  promocode: string;
-  promocodeNotices: PromocodeNotice[];
-  basketData: BasketData;
-  countries: Record<number, string>;
-  cdekCountries: number[];
-  recentAddresses?: RecentAddress[];
-  recentOrgs?: RecentOrg[];
+export interface OrderPayment {
+  id: number;
+  status: OrderStatusName;
+  pay_status: OrderPayStatusName;
+  payment_type: PaymentType;
+  total: CatalogMoney;
+  paid: CatalogMoney;
+  remain: CatalogMoney;
+  can_pay_by_card: boolean;
+  qr: { payload: string; image: string } | null;
+  failure: { message: string; details: Record<string, unknown> } | null;
 }
 
 export interface Tariff {
@@ -410,139 +391,109 @@ export interface Tariff {
   tariff_name: string;
 }
 
+export type OrderPayStatusName = 'not_paid' | 'paid' | 'partial';
+
 export interface UserOrder {
   id: number;
+  hash: string;
   created: number;
-  email: string;
-  orgName: string | null;
-  status: number;
-  payStatus: number;
-  sum: number;
-  language: string;
-  rate: number;
-  canCancel: boolean;
-  canUpd: boolean;
+  email: string | null;
+  org_name: string | null;
+  status: OrderStatusName;
+  pay_status: OrderPayStatusName;
+  total: CatalogMoney;
+  language: string | null;
+  can_cancel: boolean;
+  can_upd: boolean;
 }
 
-export interface UserOrdersResponse {
+export interface UserOrders {
   orders: UserOrder[];
-  pagination: {
-    page: number;
-    pageSize: number;
-    pageCount: number;
-    totalCount: number;
-  };
-}
-
-export interface UserOrderItemOption {
-  name: string;
-  value: string;
+  pagination: { page: number; per_page: number; pages: number; total: number };
 }
 
 export interface UserOrderItem {
-  slug: string;
-  name: string;
-  shortDesc: string;
+  slug: string | null;
+  name: string | null;
+  short_desc: string | null;
   sku: string | null;
   image: string | null;
-  options: UserOrderItemOption[];
+  options: { name: string | null; value: string }[];
+  is_accessory: boolean;
   discount: number;
-  priceModify: number;
-  price: number;
-  sum: number;
+  price_modify: CatalogMoney;
+  price: CatalogMoney;
+  sum: CatalogMoney;
   count: number;
 }
 
-export interface UserOrderPayment {
-  createdAt: number;
-  cost: number;
-  ofdLink: string | null;
-}
-
 export interface UserOrderShipment {
-  dateAt: number;
-  sum: number;
-  items: { name: string; count: number }[];
-  cdekTrackingNumber: string | null;
-  cdekTrackingUrl: string | null;
-  manualTrackingNumber: string | null;
-  ofdLink: string | null;
+  date: number;
+  sum: CatalogMoney;
+  items: { name: string | null; count: number }[];
+  cdek_tracking_number: string | null;
+  cdek_tracking_url: string | null;
+  manual_tracking_number: string | null;
+  receipt_url: string | null;
 }
 
 export interface UserOrderCustomer {
-  fio: string;
-  email: string;
-  phone: string;
-  fullAddress: string;
+  fio: string | null;
+  email: string | null;
+  phone: string | null;
+  full_address: string;
   comment: string | null;
   org: {
-    name: string;
-    address: string;
-    inn: string;
-    kpp: string;
-    bankname: string;
-    rsch: string;
-    ksch: string;
-    bik: string;
+    name: string | null;
+    address: string | null;
+    inn: string | null;
+    kpp: string | null;
+    bank_name: string | null;
+    account: string | null;
+    corr_account: string | null;
+    bik: string | null;
   } | null;
 }
 
-export interface UserOrderDelivery {
-  typeText: string;
-  isPickup: boolean;
-  pickupPageUrl: string;
-  trackNumber: string | null;
-  trackingUrl: string | null;
-  estimatedWeight: number;
-  deliveryAmount: number;
+export interface UserOrderShortage {
+  sku: string | null;
+  shortage: number;
+  out_of_stock: boolean;
+  production_time_days: number | null;
+  expected: { final_assembly: number; ready_to_assembly: number; scheduled: number; total: number };
 }
 
-/**
- * /user/orders/{id-or-hash} — страница "Заказ №…" (app/pages/user/orders/[id].vue), Vue-замена
- * order/info/<id> и, для hash вместо числового id, order/info/?hash=…. Состав —
- * OrderInfoApiData::build() в бэкенде.
- *
- * customer — персональные данные покупателя; их отдают, только когда текущий пользователь и есть
- * владелец заказа (Order::isOwner() на бэкенде) — для доступа по hash это не всегда так. null
- * вместе с isGuest различает, что показать вместо этого блока: "войдите, чтобы увидеть" или
- * "у вас нет доступа".
- */
-export interface UserOrderInfo {
-  id: number;
+export interface UserOrderInfo extends OrderPayment {
+  hash: string;
   created: number;
-  language: string;
-  rate: number;
-  sum: number;
-  status: number;
-  payStatus: number;
-  paymentsRemain: number;
-  paymentsTotal: number;
-  isOverpayment: boolean;
-  canPayByCard: boolean;
-  payUrl: string | null;
-  reserve: { at: number; expiresInText: string | null } | null;
-  paymentDateAt: number | null;
-  leadTimeDays: number;
-  showFulfillmentPlan: boolean;
-  whatPreventsShipping: { sku: string; shortage: number; pendingText: string }[] | null;
-  isGuest: boolean;
+  language: string | null;
+  is_overpayment: boolean;
+  reserve_until: number | null;
+  payment_date: number | null;
+  lead_time_days: number;
+  show_fulfillment_plan: boolean;
+  shortages: UserOrderShortage[];
+  is_owner: boolean;
+  can_cancel: boolean;
+  can_upd: boolean;
   customer: UserOrderCustomer | null;
-  payments: UserOrderPayment[];
+  payments: { created: number; cost: number; receipt_url: string | null }[];
   shipments: UserOrderShipment[];
-  delivery: UserOrderDelivery;
+  delivery: {
+    type: string | null;
+    name: string;
+    is_pickup: boolean;
+    track_number: string | null;
+    tracking_url: string | null;
+    weight: number;
+    amount: CatalogMoney;
+  };
   items: UserOrderItem[];
 }
 
-/**
- * X-WB-OrderInfo: то, что страница "Заказ №…" иначе запрашивала бы при SSR у PHP
- * (/ng/api/v1/user/orders/{id-or-hash}), собранное PHP заранее и переданное вместе с запросом
- * (server/middleware/order-info-prefill.ts, app/composables/useOrderInfoPrefill.ts). id — тот же
- * параметр, числовой id заказа или его hash, строкой в обоих случаях.
- */
-export interface OrderInfoPrefill {
-  locale: string;
-  id: string;
-  data: UserOrderInfo;
+export interface UserOrderRepeated {
+  unavailable: string[];
+  basket: Basket;
 }
 
 export interface Destination {

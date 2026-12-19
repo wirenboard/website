@@ -4,14 +4,8 @@ import type { _AsyncData, KeysOf, PickFrom, AsyncDataOptions } from '#app/compos
 
 export type ApiOptions<T> = AsyncDataOptions<T> & {
   method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
-  body?: MaybeRef<any>;
+  body?: MaybeRef<Record<string, unknown> | BodyInit | null>;
   key?: string;
-  /**
-   * Данные, которые PHP уже передал вместе с исходным запросом (X-WB-Order, см.
-   * useOrderPrefill). Используется только при SSR и только для первого запроса: если вернёт
-   * значение, в эндпоинт не ходим. В браузере и при повторных запросах по watch — всегда $fetch.
-   */
-  prefill?: () => T | null | undefined;
 };
 
 export const apiHeaders = (): Record<string, string> => {
@@ -25,12 +19,6 @@ export const apiHeaders = (): Record<string, string> => {
     }
     if (cookieHeader) {
       headers['Cookie'] = cookieHeader;
-    }
-    // WB-2026-015: identify this server-side call as coming from the trusted Nuxt renderer.
-    // The Yii product endpoint is gated on this key so it can't be reached from the public
-    // internet. Only added server-side — the browser must never see the secret.
-    if (config.internalApiKey) {
-      headers['X-Internal-Api-Key'] = config.internalApiKey as string;
     }
   } else {
     if (config.public.siteLogin) {
@@ -47,7 +35,7 @@ export const apiBaseUrl = (locale: string) => {
 
 export const useApi = async <T>(
   url: string,
-  params?: MaybeRef<Record<string, any>> | null,
+  params?: MaybeRef<Record<string, unknown>> | null,
   opts?: ApiOptions<T>,
 ): Promise<_AsyncData<PickFrom<T, KeysOf<T>> | undefined, NuxtError<unknown> | undefined>> => {
   const { locale } = useI18n();
@@ -56,25 +44,19 @@ export const useApi = async <T>(
   const userId = import.meta.server ? useRequestHeader('x-wb-user-id') : undefined;
   const baseURL = apiBaseUrl(locale.value);
 
-  const { method, body, key, prefill, ...asyncDataOpts } = opts ?? {};
+  const { method, body, key, ...asyncDataOpts } = opts ?? {};
 
   return useAsyncData<T>(
     // the same address answers differently per locale (texts, currency)
     key ?? `${locale.value}:${url}`,
-    () => {
-      if (import.meta.server && prefill) {
-        const prefilled = prefill();
-        if (prefilled != null) return Promise.resolve(prefilled);
-      }
-      return $fetch<T>(baseURL + url, {
-        method: method ?? 'GET',
-        headers,
-        ...(method && method.toUpperCase() !== 'GET'
-          ? { body: toValue(body) }
-          : { params: { user_id: userId, ...toValue(params) } }
-        ),
-      });
-    },
+    () => $fetch<T>(baseURL + url, {
+      method: method ?? 'GET',
+      headers,
+      ...(method && method.toUpperCase() !== 'GET'
+        ? { body: toValue(body) }
+        : { params: { user_id: userId, ...toValue(params) } }
+      ),
+    }),
     asyncDataOpts,
   );
 };

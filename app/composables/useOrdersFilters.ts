@@ -1,10 +1,12 @@
+import type { OrderPayStatusName, OrderStatusName } from '#shared/types';
+
 export interface OrdersFiltersState {
   id: string;
   email: string;
-  orgName: string;
-  sum: string;
-  status: number | null;
-  payStatus: number | null;
+  org: string;
+  total: string;
+  status: OrderStatusName | null;
+  payStatus: OrderPayStatusName | null;
 }
 
 const queryStr = (route: ReturnType<typeof useRoute>, key: string): string | null => {
@@ -17,16 +19,11 @@ const queryNum = (route: ReturnType<typeof useRoute>, key: string): number | nul
   return Number.isNaN(n) ? null : n;
 };
 
-const toYiiDate = (d: Date) => {
-  const dd = String(d.getDate()).padStart(2, '0');
-  const mm = String(d.getMonth() + 1).padStart(2, '0');
-  return `${dd}.${mm}.${d.getFullYear()}`;
-};
-const fromYiiDate = (s: string): Date | null => {
-  const m = s.trim().match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
-  if (!m) return null;
-  const [, dd, mm, yyyy] = m;
-  return new Date(Number(yyyy), Number(mm) - 1, Number(dd));
+const toIsoDay = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const fromIsoDay = (s: string | null): Date | null => {
+  const m = s?.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null;
 };
 
 export const useOrdersFilters = () => {
@@ -34,24 +31,22 @@ export const useOrdersFilters = () => {
   const router = useRouter();
 
   const filters = reactive<OrdersFiltersState>({
-    id: queryStr(route, 'OrderSearch[id]') ?? '',
-    email: queryStr(route, 'OrderSearch[email]') ?? '',
-    orgName: queryStr(route, 'OrderSearch[org_name]') ?? '',
-    sum: queryStr(route, 'OrderSearch[sum_search]') ?? '',
-    status: queryNum(route, 'OrderSearch[status]'),
-    payStatus: queryNum(route, 'OrderSearch[pay_status]'),
+    id: queryStr(route, 'id') ?? '',
+    email: queryStr(route, 'email') ?? '',
+    org: queryStr(route, 'org') ?? '',
+    total: queryStr(route, 'total') ?? '',
+    status: queryStr(route, 'status') as OrderStatusName | null,
+    payStatus: queryStr(route, 'pay_status') as OrderPayStatusName | null,
   });
   const appliedFilters = reactive({ ...filters });
 
-  const initialCreatedRange = queryStr(route, 'OrderSearch[created_range]');
-  const [initialFrom, initialTo] = initialCreatedRange
-    ? initialCreatedRange.split(' - ').map((part) => fromYiiDate(part))
-    : [null, null];
+  const initialFrom = fromIsoDay(queryStr(route, 'created_from'));
+  const initialTo = fromIsoDay(queryStr(route, 'created_to'));
   const dateRange = ref<(Date | null)[] | null>(initialFrom && initialTo ? [initialFrom, initialTo] : null);
   const appliedDateRange = ref<(Date | null)[] | null>(dateRange.value ? [...dateRange.value] : null);
 
   const page = ref(queryNum(route, 'page') ?? 1);
-  const pageSize = ref(queryNum(route, 'per-page') ?? 20);
+  const pageSize = ref(queryNum(route, 'per_page') ?? 20);
   const sort = ref(queryStr(route, 'sort') ?? '-id');
   const sortAttr = computed(() => sort.value.replace(/^-/, ''));
   const sortDesc = computed(() => sort.value.startsWith('-'));
@@ -79,16 +74,17 @@ export const useOrdersFilters = () => {
 
   const queryParams = computed(() => {
     const f = appliedFilters;
-    const params: Record<string, string | number> = { page: page.value, sort: sort.value, 'per-page': pageSize.value };
-    if (f.id) params['OrderSearch[id]'] = f.id;
-    if (f.email) params['OrderSearch[email]'] = f.email;
-    if (f.orgName) params['OrderSearch[org_name]'] = f.orgName;
-    if (f.sum) params['OrderSearch[sum_search]'] = f.sum;
-    if (f.status !== null) params['OrderSearch[status]'] = f.status;
-    if (f.payStatus !== null) params['OrderSearch[pay_status]'] = f.payStatus;
+    const params: Record<string, string | number> = { page: page.value, per_page: pageSize.value, sort: sort.value };
+    if (/^\d+$/.test(f.id.trim())) params.id = f.id.trim();
+    if (f.email) params.email = f.email;
+    if (f.org) params.org = f.org;
+    if (f.total) params.total = f.total;
+    if (f.status) params.status = f.status;
+    if (f.payStatus) params.pay_status = f.payStatus;
     const [from, to] = appliedDateRange.value ?? [];
     if (from && to) {
-      params['OrderSearch[created_range]'] = `${toYiiDate(from)} - ${toYiiDate(to)}`;
+      params.created_from = toIsoDay(from);
+      params.created_to = toIsoDay(to);
     }
     return params;
   });

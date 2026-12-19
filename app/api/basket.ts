@@ -1,5 +1,5 @@
 import { sendApi } from '~/api/gateway';
-import type { Basket, BasketItemChoice, BasketValidation } from '#shared/types';
+import type { Basket, BasketItemChoice, BasketValidation, PayerType } from '#shared/types';
 
 export interface BasketItemChange extends Partial<BasketItemChoice> {
   exchange_lead_time?: boolean;
@@ -22,3 +22,8 @@ export const validateBasket = (locale: string) =>
   sendApi<BasketValidation>('/basket/validate', 'POST', undefined, locale);
 
 export const basketExportUrl = (locale: string) => `/api/basket/export?locale=${encodeURIComponent(locale)}`;
+
+export const setPromocode = (locale: string, body: { code: string; payer_type?: PayerType }) =>
+  sendApi<Basket>('/basket/promocode', 'PUT', body, locale);
+
+export const removePromocode = (locale: string) => sendApi<Basket>('/basket/promocode', 'DELETE', undefined, locale);

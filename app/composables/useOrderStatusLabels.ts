@@ -1,60 +1,67 @@
-const STATUS_LABELS: { ru: Record<number, string> } & Record<string, Record<number, string> | undefined> = {
+import type { CatalogMoney, OrderPayStatusName, OrderStatusName } from '#shared/types';
+
+const STATUS_LABELS: Record<string, Record<OrderStatusName, string>> = {
   ru: {
-    0: 'Новый',
-    2: 'Передан в сборку',
-    3: 'Готов к отгрузке',
-    4: 'Отгружен',
-    8: 'Частично отгружен',
-    9: 'Готов к выдаче',
-    10: 'Частично готов к выдаче',
-    100: 'Отменён',
+    new: 'Новый',
+    agreed: 'Передан в сборку',
+    ready_to_ship: 'Готов к отгрузке',
+    sent: 'Отгружен',
+    partial_sent: 'Частично отгружен',
+    ready_for_pickup: 'Готов к выдаче',
+    partial_ready_for_pickup: 'Частично готов к выдаче',
+    cancelled: 'Отменён',
   },
   en: {
-    0: 'New',
-    2: 'Agreed',
-    3: 'Ready to ship',
-    4: 'Shipped',
-    8: 'Partially shipped',
-    9: 'Ready for pickup',
-    10: 'Partially ready for pickup',
-    100: 'Cancelled',
+    new: 'New',
+    agreed: 'Agreed',
+    ready_to_ship: 'Ready to ship',
+    sent: 'Shipped',
+    partial_sent: 'Partially shipped',
+    ready_for_pickup: 'Ready for pickup',
+    partial_ready_for_pickup: 'Partially ready for pickup',
+    cancelled: 'Cancelled',
   },
 };
-const PAY_STATUS_LABELS: { ru: Record<number, string> } & Record<string, Record<number, string> | undefined> = {
-  ru: { 0: 'Не оплачен', 1: 'Оплачен', 2: 'Частично оплачен' },
-  en: { 0: 'Not paid', 1: 'Paid', 2: 'Partially paid' },
+const PAY_STATUS_LABELS: Record<string, Record<OrderPayStatusName, string>> = {
+  ru: { not_paid: 'Не оплачен', paid: 'Оплачен', partial: 'Частично оплачен' },
+  en: { not_paid: 'Not paid', paid: 'Paid', partial: 'Partially paid' },
 };
 
 export type BadgeVariant = 'neutral' | 'info' | 'success' | 'warning' | 'error';
 
-const STATUS_VARIANTS: Record<number, BadgeVariant> = {
-  0: 'neutral', // Новый
-  2: 'info', // Передан в сборку
-  3: 'info', // Готов к отгрузке
-  4: 'success', // Отгружен
-  8: 'warning', // Частично отгружен
-  9: 'success', // Готов к выдаче
-  10: 'warning', // Частично готов к выдаче
-  100: 'error', // Отменён
+const STATUS_VARIANTS: Record<OrderStatusName, BadgeVariant> = {
+  new: 'neutral',
+  agreed: 'info',
+  ready_to_ship: 'info',
+  sent: 'success',
+  partial_sent: 'warning',
+  ready_for_pickup: 'success',
+  partial_ready_for_pickup: 'warning',
+  cancelled: 'error',
 };
-const PAY_STATUS_VARIANTS: Record<number, BadgeVariant> = {
-  0: 'error', // Не оплачен
-  1: 'success', // Оплачен
-  2: 'warning', // Частично оплачен
+const PAY_STATUS_VARIANTS: Record<OrderPayStatusName, BadgeVariant> = {
+  not_paid: 'error',
+  paid: 'success',
+  partial: 'warning',
 };
 
-const toOptions = (list: Record<number, string>) => Object.entries(list)
-  .map(([value, label]) => ({ value: Number(value), label }));
+const toOptions = <T extends string>(list: Record<T, string>) =>
+  (Object.entries(list) as [T, string][]).map(([value, label]) => ({ value, label }));
+
+export const orderMoney = (money: CatalogMoney, orderLanguage: string | null | undefined) => {
+  const { value, currency } = localPrice(money, orderLanguage === 'en' ? 'en' : 'ru');
+  return formatPrice(value, currency);
+};
 
 export const useOrderStatusLabels = () => {
   const { locale } = useI18n();
 
-  const statusList = computed(() => STATUS_LABELS[locale.value] ?? STATUS_LABELS.ru);
-  const payStatusList = computed(() => PAY_STATUS_LABELS[locale.value] ?? PAY_STATUS_LABELS.ru);
+  const statusList = computed(() => STATUS_LABELS[locale.value] ?? STATUS_LABELS.ru!);
+  const payStatusList = computed(() => PAY_STATUS_LABELS[locale.value] ?? PAY_STATUS_LABELS.ru!);
   const statusOptions = computed(() => toOptions(statusList.value));
   const payStatusOptions = computed(() => toOptions(payStatusList.value));
-  const statusVariant = (status: number): BadgeVariant => STATUS_VARIANTS[status] ?? 'neutral';
-  const payStatusVariant = (payStatus: number): BadgeVariant => PAY_STATUS_VARIANTS[payStatus] ?? 'neutral';
+  const statusVariant = (status: OrderStatusName): BadgeVariant => STATUS_VARIANTS[status] ?? 'neutral';
+  const payStatusVariant = (payStatus: OrderPayStatusName): BadgeVariant => PAY_STATUS_VARIANTS[payStatus] ?? 'neutral';
 
   return { statusList, payStatusList, statusOptions, payStatusOptions, statusVariant, payStatusVariant };
 };

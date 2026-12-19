@@ -1,23 +1,28 @@
-import type { MaybeRef } from 'vue';
-import type { ApiOptions } from '~/composables/useApi';
-import type { UserOrderInfo, UserOrdersResponse } from '#shared/types';
+import type { Ref } from 'vue';
+import { fetchApi, sendApi } from '~/api/gateway';
+import type { OrderStatusName, UserOrderInfo, UserOrderRepeated, UserOrders } from '#shared/types';
 
-export const useUserOrders = (query: MaybeRef<Record<string, unknown>>, opts?: ApiOptions<UserOrdersResponse>) =>
-  useApi<UserOrdersResponse>('/user/orders/', query, opts);
+export const useUserOrders = (query: Ref<Record<string, unknown>>) => {
+  const { locale } = useI18n();
+  return useAsyncData(
+    `${locale.value}:user-orders`,
+    () => fetchApi<UserOrders>('/orders', { ...query.value, locale: locale.value }),
+    { watch: [query] },
+  );
+};
 
-export const useUserOrder = (idOrHash: string, opts?: ApiOptions<UserOrderInfo>) =>
-  useApi<UserOrderInfo>(`/user/orders/${idOrHash}`, null, opts);
+export const useUserOrder = (ident: string) => {
+  const { locale } = useI18n();
+  return useAsyncData(
+    `${locale.value}:user-order:${ident}`,
+    () => fetchApi<UserOrderInfo>(`/orders/${encodeURIComponent(ident)}`, { locale: locale.value }),
+  );
+};
 
 export const repeatUserOrder = (locale: string, id: number) =>
-  $fetch<{ success: boolean; unavailableProducts: string[] }>(
-    `/${locale}/ng/api/v1/user/orders/${id}/repeat/`,
-    { method: 'POST' },
-  );
+  sendApi<UserOrderRepeated>(`/orders/${id}/repeat`, 'POST', undefined, locale);
 
 export const cancelUserOrder = (locale: string, id: number) =>
-  $fetch<{ success: boolean; message: string; status: number }>(
-    `/${locale}/ng/api/v1/user/orders/${id}/cancel/`,
-    { method: 'POST' },
-  );
+  sendApi<{ status: OrderStatusName }>(`/orders/${id}/cancel`, 'POST', undefined, locale);
 
-export const userOrderUpdUrl = (locale: string, id: number) => `/${locale}/ng/api/v1/user/orders/${id}/upd/`;
+export const fetchUserOrderUpd = (id: number) => $fetch<string>(`/api/orders/${id}/upd`, { responseType: 'text' });

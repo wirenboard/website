@@ -1,24 +1,24 @@
 <script setup lang="ts">
+import type { FetchError } from 'ofetch';
 import Button from '~/components/Button.vue';
 import Alert from '~/components/Alert.vue';
-import type { AvailableDeliveriesInfo, BasketPricingResponse, PromocodeNotice } from '#shared/types';
-import { usePromocodeCheck } from '~/api/order';
+import { fetchBasket, removePromocode, setPromocode } from '~/api/basket';
+import type { ApiErrorResponse, Basket, PayerType, PromocodeNotice } from '#shared/types';
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const applying = ref(false);
 defineExpose({ applying });
 
 const props = defineProps<{
-  payerType: string;
+  payerType: PayerType;
   initialCode?: string;
   initialNotices?: PromocodeNotice[];
   fieldErrors?: Record<string, string>;
   deliveryPromocodeIneffective?: boolean;
-  deliveryQuery?: Record<string, any>;
 }>();
 
 const emit = defineEmits<{
-  applied: [basketData: BasketPricingResponse, deliveryOptions: AvailableDeliveriesInfo | undefined];
+  applied: [basket: Basket];
 }>();
 
 const code = ref(props.initialCode ?? '');
@@ -26,12 +26,12 @@ const active = ref(!!props.initialCode);
 const notices = ref<PromocodeNotice[]>(props.initialNotices ?? []);
 const hasBlockingNotice = computed(() => notices.value.some(n => n.type === 'sum_from'));
 
-const payload = ref<{ code: string; payerType: string; deliveryQuery?: Record<string, any> }>({ code: '', payerType: props.payerType });
-const { execute: checkPromocode, data: result } = await usePromocodeCheck(payload);
-
-const refreshSurroundingCart = () => {
-  (window as any).renderBasket?.();
+const failed = (error: unknown): PromocodeNotice => {
+  const data = (error as FetchError<ApiErrorResponse>).data;
+  return { type: data?.code ?? 'error', severity: 'error', message: data?.message ?? t('failed') };
 };
+
+let payerTypeChangedWhileApplying = false;
 
 const apply = async () => {
   if (applying.value) {
@@ -39,15 +39,17 @@ const apply = async () => {
     return;
   }
   applying.value = true;
-  payload.value = { code: code.value.trim(), payerType: props.payerType, deliveryQuery: props.deliveryQuery };
   try {
-    await checkPromocode();
-    active.value = !!result.value?.active;
-    notices.value = result.value?.notices ?? [];
-    if (result.value?.basketData) {
-      emit('applied', result.value.basketData, result.value.deliveryOptions);
+    const basket = await setPromocode(locale.value, { code: code.value.trim(), payer_type: props.payerType });
+    active.value = !!basket.promocode;
+    notices.value = basket.promocode?.notices ?? [];
+    emit('applied', basket);
+  } catch (error) {
+    active.value = false;
+    notices.value = [failed(error)];
+    if ((error as FetchError).statusCode === 422) {
+      fetchBasket(locale.value).then((basket) => emit('applied', basket), () => {});
     }
-    refreshSurroundingCart();
   } finally {
     applying.value = false;
     if (payerTypeChangedWhileApplying) {
@@ -60,22 +62,19 @@ const apply = async () => {
 const clear = async () => {
   if (applying.value) return;
   applying.value = true;
-  payload.value = { code: '', payerType: props.payerType, deliveryQuery: props.deliveryQuery };
   try {
-    await checkPromocode();
+    const basket = await removePromocode(locale.value);
     code.value = '';
     active.value = false;
     notices.value = [];
-    if (result.value?.basketData) {
-      emit('applied', result.value.basketData, result.value.deliveryOptions);
-    }
-    refreshSurroundingCart();
+    emit('applied', basket);
+  } catch (error) {
+    notices.value = [failed(error)];
   } finally {
     applying.value = false;
   }
 };
 
-let payerTypeChangedWhileApplying = false;
 watch(() => props.payerType, () => {
   if (code.value.trim()) apply();
 });
@@ -135,14 +134,16 @@ watch(() => props.payerType, () => {
     "apply": "Применить",
     "clear": "Очистить",
     "applied": "Промокод применён",
-    "deliveryNotApplicable": "Промокод недоступен для выбранного способа доставки"
+    "deliveryNotApplicable": "Промокод недоступен для выбранного способа доставки",
+    "failed": "Не удалось применить промокод. Попробуйте позже"
   },
   "en": {
     "label": "Promo code",
     "apply": "Apply",
     "clear": "Clear",
     "applied": "Promo code applied",
-    "deliveryNotApplicable": "The promo code isn't available for the selected delivery method"
+    "deliveryNotApplicable": "The promo code isn't available for the selected delivery method",
+    "failed": "The promo code could not be applied. Try again later"
   }
 }
 </i18n>

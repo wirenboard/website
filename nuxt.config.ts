@@ -23,7 +23,10 @@ export default defineNuxtConfig({
   serverHandlers: [
     ...['/api/catalog', '/api/catalog/**']
       .map((route) => ({ route, method: 'get' as const, handler: '~~/server/handlers/catalogApi.ts' })),
-    ...['/api/auth/**', '/api/profile', '/api/profile/**', '/api/basket', '/api/basket/**']
+    ...[
+      '/api/auth/**', '/api/profile', '/api/profile/**', '/api/basket', '/api/basket/**',
+      '/api/checkout/**', '/api/orders', '/api/orders/**',
+    ]
       .map((route) => ({ route, handler: '~~/server/handlers/accountApi.ts' })),
     {
       route: '/api/catalog/products/*/configure',
@@ -36,9 +39,6 @@ export default defineNuxtConfig({
     apiGateway: process.env.NUXT_API_GATEWAY,
     siteLogin: process.env.NUXT_SITE_LOGIN,
     sitePassword: process.env.NUXT_SITE_PASSWORD,
-    // WB-2026-015: server-only shared secret for the internal product endpoint.
-    // Deliberately NOT under `public` — it must never be shipped to the browser.
-    internalApiKey: process.env.NUXT_INTERNAL_API_KEY,
     public: {
       apiUrl: process.env.NUXT_API_URL,
       siteLogin: process.env.NUXT_SITE_LOGIN,
@@ -230,6 +230,8 @@ export default defineNuxtConfig({
       '/en/ng/api/**': { proxy: `${process.env.NUXT_API_URL}/en/ng/api/**` },
       '/ru/order': { robots: false },
       '/en/order': { robots: false },
+      '/ru/order/**': { robots: false, headers: { 'cache-control': 'private, no-store' } },
+      '/en/order/**': { robots: false, headers: { 'cache-control': 'private, no-store' } },
       '/ru/login': { robots: false, headers: { 'cache-control': 'private, no-store' } },
       '/en/login': { robots: false, headers: { 'cache-control': 'private, no-store' } },
       '/ru/user/**': { robots: false, headers: { 'cache-control': 'private, no-store' } },

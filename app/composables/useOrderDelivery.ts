@@ -1,7 +1,8 @@
 import type { Ref } from 'vue';
-import { useOrderDeliveries } from '~/api/order';
-import { isSameQuery } from '~/composables/useOrderPrefill';
-import { DeliveryError, type OrderInfo, type OrderPrefill } from '#shared/types';
+import { useCheckoutDeliveries } from '~/api/order';
+import { DeliveryError } from '#shared/types';
+
+type DeliveryValue = string | number | null | undefined;
 
 const DELIVERY_DATA_KEYS = [
   'city', 'postcode', 'street', 'house', 'room',
@@ -9,14 +10,20 @@ const DELIVERY_DATA_KEYS = [
   'cdek_pvz_city_code', 'cdek_pvz_city', 'cdek_pvz_tariff', 'cdek_pvz_postal_code',
 ];
 
-const normalizeDeliveryData = (value: Record<string, any>) =>
+const normalizeDeliveryData = (value: Record<string, DeliveryValue>) =>
   DELIVERY_DATA_KEYS.map((key) => `${key}=${value[key] ?? ''}`).join('|');
 
-export const useOrderDelivery = async (orderInfo: Ref<OrderInfo | null | undefined>, country: Ref<number>, prefill?: OrderPrefill) => {
-  const deliveryData = ref(orderInfo.value!.deliveryData);
-  const deliveryType = ref(orderInfo.value!.deliveryType);
+const nonEmpty = (value: Record<string, unknown>) =>
+  Object.fromEntries(Object.entries(value).filter(([, item]) => item !== '' && item !== null && item !== undefined));
 
-  const settledDeliveryData = ref<Record<string, any>>({ ...deliveryData.value });
+export const useOrderDelivery = async (
+  initial: { type: string; data: Record<string, DeliveryValue> },
+  country: Ref<number>,
+) => {
+  const deliveryData = ref<Record<string, DeliveryValue>>({ ...initial.data });
+  const deliveryType = ref(initial.type);
+
+  const settledDeliveryData = ref<Record<string, DeliveryValue>>({ ...deliveryData.value });
   let lastDeliveryDataJson = normalizeDeliveryData(deliveryData.value);
   let deliveryDebounceTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -31,24 +38,18 @@ export const useOrderDelivery = async (orderInfo: Ref<OrderInfo | null | undefin
       return;
     }
     deliveryDebounceTimer = setTimeout(() => {
-      const { city, postcode, street, house } = value;
-      if (!city?.trim() || !postcode?.trim() || !street?.trim() || !house?.trim()) return;
+      if (['city', 'postcode', 'street', 'house'].some((key) => !String(value[key] ?? '').trim())) return;
       settledDeliveryData.value = { ...value };
     }, 1500);
   }, { deep: true });
 
-  const deliveryQuery = computed(() => ({ ...settledDeliveryData.value, country: country.value }));
-  const { data: deliveryInfo, pending: deliveryInfoPending, error: deliveryFetchError } = await useOrderDeliveries(
-    deliveryQuery,
-    {
-      watch: [deliveryType, country, settledDeliveryData],
-      // При SSR — из X-WB-Order, если PHP считал способы доставки для того же deliveryQuery;
-      // нет этой части в заголовке — обычный запрос.
-      prefill: () => (prefill?.deliveryOptions && isSameQuery(prefill.deliveryOptions.query, deliveryQuery.value)
-        ? prefill.deliveryOptions.data
-        : undefined),
-    },
-  );
+  const deliveryQuery = computed(() => nonEmpty({ ...settledDeliveryData.value, country: country.value }));
+  const {
+    data: deliveryInfo,
+    pending: deliveryInfoPending,
+    error: deliveryFetchError,
+    refresh: refreshDelivery,
+  } = await useCheckoutDeliveries(deliveryQuery, [country, settledDeliveryData]);
 
   const selectedDeliveryItem = computed(() => deliveryInfo.value?.find((item) => item.id === deliveryType.value));
   const deliveryErrorKind = computed<DeliveryError | null>(() => {
@@ -58,15 +59,14 @@ export const useOrderDelivery = async (orderInfo: Ref<OrderInfo | null | undefin
     return error === DeliveryError.AddressUnavailable ? DeliveryError.AddressUnavailable : DeliveryError.Network;
   });
   const fulfillmentDeliveryError = computed(() => deliveryErrorKind.value !== null);
-  // price приходит с бэкенда уже в валюте локали (как и basketData.currency на странице заказа).
   const deliveryPrice = computed(() => selectedDeliveryItem.value?.price ?? 0);
-  const deliveryPricePending = computed(() => selectedDeliveryItem.value?.price == null);
+  const deliveryPricePending = computed(() => (selectedDeliveryItem.value?.price ?? null) === null);
   const anyDeliveryFreeFromPromocode = computed(() =>
-    deliveryInfo.value?.some((item) => item.freeDelivery) ?? false,
+    deliveryInfo.value?.some((item) => item.free_delivery) ?? false,
   );
   const deliveryPromocodeIneffective = computed(() =>
     anyDeliveryFreeFromPromocode.value
-    && !selectedDeliveryItem.value?.freeDelivery
+    && !selectedDeliveryItem.value?.free_delivery
     && !deliveryPricePending.value
     && deliveryPrice.value > 0,
   );
@@ -74,9 +74,9 @@ export const useOrderDelivery = async (orderInfo: Ref<OrderInfo | null | undefin
   return {
     deliveryData,
     deliveryType,
-    deliveryQuery,
     deliveryInfo,
     deliveryInfoPending,
+    refreshDelivery,
     selectedDeliveryItem,
     deliveryErrorKind,
     fulfillmentDeliveryError,

@@ -29,18 +29,17 @@ const onKeydown = (event: KeyboardEvent) => {
 </script>
 
 <template>
-  <!-- No <Teleport to="body">: this page's HTML gets re-wrapped by the Yii backend into its
-       own <body>, so a real Teleport-to-body hydration mismatch there deletes the live page.
-       position: fixed already gives a correct full-viewport overlay without it. -->
-  <div v-if="visible" class="wb-confirm-overlay" @mousedown.self="emit('cancel')" @keydown="onKeydown">
-    <div class="wb-confirm-box" role="alertdialog" aria-modal="true">
-      <p class="wb-confirm-message">{{ message }}</p>
-      <div class="wb-confirm-actions">
-        <button type="button" class="wb-confirm-cancel" @click="emit('cancel')">{{ cancelLabel ?? t('cancel') }}</button>
-        <button ref="confirmButtonRef" type="button" class="wb-confirm-confirm" @click="emit('confirm')">{{ confirmLabel ?? t('confirm') }}</button>
+  <Teleport to="body">
+    <div v-if="visible" class="wb-confirm-overlay" @mousedown.self="emit('cancel')" @keydown="onKeydown">
+      <div class="wb-confirm-box" role="alertdialog" aria-modal="true">
+        <p class="wb-confirm-message">{{ message }}</p>
+        <div class="wb-confirm-actions">
+          <button type="button" class="wb-confirm-cancel" @click="emit('cancel')">{{ cancelLabel ?? t('cancel') }}</button>
+          <button ref="confirmButtonRef" type="button" class="wb-confirm-confirm" @click="emit('confirm')">{{ confirmLabel ?? t('confirm') }}</button>
+        </div>
       </div>
     </div>
-  </div>
+  </Teleport>
 </template>
 
 <style>

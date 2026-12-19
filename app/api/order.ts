@@ -1,36 +1,70 @@
-import type { MaybeRef } from 'vue';
-import type { ApiOptions } from '~/composables/useApi';
+import type { Ref } from 'vue';
+import { fetchApi, sendApi } from '~/api/gateway';
 import type {
   AvailableDeliveriesInfo,
-  BasketPricingResponse,
-  OrderInfo,
+  CheckoutPrefill,
+  OrderCreated,
+  OrderPayment,
+  PayerType,
   PaymentsInfo,
-  PromocodeNotice,
+  PaymentType,
 } from '#shared/types';
 
-export const useOrderPrefillInfo = (opts?: ApiOptions<OrderInfo>) =>
-  useApi<OrderInfo>('/order/prefill-info/', null, opts);
-
-export const useOrderDeliveries = (
-  query: MaybeRef<Record<string, unknown>>,
-  opts?: ApiOptions<AvailableDeliveriesInfo>,
-) => useApi<AvailableDeliveriesInfo>('/order/delivery/', query, opts);
-
-export const useOrderPayments = (
-  params: MaybeRef<{ payerType: string; country: number }>,
-  opts?: ApiOptions<PaymentsInfo>,
-) => useApi<PaymentsInfo>('/order/payments/', params, opts);
-
-export const useOrderCreate = (body: MaybeRef<unknown>) =>
-  useApi<{ redirect_url: string }>('/order/create/', null, { method: 'POST', body, immediate: false });
-
-export interface PromocodeResult {
-  active: boolean;
-  notices: PromocodeNotice[];
-  basketData: BasketPricingResponse;
-  deliveryOptions?: AvailableDeliveriesInfo;
+export interface OrderPayload {
+  payer_type: PayerType;
+  payer: {
+    fio: string;
+    phone: string;
+    additional: string;
+    email: string;
+    comment: string;
+    inn: string;
+    kpp: string;
+    org_name: string;
+    address: string;
+  };
+  payment_type: PaymentType;
+  delivery_type: string;
+  delivery: Record<string, string | number>;
 }
 
-export const usePromocodeCheck = (
-  body: MaybeRef<{ code: string; payerType: string; deliveryQuery?: Record<string, unknown> }>,
-) => useApi<PromocodeResult>('/basket/promocode/', null, { method: 'POST', body, immediate: false });
+export const useCheckoutPrefill = () => {
+  const { locale } = useI18n();
+  return useAsyncData(
+    `${locale.value}:checkout-prefill`,
+    () => fetchApi<CheckoutPrefill>('/checkout/prefill', { locale: locale.value }),
+  );
+};
+
+export const useCheckoutDeliveries = (query: Ref<Record<string, unknown>>, watch: Ref<unknown>[]) => {
+  const { locale } = useI18n();
+  return useAsyncData(
+    `${locale.value}:checkout-delivery`,
+    () => fetchApi<AvailableDeliveriesInfo>('/checkout/delivery', { ...query.value, locale: locale.value }),
+    { watch },
+  );
+};
+
+export const useCheckoutPayments = (query: Ref<{ payer_type: PayerType; country: number }>) => {
+  const { locale } = useI18n();
+  return useAsyncData(
+    `${locale.value}:checkout-payments`,
+    () => fetchApi<PaymentsInfo>('/checkout/payments', { ...query.value, locale: locale.value }),
+    { watch: [query] },
+  );
+};
+
+export const CDEK_SERVICE_PATH = '/api/checkout/cdek';
+
+export const createOrder = (locale: string, body: OrderPayload) =>
+  sendApi<OrderCreated>('/orders', 'POST', body, locale);
+
+const orderPath = (hash: string) => `/orders/${encodeURIComponent(hash)}`;
+
+export const fetchOrderPayment = (locale: string, hash: string, paymentId?: string) =>
+  fetchApi<OrderPayment>(`${orderPath(hash)}/payment`, { locale, payment_id: paymentId || undefined });
+
+export const orderQrUrl = (hash: string, size: number) => `/api${orderPath(hash)}/payment/qr.png?size=${size}`;
+
+export const payOrder = (locale: string, hash: string) =>
+  sendApi<{ url: string }>(`${orderPath(hash)}/pay`, 'POST', undefined, locale);

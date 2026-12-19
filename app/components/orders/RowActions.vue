@@ -3,22 +3,21 @@ import CartAdd from '~/assets/icons/cart-add.svg';
 import Document from '~/assets/icons/document.svg';
 import Close from '~/assets/icons/close.svg';
 import type { UserOrder } from '#shared/types';
-import { userOrderUpdUrl } from '~/api/orders';
 
 defineProps<{
   order: UserOrder;
   repeatingId: number | null;
   cancelingId: number | null;
+  updId: number | null;
 }>();
 
 const emit = defineEmits<{
   repeat: [id: number];
   cancel: [order: UserOrder];
+  upd: [order: UserOrder];
 }>();
 
-const { t, locale } = useI18n();
-
-const updUrl = (id: number) => userOrderUpdUrl(locale.value, id);
+const { t } = useI18n();
 </script>
 
 <template>
@@ -31,16 +30,17 @@ const updUrl = (id: number) => userOrderUpdUrl(locale.value, id);
       :aria-label="t('buttonRepeat')"
       @click="emit('repeat', order.id)"
     ><CartAdd /></button>
-    <a
-      v-if="order.canUpd"
-      v-tooltip.top="t('buttonUpd')"
-      class="orders-action orders-action-icon orders-action-upd"
-      :href="updUrl(order.id)"
-      :aria-label="t('buttonUpd')"
-      target="_blank"
-    ><Document :filled="true" /></a>
     <button
-      v-if="order.canCancel"
+      v-if="order.can_upd"
+      v-tooltip.top="t('buttonUpd')"
+      type="button"
+      class="orders-action orders-action-icon orders-action-upd"
+      :disabled="updId === order.id"
+      :aria-label="t('buttonUpd')"
+      @click="emit('upd', order)"
+    ><Document :filled="true" /></button>
+    <button
+      v-if="order.can_cancel"
       v-tooltip.top="t('buttonCancel')"
       type="button"
       class="orders-action orders-action-icon orders-action-cancel"
