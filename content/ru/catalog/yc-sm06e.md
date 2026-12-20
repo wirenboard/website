@@ -4,6 +4,8 @@ cover: "yc-sm06e/cover.jpeg"
 catalogCover: "yc-sm06e/catalog-cover.jpeg"
 images: [
   ["yc-sm06e/cover.jpeg"],
+  ["yc-sm06e/yc-sm06e-10.jpeg"],
+  ["yc-sm06e/yc-sm06e-8.jpg"],
   ["yc-sm06e/yc-sm06e-1.jpg"],
   ["yc-sm06e/yc-sm06e-2.jpg"],
   ["yc-sm06e/yc-sm06e-3.jpg"],
@@ -11,9 +13,7 @@ images: [
   ["yc-sm06e/yc-sm06e-5.jpg"],
   ["yc-sm06e/yc-sm06e-6.png"],
   ["yc-sm06e/yc-sm06e-7.png"],
-  ["yc-sm06e/yc-sm06e-8.jpg"],
-  ["yc-sm06e/yc-sm06e-9.jpg"],
-  ["yc-sm06e/yc-sm06e-10.jpeg"]
+  ["yc-sm06e/yc-sm06e-9.jpg"]
 ]
 documentation: "https://wirenboard.com/wiki/HMI_Wall_Panel_With_Android_and_PoE_YC-SM06E"
 meta: "Панель 4 дюйма на Android с PoE для систем автоматизации"

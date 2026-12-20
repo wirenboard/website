@@ -3,14 +3,14 @@ article: "WB-MIR v.3"
 cover: "wb-mir/cover.png"
 catalogCover: "wb-mir/catalog-cover.png"
 images: [
+  ["wb-mir/wb-mir-6.png"],
+  ["wb-mir/wb-mir-7.png"],
   ["wb-mir/cover.png"],
-  ["wb-mir/wb-mir-1.png"],
-  ["wb-mir/wb-mir-2.png"],
   ["wb-mir/wb-mir-3.png"],
   ["wb-mir/wb-mir-4.png"],
   ["wb-mir/wb-mir-5.png"],
-  ["wb-mir/wb-mir-6.png"],
-  ["wb-mir/wb-mir-7.png"]
+  ["wb-mir/wb-mir-1.png"],
+  ["wb-mir/wb-mir-2.png"]
 ]
 meta: "IR control device with RS-485, Modbus RTU"
 keywords: "RS-485, Modbus RTU"

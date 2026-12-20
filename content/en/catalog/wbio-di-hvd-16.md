@@ -4,9 +4,9 @@ cover: "wbio-di-hvd-16/cover.png"
 catalogCover: "wbio-di-hvd-16/catalog-cover.png"
 images: [
   ["wbio-di-hvd-16/cover.png"],
-  ["wbio-di-hvd-16/wbio-di-hvd-16-1.png"],
+  ["wbio-di-hvd-16/wbio-di-hvd-16-3.png"],
   ["wbio-di-hvd-16/wbio-di-hvd-16-2.png"],
-  ["wbio-di-hvd-16/wbio-di-hvd-16-3.png"]
+  ["wbio-di-hvd-16/wbio-di-hvd-16-1.png"]
 ]
 documentation: "https://wiki.wirenboard.com/wiki/WBIO-DI-HVD-16_16-Channel_230V_Detector_Module/en"
 meta: "I/O Module WBIO-DI-HVD-16"

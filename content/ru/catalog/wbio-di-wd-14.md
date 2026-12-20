@@ -4,10 +4,10 @@ cover: "wbio-di-wd-14/cover.png"
 catalogCover: "wbio-di-wd-14/catalog-cover.png"
 images: [
   ["wbio-di-wd-14/cover.png"],
-  ["wbio-di-wd-14/wbio-di-wd-14-1.png"],
-  ["wbio-di-wd-14/wbio-di-wd-14-2.png"],
+  ["wbio-di-wd-14/wbio-di-wd-14-4.png"],
   ["wbio-di-wd-14/wbio-di-wd-14-3.png"],
-  ["wbio-di-wd-14/wbio-di-wd-14-4.png"]
+  ["wbio-di-wd-14/wbio-di-wd-14-1.png"],
+  ["wbio-di-wd-14/wbio-di-wd-14-2.png"]
 ]
 documentation: "https://wirenboard.com/wiki/index.php/WBIO-DI-WD-14_I/O_Module"
 meta: "Модуль ввода-вывода WBIO-DI-WD-14"

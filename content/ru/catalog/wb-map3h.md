@@ -4,10 +4,10 @@ cover: "wb-map3h/cover.png"
 catalogCover: "wb-map3h/catalog-cover.png"
 images: [
   ["wb-map3h/cover.png"],
+  ["wb-map3h/wb-map3h-4.png"],
+  ["wb-map3h/wb-map3h-3.png"],
   ["wb-map3h/wb-map3h-1.gif"],
   ["wb-map3h/wb-map3h-2.png"],
-  ["wb-map3h/wb-map3h-3.png"],
-  ["wb-map3h/wb-map3h-4.png"],
   ["wb-map3h/wb-map3h-5.png"]
 ]
 meta: "Трёхфазный счётчик с RS-485, Modbus RTU"

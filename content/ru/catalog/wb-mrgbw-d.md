@@ -5,9 +5,9 @@ catalogCover: "wb-mrgbw-d/catalog-cover.png"
 images: [
   ["wb-mrgbw-d/cover.png"],
   ["wb-mrgbw-d/wb-mrgbw-d-5.png"],
+  ["wb-mrgbw-d/wb-mrgbw-d-8.png"],
   ["wb-mrgbw-d/wb-mrgbw-d-6.png"],
   ["wb-mrgbw-d/wb-mrgbw-d-7.png"],
-  ["wb-mrgbw-d/wb-mrgbw-d-8.png"],
   ["wb-mrgbw-d/wb-mrgbw-d-9.png"],
   ["wb-mrgbw-d/wb-mrgbw-d-10.png"],
   ["wb-mrgbw-d/wb-mrgbw-d-11.png"],

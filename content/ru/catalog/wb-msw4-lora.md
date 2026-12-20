@@ -4,8 +4,8 @@ cover: "wb-msw4-lora/cover.png"
 catalogCover: "wb-msw4-lora/catalog-cover.png"
 images: [
   ["wb-msw4-lora/cover.png"],
-  ["wb-msw4-lora/wb-msw4-lora-9.png"],
   ["wb-msw4-lora/wb-msw4-lora-10.png"],
+  ["wb-msw4-lora/wb-msw4-lora-9.png"],
   ["wb-msw4-lora/wb-msw4-lora-11.jpg"],
   ["wb-msw4-lora/wb-msw4-lora-12.png"],
   ["wb-msw4-lora/wb-msw4-lora-13.png"]

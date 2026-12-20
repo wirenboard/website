@@ -6,9 +6,7 @@ images: [
   ["wbe2r-r-zigbee-sh/cover.png"],
   ["wbe2r-r-zigbee-sh/wbe2r-r-zigbee-sh-1.png"],
   ["wbe2r-r-zigbee-sh/wbe2r-r-zigbee-sh-2.png"],
-  ["wbe2r-r-zigbee-sh/wbe2r-r-zigbee-sh-3.png"],
-  ["wbe2r-r-zigbee-sh/wbe2r-r-zigbee-sh-4.png"],
-  ["wbe2r-r-zigbee-sh/wbe2r-r-zigbee-sh-5.png"]
+  ["wbe2r-r-zigbee-sh/wbe2r-r-zigbee-sh-3.png"]
 ]
 documentation: "https://wirenboard.com/wiki/WBE2R-R-ZIGBEE-SH"
 meta: "Zigbee Sprut.stick  для Wiren Board 6…8"

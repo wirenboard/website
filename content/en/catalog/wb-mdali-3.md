@@ -11,8 +11,8 @@ meta: 3-Channel
 keywords: 3-Channel, DALI, WBPRO, Modbus-DALI
 images: [
   ["wb-mdali/wb-dali-frontal-view.png"],
-  ["wb-mdali/wb-dali-board.png"],
-  ["wb-mdali/wb-dali-side-view.png"]
+  ["wb-mdali/wb-dali-side-view.png"],
+  ["wb-mdali/wb-dali-board.png"]
 ]
 use_cases: []
 ---

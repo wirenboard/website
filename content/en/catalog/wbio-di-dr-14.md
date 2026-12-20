@@ -4,9 +4,9 @@ cover: "wbio-di-dr-14/cover.png"
 catalogCover: "wbio-di-dr-14/catalog-cover.png"
 images: [
   ["wbio-di-dr-14/cover.png"],
+  ["wbio-di-dr-14/wbio-di-dr-14-3.png"],
   ["wbio-di-dr-14/wbio-di-dr-14-1.png"],
-  ["wbio-di-dr-14/wbio-di-dr-14-2.png"],
-  ["wbio-di-dr-14/wbio-di-dr-14-3.png"]
+  ["wbio-di-dr-14/wbio-di-dr-14-2.png"]
 ]
 ---
 ::product

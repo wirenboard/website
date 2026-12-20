@@ -4,9 +4,9 @@ cover: "wb-mr6/cover.png"
 catalogCover: "wb-mr6/catalog-cover.png"
 images: [
   ["wb-mr6/cover.png"],
+  ["wb-mr6/wb-mr6-11.png"],
   ["wb-mr6/wb-mr6-9.png"],
   ["wb-mr6/wb-mr6-10.png"],
-  ["wb-mr6/wb-mr6-11.png"],
   ["wb-mr6/wb-mr6-12.png"],
   ["wb-mr6/wb-mr6-13.png"]
 ]

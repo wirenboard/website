@@ -4,13 +4,13 @@ cover: "wiren-board-8_4/cover.png"
 catalogCover: "wiren-board-8_4/catalog-cover.png"
 images: [
   ["wiren-board-8_4/cover.png"],
+  ["wiren-board-8_4/wiren-board-8_4-17.png"],
+  ["wiren-board-8_4/wiren-board-8_4-16.png"],
   ["wiren-board-8_4/wiren-board-8_4-11.png"],
   ["wiren-board-8_4/wiren-board-8_4-12.png"],
   ["wiren-board-8_4/wiren-board-8_4-13.png"],
-  ["wiren-board-8_4/wiren-board-8_4-14.png"],
   ["wiren-board-8_4/wiren-board-8_4-15.png"],
-  ["wiren-board-8_4/wiren-board-8_4-16.png"],
-  ["wiren-board-8_4/wiren-board-8_4-17.png"]
+  ["wiren-board-8_4/wiren-board-8_4-14.png"]
 ]
 documentation: "https://wirenboard.com/wiki/Wiren_Board_8.4"
 meta: "Powerful universal freely PLC in industrial design"
