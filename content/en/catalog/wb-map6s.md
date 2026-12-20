@@ -41,7 +41,7 @@ It is used for measuring all types of electrical parameters in three-phase and s
 - Service life 16 years.
 - Fast and easy integration into automation and monitoring systems.
 
-ПSupports [Fast Modbus](https://wirenboard.com/wiki/Fast_Modbus) ⚡, which allows you to instantly deliver the effective voltage value to the Wiren Board controller.
+Supports [Fast Modbus](https://wirenboard.com/wiki/Fast_Modbus) ⚡, which allows you to instantly deliver the effective voltage value to the Wiren Board controller.
 ::
 
 ::product-section{title="Hardware"}
