@@ -31,10 +31,6 @@ enum Directions {
   Next = 39,
 }
 
-const computedFigureStyle = computed(() => {
-  const width = typeof props.width === 'string' ? props.width : `${props.width}px`;
-  return `${props.width ? `max-width: ${width};` : ''}${props.isGallery ? 'width: 100%;' : ''}`;
-});
 
 // A percentage width limits the figure; the image itself fills the figure,
 // otherwise the percentage is applied twice and leaves an empty framed area.
@@ -57,6 +53,16 @@ const imageSize = computed(() => {
   return { width: shown, height: Math.round(shown * props.naturalHeight / props.naturalWidth) };
 });
 
+const sized = computed(() => !!imageSize.value.height);
+
+const computedFigureStyle = computed(() => {
+  const width = typeof props.width === 'string' ? props.width : `${props.width}px`;
+  let style = `${props.width ? `max-width: ${width};` : ''}${props.isGallery ? 'width: 100%;' : ''}`;
+  const shown = sized.value ? imageSize.value.width : undefined;
+  if (shown) style += `width: min(${shown}px, 100%);`;
+  return style;
+});
+
 // GIFs must keep their original format, otherwise the image module converts them
 // to a static WebP and the animation is lost.
 const isGif = computed(() => props.src.toLowerCase().endsWith('.gif'));
@@ -71,6 +77,7 @@ const isGif = computed(() => props.src.toLowerCase().endsWith('.gif'));
       'photo-floatRight': float === 'right',
       'photo-floatLeft': float === 'left',
       'photo-center': float === 'center',
+      'photo-sized': sized,
     }"
     :style="computedFigureStyle"
   >
@@ -87,13 +94,13 @@ const isGif = computed(() => props.src.toLowerCase().endsWith('.gif'));
         <NuxtPicture
           :src="src"
           :alt="altText"
-          densities="x1"
+          :densities="sized ? 'x1 x2' : 'x1'"
           :class="{
             'photo-imageFromGallery': isGallery
           }"
           :preset="preset"
           :format="isGif ? 'gif' : undefined"
-          :sizes="previewPreset === '' ? 'xs:100vw' : 'lg:100vw'"
+          :sizes="sized ? `${imageSize.width}px` : previewPreset === '' ? 'xs:100vw' : 'lg:100vw'"
           :img-attrs="{
             ...imageSize,
             class: `photo-image ${isGallery ? 'photo-imageFromGallery' : ''} ${caption ? 'photo-imageWithCaption' : ''}`,
@@ -141,6 +148,13 @@ const isGif = computed(() => props.src.toLowerCase().endsWith('.gif'));
   min-height: 100px;
 }
 
+.photo-sized > [data-pc-section="root"],
+.photo-sized picture,
+.photo-sized img.photo-image {
+  display: block;
+  width: 100%;
+}
+
 .photo-fromGallery {
   display: flex;
   margin-bottom: 6px;
@@ -149,9 +163,10 @@ const isGif = computed(() => props.src.toLowerCase().endsWith('.gif'));
 .photo-imageFromGallery {
   max-height: 250px !important;
   width: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
   aspect-ratio: 1 / 1;
+  background: #fff;
 }
 
 .photo-center {

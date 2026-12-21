@@ -135,6 +135,7 @@ export interface CatalogAccessory {
   can_order: boolean;
   discontinued: boolean;
   key: string;
+  image?: CatalogPicture;
 }
 
 export interface CatalogProductComponent {

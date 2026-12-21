@@ -45,9 +45,12 @@ const readSize = (path: string): [number, number] | null => {
 const sizeOf = (src: unknown, documentDir: string) => {
   if (typeof src !== 'string' || !src || /^[a-z]+:\/\//i.test(src)) return null;
   const clean = src.split(/[?#]/)[0]!;
+  // a photo of a document in catalog/includes/: image-path-transformer made it <locale>/catalog/<src>,
+  // which Include.vue corrects on the page; the file is next to the included document
+  const own = clean.replace(/^\w+\/catalog\//, '');
   const candidates = clean.startsWith('/')
     ? [join(CONTENT_DIR, clean)]
-    : [join(documentDir, clean), join(CONTENT_DIR, clean)];
+    : [join(documentDir, clean), join(CONTENT_DIR, clean), join(documentDir, own)];
   const path = candidates.find((candidate) => existsSync(candidate));
   return path ? readSize(path) : null;
 };

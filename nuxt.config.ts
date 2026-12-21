@@ -55,6 +55,8 @@ export default defineNuxtConfig({
   runtimeConfig: {
     // API gateway (api_v2)
     apiUrl: process.env.NUXT_API_URL,
+    // for local development only, see README
+    shopImagesUrl: process.env.NUXT_SHOP_IMAGES_URL ?? '',
     public: {
       dadataKey: process.env.NUXT_PUBLIC_DADATA_KEY,
       yaMapKey: process.env.NUXT_PUBLIC_YA_MAP_KEY,
@@ -247,6 +249,8 @@ export default defineNuxtConfig({
     },
   },
   nitro: {
+    // .gz and .br next to the files of .output/public; the server picks one by Accept-Encoding
+    compressPublicAssets: true,
     routeRules: {
       // the font files keep their names when they change (no hash): a month, not a year
       '/fonts/**': { headers: { 'cache-control': 'public, max-age=2592000' } },

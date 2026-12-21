@@ -1,13 +1,4 @@
 <script setup lang="ts">
-/**
- * The optional heading of a page: breadcrumbs and the h1 on a full-width band under the site
- * header. A page that wants it puts <PageHeading> first in its template; the layout draws nothing
- * in its place otherwise. The home page crumb is added here, so `breadcrumbs` lists only the
- * pages between home and the current one.
- *
- * With `pageName` the band title is not the h1: the page has its own further down (a news item).
- * With `flush` there is no space below: the page goes on with a band of its own (the catalog search).
- */
 import type { Breadcrumb } from '~/utils/siteNavigation';
 
 const props = withDefaults(
@@ -18,8 +9,6 @@ const props = withDefaults(
 const { t } = useI18n();
 const { resolve } = useSiteLink();
 
-// The same trail for search engines (JSON-LD BreadcrumbList): home, the crumbs with a link, the
-// page itself (a crumb without `item` is the current page).
 useSchemaOrg([
   defineBreadcrumb(computed(() => ({
     itemListElement: [
@@ -48,8 +37,6 @@ useSchemaOrg([
 </template>
 
 <style scoped>
-/* As .main-heading of the current site. A band as wide as the window around the content column
-   of <main>, without overflowing it. */
 .pageHeading {
   margin-bottom: 80px;
   padding: 27px 0;
@@ -115,11 +102,11 @@ useSchemaOrg([
     font-weight: 400;
     letter-spacing: -0.44px;
     text-transform: none;
-    color: #aeaeae;
+    color: #757575;
   }
 
   .pageHeading-crumbs a {
-    color: #aeaeae;
+    color: #757575;
   }
 
   .pageHeading-title {

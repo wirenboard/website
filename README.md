@@ -77,6 +77,13 @@ NUXT_PUBLIC_CARTO_API_KEY=
 Картинки новостей API gateway отдаёт ссылками на PHP-магазин (`/storage/cache/…`), так что для
 них магазин тоже должен работать, локально или на стенде. Сайту его адрес не нужен.
 
+Если картинок товаров нет в локальном магазине (`import-dummy-data` переносит только таблицы,
+без файлов), их можно брать с боевого сайта: сайт заменит ссылки API на оригиналы оттуда.
+
+```bash
+NUXT_SHOP_IMAGES_URL=https://wirenboard.com/storage/source
+```
+
 Ещё две переменные обычно не нужны:
 
 - `NUXT_PUBLIC_SITE_URL` — адрес сайта для canonical, hreflang, sitemap и JSON-LD; по умолчанию

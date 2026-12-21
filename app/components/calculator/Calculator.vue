@@ -357,7 +357,10 @@ const productImage = computed(() => product.value?.image ?? product.value?.main_
           :aria-labelledby="`calculator-tab-${activeCategory.id}`"
           tabindex="0"
         >
-          <p v-if="activeCategory.description" class="calculator-description" v-html="activeCategory.description"></p>
+          <div v-if="activeCategory.image || activeCategory.description" class="calculator-intro">
+            <CatalogPicture v-if="activeCategory.image" :image="activeCategory.image" alt="" class="calculator-intro-image" />
+            <div v-if="activeCategory.description" class="calculator-description" v-html="activeCategory.description"></div>
+          </div>
           <p
             v-if="qtyLimitNote(activeCategory)"
             :id="`calculator-qty-note-${activeCategory.id}`"
@@ -412,7 +415,10 @@ const productImage = computed(() => product.value?.image ?? product.value?.main_
             :id="`calculator-panel-${c.id}`"
             class="calculator-accordion-content"
           >
-            <p v-if="c.description" class="calculator-description" v-html="c.description"></p>
+            <div v-if="c.image || c.description" class="calculator-intro">
+              <CatalogPicture v-if="c.image" :image="c.image" alt="" class="calculator-intro-image" />
+              <div v-if="c.description" class="calculator-description" v-html="c.description"></div>
+            </div>
             <p
               v-if="qtyLimitNote(c)"
               :id="`calculator-qty-note-${c.id}`"
@@ -1273,12 +1279,40 @@ a.calculator-title-main:hover {
   padding: 0 12px 16px;
 }
 
+.calculator-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin: 0 0 16px;
+}
+
+.calculator-intro-image {
+  flex: 0 0 auto;
+}
+
+.calculator-intro-image img {
+  display: block;
+  width: auto;
+  max-width: 160px;
+  height: auto;
+  max-height: 120px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
 .calculator-description {
   font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   font-size: 16px;
   line-height: 1.5;
   color: var(--text-muted-color, #6b6b6b);
-  margin: 0 0 16px;
+  margin: 0;
+}
+
+@media (max-width: 520px) {
+  .calculator-intro {
+    flex-direction: column;
+    gap: 12px;
+  }
 }
 
 .calculator-description p {

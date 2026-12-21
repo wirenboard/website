@@ -14,23 +14,8 @@ const CHANNEL = {
   },
 };
 
-const escapeXml = (text: string) => text
-  .replace(/&/g, '&amp;')
-  .replace(/</g, '&lt;')
-  .replace(/>/g, '&gt;')
-  .replace(/"/g, '&quot;');
-
-// a "]]>" in the text would close CDATA early
-const cdata = (html: string) => `<![CDATA[${html.replace(/]]>/g, ']]]]><![CDATA[>')}]]>`;
-
 // the shop's editor leaves zero-width spaces at the start of titles
 const cleanText = (text: string) => text.replace(/[\u200B-\u200D\uFEFF]/g, '').trim();
-
-// links in leads are relative ("/ru/catalog/"), and readers open them on another host
-const absoluteLinks = (html: string, siteUrl: string) =>
-  html.replace(/\b(href|src)=(["'])\/(?!\/)/gi, (_, attr, quote) => `${attr}=${quote}${siteUrl.replace(/\/+$/, '')}/`);
-
-const rfc822 = (unixTime: number) => new Date(unixTime * 1000).toUTCString();
 
 export default defineEventHandler(async (event) => {
   const locale = getRouterParam(event, 'locale');
@@ -48,44 +33,19 @@ export default defineEventHandler(async (event) => {
 
   const { siteUrl } = useRuntimeConfig(event).public;
   const url = (path: string) => absoluteUrl(siteUrl, path);
-  const channel = CHANNEL[locale];
-  const feedUrl = url(`/${locale}/news/rss.xml`);
 
-  const itemXml = items.map((item) => {
-    const link = url(`/${locale}${newsPath(item)}`);
-    const picture = item.preview
-      ? `<p><img src="${escapeXml(item.preview.src)}" alt="${escapeXml(cleanText(item.title))}"></p>`
-      : '';
-    return [
-      '    <item>',
-      `      <title>${escapeXml(cleanText(item.title))}</title>`,
-      `      <link>${escapeXml(link)}</link>`,
-      `      <guid isPermaLink="true">${escapeXml(link)}</guid>`,
-      `      <pubDate>${rfc822(item.created)}</pubDate>`,
-      `      <description>${cdata(picture + absoluteLinks(item.snippet, siteUrl))}</description>`,
-      '    </item>',
-    ].join('\n');
+  return sendRss(event, {
+    ...CHANNEL[locale],
+    link: url(`/${locale}/news`),
+    feedUrl: url(`/${locale}/news/rss.xml`),
+    locale,
+    items: items.map((item) => ({
+      title: cleanText(item.title),
+      link: url(`/${locale}${newsPath(item)}`),
+      date: new Date(item.created * 1000),
+      html: (item.preview
+        ? `<p><img src="${escapeXml(item.preview.src)}" alt="${escapeXml(cleanText(item.title))}"></p>`
+        : '') + absoluteLinks(item.snippet, siteUrl),
+    })),
   });
-
-  const lastBuild = items.length ? Math.max(...items.map((item) => item.created)) : null;
-
-  const xml = [
-    '<?xml version="1.0" encoding="UTF-8"?>',
-    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
-    '  <channel>',
-    `    <title>${escapeXml(channel.title)}</title>`,
-    `    <link>${escapeXml(url(`/${locale}/news`))}</link>`,
-    `    <description>${escapeXml(channel.description)}</description>`,
-    `    <language>${locale}</language>`,
-    ...(lastBuild ? [`    <lastBuildDate>${rfc822(lastBuild)}</lastBuildDate>`] : []),
-    `    <atom:link href="${escapeXml(feedUrl)}" rel="self" type="application/rss+xml"/>`,
-    ...itemXml,
-    '  </channel>',
-    '</rss>',
-    '',
-  ].join('\n');
-
-  setResponseHeader(event, 'Content-Type', 'application/rss+xml; charset=utf-8');
-  setResponseHeader(event, 'Cache-Control', 'public, max-age=900');
-  return xml;
 });

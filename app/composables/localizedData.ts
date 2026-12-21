@@ -87,7 +87,8 @@ export const queryLocalizedSection = async (
  * the payload of /articles 80 KB.
  */
 export const toArticleCards = (docs: ContentDocument[]) => docs.map((doc) => ({
-  path: doc.path,
+  // a material on another site has no page here
+  path: doc.url ? undefined : doc.path,
   title: doc.title,
   cover: doc.cover as string,
   url: doc.url as string | undefined,

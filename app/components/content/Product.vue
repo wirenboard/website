@@ -1,13 +1,9 @@
 <script setup lang="ts">
-import { Swiper, SwiperSlide } from 'swiper/vue';
-import LinkIcon from '~/assets/icons/external-link.svg';
 import { hardwarePlaylist } from '#shared/links';
-import ContentGallery from '~/components/content/Gallery.vue';
 import ProductOptions from '~/components/content/ProductOptions.vue';
 import ProductSolutions from '~/components/content/ProductSolutions.vue';
 import { useProduct } from '~/composables/useProduct';
 import type { CatalogMoney } from '#shared/types';
-import 'swiper/css';
 
 const route = useRoute();
 const { t, locale } = useI18n();
@@ -30,6 +26,65 @@ const invTotal = computed(() => {
 const coverRatio = computed(() => {
   const [width, height] = (data.value?.coverSize as [number, number] | undefined) ?? [];
   return width && height ? `${width} / ${height}` : undefined;
+});
+
+const sections = computed(() => [
+  { id: 'description', label: t('description'), shown: true },
+  { id: 'useCases', label: t('useCases'), shown: !!data.value?.use_cases?.length },
+  { id: 'video', label: t('video'), shown: !!data.value?.video?.length },
+  { id: 'gallery', label: t('images'), shown: !!data.value?.images?.length },
+  { id: 'options', label: t('options'), shown: !!product.value?.options?.length },
+  { id: 'components', label: t('components'), shown: !!product.value?.components?.length },
+].filter((section) => section.shown));
+
+const activeSection = ref<string>();
+const navigation = useTemplateRef<HTMLElement>('navigation');
+const navigationList = useTemplateRef<HTMLElement>('navigationList');
+let jumping = false;
+let spyFrame = 0;
+
+const spy = () => {
+  spyFrame = 0;
+  if (jumping || !navigation.value) return;
+  const line = navigation.value.getBoundingClientRect().bottom + 24;
+  let current = sections.value[0]?.id;
+  for (const { id } of sections.value) {
+    const top = document.getElementById(id)?.getBoundingClientRect().top;
+    if (top !== undefined && top <= line) current = id;
+  }
+  activeSection.value = current;
+};
+const onScroll = () => {
+  spyFrame ||= requestAnimationFrame(spy);
+};
+
+const goTo = async (id: string) => {
+  activeSection.value = id;
+  jumping = true;
+  await scrollToSection(id);
+  jumping = false;
+  spy();
+};
+
+watch(activeSection, (id) => {
+  const index = sections.value.findIndex((section) => section.id === id);
+  const list = navigationList.value;
+  const item = list?.children[index] as HTMLElement | undefined;
+  if (!list || !item) return;
+  const { left, right } = item.getBoundingClientRect();
+  const box = list.getBoundingClientRect();
+  if (left < box.left || right > box.right) {
+    list.scrollTo({ left: item.offsetLeft - 16, behavior: 'smooth' });
+  }
+});
+
+onMounted(() => {
+  window.addEventListener('scroll', onScroll, { passive: true });
+  spy();
+});
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onScroll);
+  cancelAnimationFrame(spyFrame);
 });
 
 const bigPrice = computed(() => (product.value ? localPrice(product.value.price_min, locale.value) : undefined));
@@ -65,25 +120,23 @@ const priceText = (money: CatalogMoney) => {
       </div>
     </div>
 
-    <nav class="product-navigation">
-      <swiper
-        slidesPerView="auto"
-        :spaceBetween="24"
-        simulate-touch
-      >
-        <swiper-slide class="product-navigationItem" @click="scrollToElementBySelector('#description')">{{ t('description') }}</swiper-slide>
-        <swiper-slide class="product-navigationItem" @click="scrollToElementBySelector('#useCases')" v-if="data?.use_cases?.length">{{ t('useCases') }}</swiper-slide>
-        <swiper-slide class="product-navigationItem" @click="scrollToElementBySelector('#video')" v-if="data?.video?.length">{{ t('video') }}</swiper-slide>
-        <swiper-slide class="product-navigationItem" @click="scrollToElementBySelector('#gallery')" v-if="data?.images?.length">{{ t('images') }}</swiper-slide>
-        <swiper-slide class="product-navigationItem" @click="scrollToElementBySelector('#options')" v-if="product?.options?.length">{{ t('options') }}</swiper-slide>
-        <swiper-slide class="product-navigationItem" @click="scrollToElementBySelector('#components')" v-if="product?.components?.length">{{ t('components') }}</swiper-slide>
-        <swiper-slide class="product-navigationItem" v-if="data.documentation">
-          <a :href="data.documentation" target="_blank">
-            {{ t('documentation') }}
-            <LinkIcon class="product-externalLink" />
+    <nav ref="navigation" class="product-navigation">
+      <ul ref="navigationList" class="product-navigationList">
+        <li v-for="section in sections" :key="section.id" class="product-navigationItem">
+          <a
+            :href="`#${section.id}`"
+            class="product-navigationLink"
+            :class="{ 'product-navigationLink_active': activeSection === section.id }"
+            :aria-current="activeSection === section.id ? 'location' : undefined"
+            @click.prevent="goTo(section.id)"
+          >{{ section.label }}</a>
+        </li>
+        <li class="product-navigationItem" v-if="data.documentation">
+          <a :href="data.documentation" class="product-navigationLink product-externalLink" target="_blank">
+            {{ t('documentation') }}<span class="visually-hidden">{{ t('newTab') }}</span>
           </a>
-        </swiper-slide>
-      </swiper>
+        </li>
+      </ul>
     </nav>
 
     <div class="product-descriptionWrapper">
@@ -154,13 +207,13 @@ const priceText = (money: CatalogMoney) => {
 
     <div class="product-section" id="video" v-if="data?.video?.length">
       <h2>{{ t('video') }}</h2>
-      <VideoGallery :data="data?.video" view="tile" />
+      <LazyVideoGallery hydrate-on-visible :data="data?.video" view="tile" />
       <div class="product-otherVideos">{{ t('otherVideos') }} <a :href="hardwarePlaylist">{{ t('videosLink') }}</a>.</div>
     </div>
 
     <div class="product-section" id="gallery" v-if="data?.images?.length">
       <h2>{{ t('images') }}</h2>
-      <ContentGallery :data="data.images" withBorder />
+      <LazyGallery hydrate-on-visible :data="data.images" withBorder />
     </div>
 
     <div class="product-section" id="options" v-if="product?.options?.length">
@@ -279,27 +332,59 @@ const priceText = (money: CatalogMoney) => {
 
 .product-navigation {
   position: sticky;
-  background: #fff;
-  border-bottom: 4px solid #000;
+  background: #fff linear-gradient(#000, #000) bottom / 100% 4px no-repeat;
   margin-bottom: 48px;
   z-index: 100;
-  padding: 8px 0;
+  padding: 8px 0 0;
   top: var(--app-bar-height);
 
   @media (max-width: 768px) {
-    position: relative;
-    top: auto;
     margin-bottom: 12px;
   }
 }
 
+.product-navigation .product-navigationLink {
+  color: var(--text-muted-color, #6b6b6b);
+  transition: color 0.15s ease;
+}
+
+.product-navigation .product-navigationLink:hover,
+.product-navigation .product-navigationLink_active {
+  color: var(--text-color);
+}
+
+.product-navigationItem:has(.product-navigationLink_active)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--primary-color);
+}
+
+.product-navigationList {
+  display: flex;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.product-navigationList::-webkit-scrollbar {
+  display: none;
+}
+
 .product-navigationItem {
+  position: relative;
+  flex: 0 0 auto;
+  padding-bottom: 12px;
   cursor: pointer;
-  width: auto !important;
   text-transform: uppercase;
   font-weight: bold;
   font-size: 15px;
-  margin-right: 24px;
 }
 
 .product-navigationItem a {
@@ -311,14 +396,18 @@ const priceText = (money: CatalogMoney) => {
 }
 
 .product-externalLink {
-  position: absolute;
-  top: 7px;
-  margin-left: 2px;
-  width: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 
-.product-externalLink path {
-  fill: none;
+
+.product-externalLink::after {
+  content: '';
+  width: 0.85em;
+  height: 0.85em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M12 6H7a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-5m-6 0l7.5-7.5M15 3h6v6'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 .product-section {
@@ -487,6 +576,7 @@ const priceText = (money: CatalogMoney) => {
     "video": "Видео",
     "useCases": "Примеры использования",
     "documentation": "Документация",
+    "newTab": "(откроется в новой вкладке)",
     "discontinued": "Товар не продаётся, чтобы заказать",
     "contactUs": "свяжитесь с нами",
     "notAvailable": "Нет в наличии",
@@ -515,6 +605,7 @@ const priceText = (money: CatalogMoney) => {
     "video": "Video",
     "useCases": "Use cases",
     "documentation": "Documentation",
+    "newTab": "(opens in a new tab)",
     "discontinued": "Product is no longer available to order",
     "contactUs": "contact us",
     "notAvailable": "Not available",

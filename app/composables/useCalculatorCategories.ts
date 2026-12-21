@@ -1,6 +1,6 @@
 import type { ConflictSource } from '~/composables/useCalculatorConflicts';
 import type { CalculatorChoice } from '~/composables/useCalculatorSelection';
-import type { CatalogMoney, CatalogProductDetail } from '#shared/types';
+import type { CatalogMoney, CatalogPicture, CatalogProductDetail } from '#shared/types';
 
 export interface CategoryItem {
   id: number;
@@ -9,6 +9,7 @@ export interface CategoryItem {
   price?: CatalogMoney;
   selected: boolean;
   url?: string;
+  image?: CatalogPicture;
   qty?: number;
   disabled?: boolean;
   note?: string | null;
@@ -21,6 +22,7 @@ export interface Category {
   refId: number;
   name: string;
   description?: string | null;
+  image?: CatalogPicture | null;
   multi: boolean;
   items: CategoryItem[];
   selectedItemName: string | null;
@@ -65,6 +67,7 @@ export const useCalculatorCategories = (
         refId: option.id,
         name: option.name,
         description: option.description,
+        image: option.image,
         multi: false,
         selectedItemName: option.values.find((v) => v.key === selectedKey)?.name ?? null,
         selectedCount: 0,
@@ -98,6 +101,7 @@ export const useCalculatorCategories = (
           price: accessory.price,
           selected: component.multi_select ? qty > 0 : selectedId === accessory.id,
           url: accessory.slug ? texts.productUrl(accessory.slug) : undefined,
+          image: accessory.image,
           ...conflictNote(accessory.key),
         };
         if (component.multi_select) item.qty = qty;
@@ -118,6 +122,7 @@ export const useCalculatorCategories = (
         refId: component.id,
         name: component.name,
         description: component.show_desc_in_tab ? component.description : null,
+        image: component.image,
         multi: component.multi_select,
         selectedItemName: component.multi_select ? null : selected[0]?.name ?? null,
         selectedCount: component.multi_select ? selected.length : 0,

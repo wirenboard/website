@@ -1,6 +1,6 @@
 import type { H3Event } from 'h3';
 import type { SiteLocale } from '#shared/seo';
-import type { Basket, CatalogPicture, CatalogProduct, UserOrderInfo } from '#shared/types';
+import type { Basket, CatalogPicture, CatalogProduct, CatalogProductDetail, UserOrderInfo } from '#shared/types';
 
 // for the server's own pages (sitemap): the browser goes through server/api/[...path].ts
 export const fetchCatalogApi = <T>(event: H3Event, locale: SiteLocale, path: string) =>
@@ -47,9 +47,24 @@ export const withCatalogContent = async (event: H3Event, locale: SiteLocale, pro
   });
 };
 
-export const withCatalogCover = async <T extends CatalogProduct>(event: H3Event, locale: SiteLocale, product: T) => {
-  const entry = product.slug ? (await catalogContentBySlug(event, locale)).get(product.slug.toLowerCase()) : undefined;
-  return { ...product, ...contentCover(entry, locale) };
+/** The product's own cover, and the covers of its accessories for the pictures of the calculator. */
+export const withProductCovers = async (event: H3Event, locale: SiteLocale, product: CatalogProductDetail) => {
+  const entries = await cachedCatalogContent(event, locale);
+  const bySlug = new Map(entries.map((entry) => [entry.slug, entry]));
+  const byArticle = new Map(entries.map((entry) => [entry.article.toLowerCase(), entry]));
+  const entryOf = (slug: string | null, sku: string) =>
+    (slug ? bySlug.get(slug.toLowerCase()) : undefined) ?? byArticle.get(sku.toLowerCase());
+  return {
+    ...product,
+    ...contentCover(product.slug ? bySlug.get(product.slug.toLowerCase()) : undefined, locale),
+    components: product.components.map((component) => ({
+      ...component,
+      products: component.products.map((accessory) => ({
+        ...accessory,
+        ...contentCover(entryOf(accessory.slug, accessory.sku), locale),
+      })),
+    })),
+  };
 };
 
 export const withBasketCovers = async (event: H3Event, locale: SiteLocale, basket: Basket): Promise<Basket> => {

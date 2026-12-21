@@ -68,7 +68,7 @@ const withContent = async (event: H3Event, locale: SiteLocale, path: string, dat
     return { ...category, products: await withCatalogContent(event, locale, category.products) };
   }
   if (/^catalog\/products\/(?:by-sku\/)?[^/]+$/.test(path)) {
-    return withCatalogCover(event, locale, data as CatalogProductDetail);
+    return withProductCovers(event, locale, data as CatalogProductDetail);
   }
   if (/^basket(?:\/(?:items|promocode).*)?$/.test(path)) return withBasketCovers(event, locale, data as Basket);
   if (/^orders\/\d+\/repeat$/.test(path)) {
@@ -77,6 +77,16 @@ const withContent = async (event: H3Event, locale: SiteLocale, path: string, dat
   }
   if (/^orders\/[\w-]+$/.test(path)) return withOrderCovers(event, locale, data as UserOrderInfo);
   return data;
+};
+
+// The pictures of the shop are signed addresses of its glide (/storage/cache/<path>?…&s=…), made by
+// the gateway for its own shop. A local shop has none of the files: with NUXT_SHOP_IMAGES_URL they
+// lead to the originals of another one (/storage/source/<path>), which need no signature.
+const SHOP_PICTURE = /https?:\/\/[^/"\s]+\/storage\/cache\/([^?"\s]+)\?[^"\s,]*/g;
+const withShopImages = (event: H3Event, data: unknown) => {
+  const base = useRuntimeConfig(event).shopImagesUrl.replace(/\/$/, '');
+  if (!base || data === null || typeof data !== 'object') return data;
+  return JSON.parse(JSON.stringify(data).replace(SHOP_PICTURE, `${base}/$1`)) as unknown;
 };
 
 export default defineEventHandler(async (event) => {
@@ -125,7 +135,7 @@ export default defineEventHandler(async (event) => {
   if (response.ok && response.headers.get('content-type')?.includes('json')) {
     const { locale: asked } = getQuery(event);
     const locale = isSiteLocale(asked) ? asked : 'ru';
-    return withContent(event, locale, path, await response.json());
+    return withShopImages(event, await withContent(event, locale, path, await response.json()));
   }
   return Buffer.from(await response.arrayBuffer());
 });

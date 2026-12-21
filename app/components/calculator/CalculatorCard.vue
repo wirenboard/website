@@ -25,6 +25,8 @@ const priceText = (money: CatalogMoney) => {
 
 const noteId = computed(() => `calculator-note-${props.category.id}-${props.item.key}`);
 
+const hasImages = computed(() => props.category.items.some((other) => other.image));
+
 const qtyMax = computed(() => {
   const { qtyMax: max, qtyTotal } = props.category;
   return max ? (props.item.qty ?? 0) + Math.max(0, max - qtyTotal) : undefined;
@@ -63,6 +65,10 @@ const qtyMax = computed(() => {
           <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </span>
+      <span v-if="item.image" class="calculator-card-image">
+        <CatalogPicture :image="item.image" alt="" />
+      </span>
+      <span v-else-if="hasImages" class="calculator-card-image" aria-hidden="true" />
       <span class="calculator-card-name">{{ item.name }}</span>
       <span v-if="item.price && !category.multi" class="calculator-card-price">{{ priceText(item.price) }}</span>
     </span>
@@ -253,6 +259,19 @@ const qtyMax = computed(() => {
 .calculator-check_checked {
   border-color: var(--primary-color, #5cb300);
   background: var(--primary-color, #5cb300);
+}
+
+.calculator-card-image {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+}
+
+.calculator-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .calculator-card-name {
