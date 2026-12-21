@@ -4,9 +4,9 @@ cover: "wbio-dio-ttl-8/cover.png"
 catalogCover: "wbio-dio-ttl-8/catalog-cover.png"
 images: [
   ["wbio-dio-ttl-8/cover.png"],
-  ["wbio-dio-ttl-8/wbio-dio-ttl-8-1.png"],
   ["wbio-dio-ttl-8/wbio-dio-ttl-8-2.jpg"],
   ["wbio-dio-ttl-8/wbio-dio-ttl-8-3.jpg"],
+  ["wbio-dio-ttl-8/wbio-dio-ttl-8-1.png"],
   ["wbio-dio-ttl-8/wbio-dio-ttl-8-4.png"]
 ]
 ---

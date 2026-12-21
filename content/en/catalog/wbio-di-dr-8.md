@@ -4,9 +4,9 @@ cover: "wbio-di-dr-8/cover.png"
 catalogCover: "wbio-di-dr-8/catalog-cover.png"
 images: [
   ["wbio-di-dr-8/cover.png"],
+  ["wbio-di-dr-8/wbio-di-dr-8-3.png"],
   ["wbio-di-dr-8/wbio-di-dr-8-1.png"],
-  ["wbio-di-dr-8/wbio-di-dr-8-2.png"],
-  ["wbio-di-dr-8/wbio-di-dr-8-3.png"]
+  ["wbio-di-dr-8/wbio-di-dr-8-2.png"]
 ]
 meta: "I/O Module with 8 digital dry contact inputs"
 keywords: "I/O module , Ethernet, dry contact inputs"

@@ -3,14 +3,14 @@ article: "WB-MIR v.3"
 cover: "wb-mir/cover.png"
 catalogCover: "wb-mir/catalog-cover.png"
 images: [
+  ["wb-mir/wb-mir-10.png"],
+  ["wb-mir/wb-mir-11.png"],
   ["wb-mir/cover.png"],
-  ["wb-mir/wb-mir-6.png"],
-  ["wb-mir/wb-mir-5.png"],
   ["wb-mir/wb-mir-7.png"],
   ["wb-mir/wb-mir-8.png"],
   ["wb-mir/wb-mir-9.png"],
-  ["wb-mir/wb-mir-10.png"],
-  ["wb-mir/wb-mir-11.png"]
+  ["wb-mir/wb-mir-6.png"],
+  ["wb-mir/wb-mir-5.png"]
 ]
 documentation: "https://wirenboard.com/wiki/WB-MIR_v3_-_Modbus_IR_Remote_Control"
 meta: "Устройство ИК-управления с  RS-485, Modbus RTU"

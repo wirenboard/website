@@ -4,9 +4,9 @@ cover: "wb-ms/cover.png"
 catalogCover: "wb-ms/catalog-cover.png"
 images: [
   ["wb-ms/cover.png"],
+  ["wb-ms/wb-ms-8.png"],
   ["wb-ms/wb-ms-6.png"],
-  ["wb-ms/wb-ms-7.png"],
-  ["wb-ms/wb-ms-8.png"]
+  ["wb-ms/wb-ms-7.png"]
 ]
 documentation: "https://wirenboard.com/wiki/index.php/WB-MS_Modbus_Sensor"
 meta: "Комбинированный датчик с RS-485, Modbus RTU WB-MS v.2"

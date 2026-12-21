@@ -12,8 +12,8 @@ keywords: Modbus TCP, RS-485, Ethernet, Wi-Fi
 images: [
   ["wb-mgu-v1/wb-mgu-v1-top.png"],
   ["wb-mgu-v1/wb-mgu-v1-main.png"],
-  ["wb-mgu-v1/wb-mgu-v1-pcb.png"],
-  ["wb-mgu-v1/wb-mgu-v1-open.png"]
+  ["wb-mgu-v1/wb-mgu-v1-open.png"],
+  ["wb-mgu-v1/wb-mgu-v1-pcb.png"]
 ]
 video: []
 use_cases: []

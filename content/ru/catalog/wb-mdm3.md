@@ -5,8 +5,8 @@ catalogCover: "wb-mdm3/catalog-cover.png"
 images: [
   ["wb-mdm3/cover.png"],
   ["wb-mdm3/wb-mdm3-side.png"],
-  ["wb-mdm3/wb-mdm3-8.png"],
-  ["wb-mdm3/wb-mdm3-9.png"]
+  ["wb-mdm3/wb-mdm3-9.png"],
+  ["wb-mdm3/wb-mdm3-8.png"]
 ]
 documentation: "https://wirenboard.com/wiki/index.php/WB-MDM3_230V_Dimmer"
 meta: "Трехканальный диммер светодиодных ламп и ламп накаливания 230В"

@@ -3,13 +3,11 @@ article: "WB-MSW4-ZIGBEE"
 cover: "wb-msw4-zigbee/cover.png"
 catalogCover: "wb-msw4-zigbee/catalog-cover.png"
 images: [
-  ["wb-msw4-zigbee/cover.png"],
   ["wb-msw4-zigbee/wb-msw4-zigbee-9.png"],
-  ["wb-msw4-zigbee/wb-msw4-zigbee-10.png"],
-  ["wb-msw4-zigbee/wb-msw4-zigbee-11.png"],
+  ["wb-msw4-zigbee/cover.png"],
   ["wb-msw4-zigbee/wb-msw4-zigbee-12.png"],
-  ["wb-msw4-zigbee/wb-msw4-zigbee-13.jpg"],
-  ["wb-msw4-zigbee/wb-msw4-zigbee-14.png"]
+  ["wb-msw4-zigbee/wb-msw4-zigbee-10.png"],
+  ["wb-msw4-zigbee/wb-msw4-zigbee-13.jpg"]
 ]
 documentation: "https://wirenboard.com/wiki/WB-MSW-ZIGBEE_v.4_Sensor"
 meta: "WB-MSW4-ZIGBEE"

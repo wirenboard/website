@@ -5,9 +5,9 @@ catalogCover: "wb-ups-v2/catalog-cover.png"
 images: [
   ["wb-ups-v2/cover.png"],
   ["wb-ups-v2/wb-ups-v2-1.jpg"],
-  ["wb-ups-v2/wb-ups-v2-2.png"],
   ["wb-ups-v2/wb-ups-v2-3.jpg"],
   ["wb-ups-v2/wb-ups-v2-4.jpg"],
+  ["wb-ups-v2/wb-ups-v2-2.png"],
   ["wb-ups-v2/wb-ups-v2-5.png"],
   ["wb-ups-v2/wb-ups-v2-6.png"]
 ]

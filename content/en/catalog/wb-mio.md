@@ -4,9 +4,9 @@ cover: "wb-mio/cover.png"
 catalogCover: "wb-mio/catalog-cover.png"
 images: [
   ["wb-mio/cover.png"],
-  ["wb-mio/wb-mio-1.png"],
+  ["wb-mio/wb-mio-3.png"],
   ["wb-mio/wb-mio-2.png"],
-  ["wb-mio/wb-mio-3.png"]
+  ["wb-mio/wb-mio-1.png"]
 ]
 documentation: "https://wirenboard.com/wiki/WB-MIO_Modbus_Interface_Converter"
 meta: "Сoupler RS-485 bus WB-MIO"

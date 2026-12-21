@@ -4,10 +4,10 @@ cover: "wb-map6s/cover.png"
 catalogCover: "wb-map6s/catalog-cover.png"
 images: [
   ["wb-map6s/cover.png"],
+  ["wb-map6s/wb-map6s-12.png"],
   ["wb-map6s/wb-map6s-9.jpg"],
-  ["wb-map6s/wb-map6s-10.png"],
   ["wb-map6s/wb-map6s-11.png"],
-  ["wb-map6s/wb-map6s-12.png"]
+  ["wb-map6s/wb-map6s-10.png"]
 ]
 documentation: "https://wirenboard.com/wiki/index.php/Power_Meter_WB-MAP6S"
 meta: "RS-485, Modbus RTU Multi-channel meter"
@@ -41,7 +41,7 @@ It is used for measuring all types of electrical parameters in three-phase and s
 - Service life 16 years.
 - Fast and easy integration into automation and monitoring systems.
 
-ПSupports [Fast Modbus](https://wirenboard.com/wiki/Fast_Modbus) ⚡, which allows you to instantly deliver the effective voltage value to the Wiren Board controller.
+Supports [Fast Modbus](https://wirenboard.com/wiki/Fast_Modbus) ⚡, which allows you to instantly deliver the effective voltage value to the Wiren Board controller.
 ::
 
 ::product-section{title="Hardware"}

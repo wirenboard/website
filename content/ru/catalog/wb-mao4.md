@@ -4,8 +4,8 @@ cover: "wb-mao4/cover.png"
 catalogCover: "wb-mao4/catalog-cover.png"
 images: [
   ["wb-mao4/cover.png"],
-  ["wb-mao4/wb-mao4-8.png"],
-  ["wb-mao4/wb-mao4-9.png"]
+  ["wb-mao4/wb-mao4-9.png"],
+  ["wb-mao4/wb-mao4-8.png"]
 ]
 documentation: "https://wirenboard.com/wiki/WB-MAO4_0-10V_Modbus_Analog_Outputs"
 meta: "Модуль аналогового вывода 0-10В"

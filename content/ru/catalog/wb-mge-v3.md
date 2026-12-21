@@ -10,18 +10,18 @@ documentation: https://wirenboard.com/wiki/WB-MGE_v.3_Modbus_Ethernet_Gateway
 meta: Преобразователь интерфейсов RS-485, Ethernet, Wi-Fi, WBIO
 keywords: Modbus TCP, RS-485, Ethernet, Wi-Fi, WBIO
 images: [
+  ["wb-mge-v3/wb-mge-v3-top.png"],
   ["wb-mge-v3/wb-mge-v3-main.png"],
   ["wb-mge-v3/wb-mge-v3-main-2.png"],
-  ["wb-mge-v3/wb-mge-v3-top.png"],
   ["wb-mge-v3/wb-mge-v3-pcb-1.png"],
   ["wb-mge-v3/wb-mge-v3-pcb-2.png"],
+  ["wb-mge-v3/wb-mge-v3-with-box.jpg"],
   ["wb-mge-v3/wb-mge-v3-webui-1.png"],
   ["wb-mge-v3/wb-mge-v3-webui-2.png"],
   ["wb-mge-v3/wb-mge-v3-webui-3.png"],
   ["wb-mge-v3/wb-mge-v3-webui-4.png"],
   ["wb-mge-v3/wb-mge-v3-webui-5.png"],
-  ["wb-mge-v3/wb-mge-v3-webui-6.png"],
-  ["wb-mge-v3/wb-mge-v3-with-box.jpg"]
+  ["wb-mge-v3/wb-mge-v3-webui-6.png"]
 ]
 video: [
   ["https://peertube.wirenboard.com/w/dWoKUA1staBV8X6sPmRwfo"],

@@ -5,9 +5,9 @@ catalogCover: "wb-msw-v3/catalog-cover.png"
 images: [
   ["wb-msw-v3/cover.png"],
   ["wb-msw-v3/wb-msw-v3-1.png"],
-  ["wb-msw-v3/wb-msw-v3-2.png"],
   ["wb-msw-v3/wb-msw-v3-3.gif"],
   ["wb-msw-v3/wb-msw-v3-4.png"],
+  ["wb-msw-v3/wb-msw-v3-2.png"],
   ["wb-msw-v3/wb-msw-v3-5.png"]
 ]
 documentation: "https://wirenboard.com/wiki/index.php/WB-MSW_v.3"

@@ -3,10 +3,10 @@ article: "WBPRO-IR"
 cover: "wbpro-ir/cover.png"
 catalogCover: "wbpro-ir/catalog-cover.png"
 images: [
+  ["wbpro-ir/wbpro-ir-3.png"],
   ["wbpro-ir/cover.png"],
-  ["wbpro-ir/wbpro-ir-1.png"],
   ["wbpro-ir/wbpro-ir-2.png"],
-  ["wbpro-ir/wbpro-ir-3.png"]
+  ["wbpro-ir/wbpro-ir-1.png"]
 ]
 meta: "Embedded IR control module with RS-485, Modbus RTU WBPRO-IR"
 keywords: "Embedded IR control module with RS-485, Modbus RTU WBPRO-IR"

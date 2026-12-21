@@ -4,8 +4,8 @@ cover: "wbpro-dtherm-v3/cover.png"
 catalogCover: "wbpro-dtherm-v3/catalog-cover.png"
 images: [
   ["wbpro-dtherm-v3/cover.png"],
-  ["wbpro-dtherm-v3/wbpro-dtherm-v3-3.png"],
-  ["wbpro-dtherm-v3/wbpro-dtherm-v3-4.png"]
+  ["wbpro-dtherm-v3/wbpro-dtherm-v3-4.png"],
+  ["wbpro-dtherm-v3/wbpro-dtherm-v3-3.png"]
 ]
 meta: "Plug-in module for digital thermometers WBPRO-DTHERM v.3"
 keywords: "Plug-in module for digital thermometers WBPRO-DTHERM v.3"

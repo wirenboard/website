@@ -3,8 +3,8 @@ article: "WB-USB485"
 cover: "wb-usb485/cover.png"
 catalogCover: "wb-usb485/catalog-cover.png"
 images: [
-  ["wb-usb485/cover.png"],
   ["wb-usb485/wb-usb485-1.png"],
+  ["wb-usb485/cover.png"],
   ["wb-usb485/wb-usb485-2.png"],
   ["wb-usb485/wb-usb485-3.jpg"],
   ["wb-usb485/wb-usb485-4.jpg"],

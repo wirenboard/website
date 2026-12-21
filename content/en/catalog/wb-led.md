@@ -4,14 +4,14 @@ cover: "wb-led/cover.png"
 catalogCover: "wb-led/catalog-cover.png"
 images: [
   ["wb-led/cover.png"],
+  ["wb-led/wb-led-14.png"],
   ["wb-led/wb-led-7.png"],
   ["wb-led/wb-led-8.png"],
   ["wb-led/wb-led-9.png"],
   ["wb-led/wb-led-10.png"],
   ["wb-led/wb-led-11.png"],
   ["wb-led/wb-led-12.png"],
-  ["wb-led/wb-led-13.png"],
-  ["wb-led/wb-led-14.png"]
+  ["wb-led/wb-led-13.png"]
 ]
 documentation: "https://wirenboard.com/wiki/WB-LED_v.1_Modbus_LED_Dimmer"
 meta: "RS-485, Modbus RTU 4-channel dimmer"

@@ -4,8 +4,8 @@ cover: "wb-map12h/cover.jpg"
 catalogCover: "wb-map12h/catalog-cover.jpg"
 images: [
   ["wb-map12h/cover.jpg"],
-  ["wb-map12h/wb-map12h-1.png"],
-  ["wb-map12h/wb-map12h-2.jpg"]
+  ["wb-map12h/wb-map12h-2.jpg"],
+  ["wb-map12h/wb-map12h-1.png"]
 ]
 meta: "RS-485, Modbus RTU Multi-channel meter"
 keywords: "RS-485, Modbus RTU"

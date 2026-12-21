@@ -4,9 +4,9 @@ cover: "wbio-di-hvd-8/cover.png"
 catalogCover: "wbio-di-hvd-8/catalog-cover.png"
 images: [
   ["wbio-di-hvd-8/cover.png"],
-  ["wbio-di-hvd-8/wbio-di-hvd-8-1.png"],
+  ["wbio-di-hvd-8/wbio-di-hvd-8-3.png"],
   ["wbio-di-hvd-8/wbio-di-hvd-8-2.png"],
-  ["wbio-di-hvd-8/wbio-di-hvd-8-3.png"]
+  ["wbio-di-hvd-8/wbio-di-hvd-8-1.png"]
 ]
 documentation: "https://wirenboard.com/wiki/WBIO-DI-HVD-8_8-Channel_230V_Detector_Module"
 meta: "Модуль ввода-вывода WBIO-DI-HVD-8"

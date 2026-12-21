@@ -4,11 +4,11 @@ cover: "sprut-hub-wiren-board-7/cover.jpg"
 catalogCover: "sprut-hub-wiren-board-7/catalog-cover.jpg"
 images: [
   ["sprut-hub-wiren-board-7/cover.jpg"],
-  ["sprut-hub-wiren-board-7/sprut-hub-wiren-board-7-9.png"],
+  ["sprut-hub-wiren-board-7/sprut-hub-wiren-board-7-12.jpg"],
+  ["sprut-hub-wiren-board-7/sprut-hub-wiren-board-7-13.jpg"],
   ["sprut-hub-wiren-board-7/sprut-hub-wiren-board-7-10.png"],
   ["sprut-hub-wiren-board-7/sprut-hub-wiren-board-7-11.png"],
-  ["sprut-hub-wiren-board-7/sprut-hub-wiren-board-7-12.jpg"],
-  ["sprut-hub-wiren-board-7/sprut-hub-wiren-board-7-13.jpg"]
+  ["sprut-hub-wiren-board-7/sprut-hub-wiren-board-7-9.png"]
 ]
 documentation: "https://wirenboard.com/wiki/Wiren_Board_7"
 meta: "Контроллер для автоматизации Wiren Board 7 с Sprut.hub и Sprut.stick"

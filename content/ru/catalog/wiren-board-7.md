@@ -4,6 +4,7 @@ cover: "wiren-board-7/cover.png"
 catalogCover: "wiren-board-7/catalog-cover.png"
 images: [
   ["wiren-board-7/cover.png"],
+  ["wiren-board-7/wiren-board-7-20.png"],
   ["wiren-board-7/wiren-board-7-13.png"],
   ["wiren-board-7/wiren-board-7-14.png"],
   ["wiren-board-7/wiren-board-7-15.png"],
@@ -11,7 +12,6 @@ images: [
   ["wiren-board-7/wiren-board-7-17.png"],
   ["wiren-board-7/wiren-board-7-18.png"],
   ["wiren-board-7/wiren-board-7-19.png"],
-  ["wiren-board-7/wiren-board-7-20.png"],
   ["wiren-board-7/wiren-board-7-12.png"]
 ]
 documentation: "https://wirenboard.com/wiki/Wiren_Board_7.4"

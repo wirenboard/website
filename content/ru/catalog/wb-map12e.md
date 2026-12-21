@@ -4,10 +4,10 @@ cover: "wb-map12e/cover.png"
 catalogCover: "wb-map12e/catalog-cover.png"
 images: [
   ["wb-map12e/cover.png"],
-  ["wb-map12e/wb-map12e-9.png"],
-  ["wb-map12e/wb-map12e-10.png"],
   ["wb-map12e/wb-map12e-11.png"],
-  ["wb-map12e/wb-map12e-12.png"]
+  ["wb-map12e/wb-map12e-12.png"],
+  ["wb-map12e/wb-map12e-9.png"],
+  ["wb-map12e/wb-map12e-10.png"]
 ]
 documentation: "https://wirenboard.com/wiki/index.php?title=Power_Meter_WB-MAP12E"
 meta: "Многоканальный счётчик с RS-485, Modbus RTU"

@@ -4,14 +4,14 @@ cover: "wb-map3et/cover.png"
 catalogCover: "wb-map3et/catalog-cover.png"
 images: [
   ["wb-map3et/cover.png"],
+  ["wb-map3et/wb-map3et-15.png"],
+  ["wb-map3et/wb-map3et-13.png"],
   ["wb-map3et/wb-map3et-8.png"],
+  ["wb-map3et/wb-map3et-14.png"],
   ["wb-map3et/wb-map3et-9.png"],
   ["wb-map3et/wb-map3et-10.png"],
   ["wb-map3et/wb-map3et-11.png"],
-  ["wb-map3et/wb-map3et-12.png"],
-  ["wb-map3et/wb-map3et-13.png"],
-  ["wb-map3et/wb-map3et-14.png"],
-  ["wb-map3et/wb-map3et-15.png"]
+  ["wb-map3et/wb-map3et-12.png"]
 ]
 documentation: "https://wirenboard.com/wiki/index.php/Map3et"
 meta: "Three-phase meter with RS-485, Modbus RTU"

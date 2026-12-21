@@ -9,16 +9,16 @@ catalogCover: wb-ups-v3/3wb-ups-v3-3-4.png
 documentation: https://wirenboard.com/wiki/UPS3
 meta: Модуль резервного питания
 images: [
-  ["wb-ups-v3/wb-ups-v3-battery.png"],
-  ["wb-ups-v3/wb-ups-v3-side1.png"],
-  ["wb-ups-v3/wb-ups-v3-side2.png"],
-  ["wb-ups-v3/wb-ups-v3-side3.png"],
-  ["wb-ups-v3/wb-ups-v3-full-face-without-lid.png"],
-  ["wb-ups-v3/wb-ups-v3-side1-board.png"],
-  ["wb-ups-v3/wb-ups-v3-side2-board.png"],
-  ["wb-ups-v3/wb-ups-v3-side4.png"],
+  ["wb-ups-v3/3wb-ups-v3-full-face.png"],
   ["wb-ups-v3/3wb-ups-v3-3-4.png"],
-  ["wb-ups-v3/3wb-ups-v3-full-face.png"]
+  ["wb-ups-v3/wb-ups-v3-side1.png"],
+  ["wb-ups-v3/wb-ups-v3-side3.png"],
+  ["wb-ups-v3/wb-ups-v3-side2.png"],
+  ["wb-ups-v3/wb-ups-v3-side4.png"],
+  ["wb-ups-v3/wb-ups-v3-full-face-without-lid.png"],
+  ["wb-ups-v3/wb-ups-v3-battery.png"],
+  ["wb-ups-v3/wb-ups-v3-side1-board.png"],
+  ["wb-ups-v3/wb-ups-v3-side2-board.png"]
 ]
 ---
 ::product
