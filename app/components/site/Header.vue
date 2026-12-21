@@ -102,11 +102,12 @@ onBeforeUnmount(() => {
   position: fixed;
   top: 0;
   left: 0;
+  right: 0;
   z-index: 150;
-  width: 100%;
   height: 120px;
+  padding-right: var(--scroll-lock-gap, 0);
   background: #fff;
-  transition: all 0.1s linear;
+  transition: height 0.1s linear, box-shadow 0.1s linear;
 }
 
 .siteHeader--compact .siteHeader-bar {

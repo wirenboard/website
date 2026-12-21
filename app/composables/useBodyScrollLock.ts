@@ -10,7 +10,11 @@ const lock = () => {
   // <html> needs overflow: hidden too, or the page still scrolls in some browsers
   document.documentElement.style.overflow = 'hidden';
   document.body.style.overflow = 'hidden';
-  if (scrollbarWidth > 0) document.body.style.paddingRight = `${scrollbarWidth}px`;
+  if (scrollbarWidth > 0) {
+    document.body.style.paddingRight = `${scrollbarWidth}px`;
+    // fixed elements (the header bar) are not moved by the padding of <body>: they use this
+    document.documentElement.style.setProperty('--scroll-lock-gap', `${scrollbarWidth}px`);
+  }
 };
 
 const unlock = () => {
@@ -18,6 +22,7 @@ const unlock = () => {
   document.documentElement.style.overflow = '';
   document.body.style.overflow = '';
   document.body.style.paddingRight = savedPaddingRight;
+  document.documentElement.style.removeProperty('--scroll-lock-gap');
 };
 
 // PrimeVue's own block-scroll waits for transitionend, which this build does not fire

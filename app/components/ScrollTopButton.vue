@@ -27,7 +27,7 @@ onUnmounted(() => {
 .scrollTopButton {
   position: fixed;
   bottom: 15px;
-  right: 15px;
+  right: calc(15px + var(--scroll-lock-gap, 0px));
   width: 70px;
   height: 70px;
   display: flex;
