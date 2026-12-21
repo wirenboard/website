@@ -132,7 +132,7 @@ const qtyMax = computed(() => {
   border: 1px solid var(--border-color, #dcdcdc);
   border-radius: 10px;
   background: #fff;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   font-size: 16px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
   transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;

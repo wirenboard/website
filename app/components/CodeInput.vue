@@ -73,7 +73,7 @@ const labelId = computed(() => `${props.id}-label`);
   padding: 0;
   border: 1px solid var(--border-color);
   border-radius: 2px;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   font-size: 24px;
   line-height: 24px;
   text-align: center;

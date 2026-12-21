@@ -1,0 +1,15 @@
+diff --git a/dist/runtime/client.js b/dist/runtime/client.js
+index d489287a973d5f500a815260a7cfd3129fa613dd..8ba3cb9a0e878af5ddb3ba27256bef646443998f 100644
+--- a/dist/runtime/client.js
++++ b/dist/runtime/client.js
+@@ -65,7 +65,9 @@ export function useSearchCollection(collection, opts) {
+   return { status, search, init };
+ }
+ async function executeContentQuery(event, collection, sql) {
+-  if (import.meta.client && window.WebAssembly) {
++  // wirenboard-website: the browser asks the server instead of downloading SQLite (WASM) and the
++  // whole collection on its first query
++  if (false) {
+     return queryContentSqlClientWasm(collection, sql);
+   } else {
+     return fetchQuery(event, String(collection), sql);

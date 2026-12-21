@@ -82,7 +82,7 @@ const emit = defineEmits<{
   width: 100%;
   table-layout: fixed;
   border-collapse: collapse;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
 }
 
 .data-table-wrapper .data-table {

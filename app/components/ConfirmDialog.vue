@@ -65,7 +65,7 @@ const onKeydown = (event: KeyboardEvent) => {
 
 .wb-confirm-message {
   margin: 0 0 20px;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   font-size: 15px;
   line-height: 1.4;
   color: var(--text-color);
@@ -80,7 +80,7 @@ const onKeydown = (event: KeyboardEvent) => {
 .wb-confirm-actions button {
   border-radius: 4px;
   padding: 9px 16px;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;

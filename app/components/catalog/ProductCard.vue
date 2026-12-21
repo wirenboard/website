@@ -115,7 +115,7 @@ const prices = computed(() => {
   border-bottom: 1px solid #e2e2e2;
   font-size: 18px;
   line-height: 24px;
-  color: #7a7a7a;
+  color: #757575;
 }
 
 .productCard:last-child {
@@ -261,7 +261,7 @@ const prices = computed(() => {
   border-radius: 2px;
   background-color: #5cb300;
   color: #fff;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   font-size: 16px;
   font-weight: 700;
   line-height: 24px;

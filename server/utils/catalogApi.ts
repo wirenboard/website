@@ -1,49 +1,10 @@
 import type { H3Event } from 'h3';
-import type { FetchError } from 'ofetch';
-import { isSiteLocale, type SiteLocale } from '#shared/seo';
+import type { SiteLocale } from '#shared/seo';
 import type { Basket, CatalogPicture, CatalogProduct, UserOrderInfo } from '#shared/types';
 
-export const apiQueryLocale = (event: H3Event): SiteLocale => {
-  const { locale } = getQuery(event);
-  if (!isSiteLocale(locale)) throw createError({ statusCode: 400, statusMessage: 'Unknown locale' });
-  return locale;
-};
-
-const statusOnly = (path: string, locale: SiteLocale) => (error: FetchError): never => {
-  if (error.statusCode === 404) throw createError({ statusCode: 404, statusMessage: 'Not Found' });
-  console.error(`[catalog] ${path} of ${locale}:`, error.message);
-  throw createError({ statusCode: 502, statusMessage: 'Bad Gateway' });
-};
-
-const catalogRequest = (event: H3Event, locale: SiteLocale, path: string, query?: Record<string, string>) => {
-  const cookie = getRequestHeader(event, 'cookie');
-  const headers: Record<string, string> = cookie ? { Cookie: cookie } : {};
-  return {
-    url: `${useRuntimeConfig(event).apiGateway}/api_v2/catalog${path}`,
-    options: { headers, query: { ...query, locale } },
-  };
-};
-
-export const fetchCatalogApi = <T>(
-  event: H3Event,
-  locale: SiteLocale,
-  path: string,
-  query?: Record<string, string>,
-) => {
-  const { url, options } = catalogRequest(event, locale, path, query);
-  return $fetch<T>(url, options).catch(statusOnly(path, locale));
-};
-
-export const fetchCatalogFile = async (event: H3Event, locale: SiteLocale, path: string) => {
-  const { url, options } = catalogRequest(event, locale, path);
-  const response = await $fetch.raw<ArrayBuffer>(url, { ...options, responseType: 'arrayBuffer' })
-    .catch(statusOnly(path, locale));
-  for (const header of ['content-type', 'content-disposition']) {
-    const value = response.headers.get(header);
-    if (value) setResponseHeader(event, header, value);
-  }
-  return Buffer.from(response._data!);
-};
+// for the server's own pages (sitemap): the browser goes through server/api/[...path].ts
+export const fetchCatalogApi = <T>(event: H3Event, locale: SiteLocale, path: string) =>
+  $fetch<T>(`${useRuntimeConfig(event).apiUrl}/api_v2/catalog${path}`, { query: { locale } });
 
 // covers are png with transparency, so no jpg
 const contentPicture = (locale: string, image: string): CatalogPicture => {

@@ -93,7 +93,7 @@ const hasError = computed(() => error.value || !!props.errorMessage);
 .input {
   width: 100%;
   color: #000;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   border: 1px solid var(--border-color);
   padding: 26px 12px 8px;
   transition: background 0.2s, border 0.2s, outline-offset 0.2s;

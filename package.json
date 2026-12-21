@@ -27,6 +27,8 @@
     "dayjs": "1.11.11",
     "github-slugger": "2.0.0",
     "hast-util-to-html": "^9.0.5",
+    "image-size": "2.3.0",
+    "leaflet": "1.9.4",
     "mdast-util-to-hast": "^13.2.0",
     "nuxt": "4.7.1",
     "nuxt-content-assets": "3.0.2",
@@ -51,7 +53,8 @@
   "packageManager": "pnpm@9.4.0",
   "pnpm": {
     "patchedDependencies": {
-      "nuxt-content-assets@3.0.2": "patches/nuxt-content-assets@3.0.2.patch"
+      "nuxt-content-assets@3.0.2": "patches/nuxt-content-assets@3.0.2.patch",
+      "@nuxt/content@3.17.0": "patches/@nuxt__content@3.17.0.patch"
     }
   }
 }

@@ -61,16 +61,36 @@ export const useLocalizedData = (path: string, options: { withoutUrl?: boolean }
   });
 };
 
-/** All documents of a section in a locale; partials are left out unless `partials` is set. */
+/**
+ * All documents of a section in a locale; partials are left out unless `partials` is set. With
+ * `withoutBody` only the address, title and frontmatter come: enough for a list of cards, and the
+ * page does not carry the texts of all the documents in its HTML and payload.
+ */
 export const queryLocalizedSection = async (
   section: ContentSection,
   locale: string,
-  options: { partials?: boolean } = {},
+  options: { partials?: boolean; withoutBody?: boolean } = {},
 ) => {
-  const docs = await queryCollection(CONTENT_SECTIONS[section])
-    .where('path', 'LIKE', `${localizedContentPath(locale, section)}/%`)
+  let query = queryCollection(CONTENT_SECTIONS[section])
+    .where('path', 'LIKE', `${localizedContentPath(locale, section)}/%`);
+  if (options.withoutBody) query = query.select('path', 'stem', 'title', 'url', 'meta') as typeof query;
+  const docs = await query
     .all()
     .then((rows) => sortByStem(rows.map(withFrontmatter)));
 
   return options.partials ? docs : docs.filter((doc) => !isPartialContent(doc));
 };
+
+/**
+ * Only what a card of a list (app/components/Article.vue) and the filters of the list need: the
+ * frontmatter of an article also carries its SEO fields, related materials and so on, which made
+ * the payload of /articles 80 KB.
+ */
+export const toArticleCards = (docs: ContentDocument[]) => docs.map((doc) => ({
+  path: doc.path,
+  title: doc.title,
+  cover: doc.cover as string,
+  url: doc.url as string | undefined,
+  date: doc.date as string,
+  category: doc.category as string | undefined,
+}));

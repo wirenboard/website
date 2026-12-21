@@ -13,7 +13,7 @@ usePageSeo({
 const filter = ref(Object.keys(FilterTypeParams).at(0));
 const filterDate = ref(Object.keys(FilterDateParams).at(0));
 
-const { data } = await useAsyncData(`solutions:${locale.value}`, () => queryLocalizedSection('solutions', locale.value));
+const { data } = await useAsyncData(`solutions:${locale.value}`, () => queryLocalizedSection('solutions', locale.value, { withoutBody: true }).then(toArticleCards));
 
 if (!data.value?.length) {
   throw createError({
@@ -42,7 +42,7 @@ if (!data.value?.length) {
         </h2>
 
         <div class="solutions-list" v-if="data!.filter((item) => item.category === category.name).length">
-          <Article v-bind="article as any" v-for="article in getFilteredByCategory(data, category)" :key="article.path" />
+          <LazyArticle hydrate-on-visible v-bind="article as any" v-for="article in getFilteredByCategory(data, category)" :key="article.path" />
         </div>
 
         <hr v-if="category.type !== ArticleType.WithSubCategories && i !== flattenCategories(categories, locale).length - 1" class="solutions-separator" />
@@ -51,7 +51,7 @@ if (!data.value?.length) {
 
     <div v-else class="solutions-content">
       <div class="solutions-list">
-        <Article v-bind="article as any" v-for="article in getFilteredByDate(data, filterDate)" :key="article.path" />
+        <LazyArticle hydrate-on-visible v-bind="article as any" v-for="article in getFilteredByDate(data, filterDate)" :key="article.path" />
       </div>
     </div>
 

@@ -9,9 +9,9 @@ const { t } = useI18n();
     <main id="content" class="siteLayout-main" tabindex="-1">
       <slot />
     </main>
-    <SiteContactBanner />
-    <SiteFooter />
-    <ScrollTopButton />
+    <LazySiteContactBanner hydrate-on-visible />
+    <LazySiteFooter hydrate-on-visible />
+    <LazyScrollTopButton hydrate-on-idle />
   </div>
 </template>
 

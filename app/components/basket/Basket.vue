@@ -457,15 +457,13 @@ const catalogSections = computed(() => (
   --focus-color: #448500;
   width: 720px;
   max-width: 100%;
-  /* the fixed mask is the visible area; 100vh on phones runs under the browser's toolbar */
   height: 100%;
   background: #fff;
   box-shadow: -2px 0 16px rgba(0, 0, 0, 0.15);
   display: flex;
   flex-direction: column;
-  /* a foreign [data-pc-section="root"] rule sets line-height: 0, which clips small text */
   line-height: normal;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
 }
 
 .basket[data-pc-section="root"].p-drawer-enter-from,
@@ -743,7 +741,6 @@ const catalogSections = computed(() => (
   border-top: 1px solid var(--border-color, #dcdcdc);
 }
 
-/* nothing to say under an empty basket; v-if leaves only comments, which :empty ignores */
 .basket [data-pc-section="footer"]:empty {
   display: none;
 }
@@ -850,7 +847,7 @@ const catalogSections = computed(() => (
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   font-size: 16px;
   font-weight: 700;
   color: #fff;
@@ -894,7 +891,6 @@ const catalogSections = computed(() => (
   opacity: 0.7;
 }
 
-/* opacity, not visibility: a hidden label leaves the button without a name */
 .basket-btn-label_hidden {
   opacity: 0;
 }

@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import dayjs from 'dayjs';
-import 'dayjs/locale/ru';
 import type { PhotoLink } from '#shared/types';
 
 const props = defineProps<{ data: PhotoLink[]; }>();
@@ -20,7 +18,7 @@ const maxColumns = Math.min(props.data.length, 4);
       <div>
         <div class="linkGallery-title">{{ caption }}</div>
         <time v-if="date" :datetime="date" class="linkGallery-date">
-          {{ locale === 'ru' ? dayjs(date).locale('ru').format('D MMMM YYYY') : dayjs(date).format('MMM D, YYYY') }}
+          {{ longDate(date, locale, { month: 'short' }) }}
         </time>
       </div>
     </a>

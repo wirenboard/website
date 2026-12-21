@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import vTooltip from 'primevue/tooltip';
 import CartAdd from '~/assets/icons/cart-add.svg';
 import Document from '~/assets/icons/document.svg';
 import Close from '~/assets/icons/close.svg';
@@ -67,7 +68,7 @@ const { t } = useI18n();
   cursor: pointer;
   padding: 0;
   font-size: 14px;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
 }
 
 .orders-action-icon {

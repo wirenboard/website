@@ -27,7 +27,7 @@ const change = ({ value }: { value: unknown }) => {
 }
 
 [data-pc-name="pctogglebutton"] {
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   border-radius: 1px;
   white-space: nowrap;
   position: relative;

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import 'leaflet/dist/leaflet.css';
 import { slug } from 'github-slugger';
 import type { ContentDocument } from '~/composables/localizedData';
 import MarkerIcon from '~/assets/icons/marker.svg';

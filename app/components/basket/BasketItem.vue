@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import vTooltip from 'primevue/tooltip';
 import type { BasketItem, CatalogMoney } from '#shared/types';
 
 const props = defineProps<{
@@ -284,7 +285,7 @@ const noteId = computed(() => `basket-item-note-${props.item.id}`);
 
 .basket-item-name {
   align-self: flex-start;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   font-size: 18px;
   font-weight: 700;
   line-height: 1.25;
@@ -466,7 +467,7 @@ a.basket-item-name:hover {
   border: 1px solid var(--border-color, #dcdcdc);
   border-radius: 999px;
   background: #fff;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   font-size: 14px;
   color: var(--text-strong-color, #000);
   cursor: pointer;
@@ -496,7 +497,7 @@ a.basket-item-name:hover {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   white-space: nowrap;
 }
 

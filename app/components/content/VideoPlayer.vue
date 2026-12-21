@@ -76,6 +76,8 @@ const width = Number.isInteger(props.width) ? `${(props.width || 500)}px` : prop
     :height="height || 280"
     :style="`${width ? `max-width: ${width}` : ''}`"
     :src="src"
+    :title="title || 'YouTube'"
+    loading="lazy"
     frameborder="0"
     allowfullscreen
     referrerpolicy="strict-origin-when-cross-origin"

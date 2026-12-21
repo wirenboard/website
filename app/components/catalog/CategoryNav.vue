@@ -89,7 +89,7 @@ onMounted(() => {
   left: 16px;
   top: 50%;
   transform: translateY(-50%);
-  color: #7a7a7a;
+  color: #757575;
   flex-shrink: 0;
 }
 
@@ -133,7 +133,7 @@ onMounted(() => {
   text-transform: uppercase;
   font-size: 13px;
   letter-spacing: 0.87px;
-  color: #7a7a7a;
+  color: #757575;
   margin-right: 16px;
 }
 
@@ -148,7 +148,7 @@ onMounted(() => {
   display: block;
   padding: 7px 16px;
   font-size: 16px;
-  color: #7a7a7a;
+  color: #757575;
   text-decoration: none;
   transition: color 0.2s, background-color 0.2s;
 }
@@ -215,7 +215,7 @@ onMounted(() => {
 }
 
 .catalogNav-item a {
-  color: #7a7a7a;
+  color: #757575;
   text-decoration: none;
   transition: color 0.2s;
 }

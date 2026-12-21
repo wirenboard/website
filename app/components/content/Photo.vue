@@ -4,7 +4,18 @@ import ArrowLeft from '~/assets/icons/arrow-previous.svg';
 import Image from 'primevue/image';
 import { contentTitleKey } from '~/composables/useContentHead';
 
-const props = defineProps<{ src: string; caption?: string; width?: number | string; isGallery?: boolean; previewPreset?: string | null; withBorder?: boolean; float?: 'right' | 'left' | 'center'; }>();
+const props = defineProps<{
+  src: string;
+  caption?: string;
+  width?: number | string;
+  isGallery?: boolean;
+  previewPreset?: string | null;
+  withBorder?: boolean;
+  float?: 'right' | 'left' | 'center';
+  // the size of the file, added at build time (modules/content-transformers/image-sizes.ts)
+  naturalWidth?: number;
+  naturalHeight?: number;
+}>();
 
 const photo = ref();
 
@@ -31,6 +42,21 @@ const imageWidth = computed(() => (
   typeof props.width === 'string' && props.width.endsWith('%') ? '100%' : props.width
 ));
 
+const preset = computed(() => (props.previewPreset || imageWidth.value === '100%' ? 'fullWidthPreview' : 'preview'));
+
+// The width and height of the picture as shown, so that its place is kept before it loads: the
+// width set in the content, or the width of the preset's file; the height by the file's proportions.
+// A width in % is no value for the attribute: it limits the figure (computedFigureStyle).
+const PRESET_WIDTHS: Record<string, number> = { preview: 400, fullWidthPreview: 1168 };
+const imageSize = computed(() => {
+  const width = Number.parseInt(String(imageWidth.value ?? ''), 10);
+  const shown = Number.isFinite(width) && !String(imageWidth.value).endsWith('%') ? width : PRESET_WIDTHS[preset.value];
+  if (!shown || !props.naturalWidth || !props.naturalHeight || props.isGallery) {
+    return { width: Number.isFinite(width) && !String(imageWidth.value).endsWith('%') ? width : undefined };
+  }
+  return { width: shown, height: Math.round(shown * props.naturalHeight / props.naturalWidth) };
+});
+
 // GIFs must keep their original format, otherwise the image module converts them
 // to a static WebP and the animation is lost.
 const isGif = computed(() => props.src.toLowerCase().endsWith('.gif'));
@@ -45,7 +71,7 @@ const isGif = computed(() => props.src.toLowerCase().endsWith('.gif'));
       'photo-floatRight': float === 'right',
       'photo-floatLeft': float === 'left',
       'photo-center': float === 'center',
-      }"
+    }"
     :style="computedFigureStyle"
   >
     <Image
@@ -65,11 +91,11 @@ const isGif = computed(() => props.src.toLowerCase().endsWith('.gif'));
           :class="{
             'photo-imageFromGallery': isGallery
           }"
-          :preset="previewPreset || imageWidth === '100%' ? 'fullWidthPreview' : 'preview'"
+          :preset="preset"
           :format="isGif ? 'gif' : undefined"
           :sizes="previewPreset === '' ? 'xs:100vw' : 'lg:100vw'"
           :img-attrs="{
-            width: imageWidth,
+            ...imageSize,
             class: `photo-image ${isGallery ? 'photo-imageFromGallery' : ''} ${caption ? 'photo-imageWithCaption' : ''}`,
             'data-pc-section': 'image',
           }"
@@ -171,6 +197,10 @@ const isGif = computed(() => props.src.toLowerCase().endsWith('.gif'));
 .photo-image img {
   min-height: 100px;
   max-height: 50vh;
+}
+
+img.photo-image {
+  object-fit: contain;
 }
 
 img.photo-image,

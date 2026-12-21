@@ -3,9 +3,17 @@ import { newsPath } from '#shared/seo';
 import type { NewsListItem, NewsRow } from '#shared/types';
 
 const props = withDefaults(
-  defineProps<{ item: NewsRow | NewsListItem; withSnippet?: boolean; featured?: boolean; level?: 2 | 3 }>(),
-  { level: 2 },
+  defineProps<{
+    item: NewsRow | NewsListItem;
+    withSnippet?: boolean;
+    featured?: boolean;
+    level?: 2 | 3;
+    sizes?: string;
+  }>(),
+  { level: 2, sizes: '(max-width: 599px) calc(100vw - 40px), (max-width: 1023px) 50vw, 368px' },
 );
+
+const FEATURED_SIZES = '(max-width: 1023px) calc(100vw - 40px), 768px';
 
 const localePath = useLocalePath();
 const { locale } = useI18n();
@@ -19,10 +27,11 @@ const snippet = computed(() => (props.withSnippet && 'snippet' in props.item ? p
   <article class="newsCard" :class="{ 'newsCard--featured': featured }">
     <div class="newsCard-image">
       <picture v-if="item.preview">
-        <source type="image/webp" :srcset="item.preview.srcset_webp" />
+        <source type="image/webp" :srcset="widthSrcset(item.preview.srcset_webp)" :sizes="featured ? FEATURED_SIZES : sizes" />
         <img
           :src="item.preview.src"
-          :srcset="item.preview.srcset_jpg"
+          :srcset="widthSrcset(item.preview.srcset_jpg)"
+          :sizes="featured ? FEATURED_SIZES : sizes"
           alt=""
           :loading="featured ? 'eager' : 'lazy'"
           :fetchpriority="featured ? 'high' : undefined"
@@ -35,7 +44,6 @@ const snippet = computed(() => (props.withSnippet && 'snippet' in props.item ? p
       <component :is="`h${level}`" class="newsCard-title">
         <NuxtLink :to="to" class="newsCard-link">{{ item.title }}</NuxtLink>
       </component>
-      <!-- cleaned by the API -->
       <div v-if="snippet" class="newsCard-snippet" v-html="snippet" />
     </div>
   </article>

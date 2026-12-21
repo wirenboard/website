@@ -1,20 +1,12 @@
-import { appendResponseHeader } from 'h3';
 import type { FetchError } from 'ofetch';
-import { sendApi as send } from '~/api/gateway';
+import { fetchApi, sendApi as send } from '~/api/gateway';
 import type { CodeSent, ProfileEmail, SessionUser, UserProfile } from '#shared/types';
 
 const isUnauthorized = (error: unknown) => (error as FetchError).statusCode === 401;
 
 export const fetchSession = async (): Promise<SessionUser | null> => {
   try {
-    if (import.meta.client) return await $fetch<SessionUser>('/api/auth/me');
-
-    const event = useRequestEvent();
-    const response = await $fetch.raw<SessionUser>('/api/auth/me', { headers: useRequestHeaders(['cookie']) });
-    if (event) {
-      for (const cookie of response.headers.getSetCookie()) appendResponseHeader(event, 'set-cookie', cookie);
-    }
-    return response._data ?? null;
+    return (await fetchApi<SessionUser>('/auth/me')) ?? null;
   } catch (error) {
     if (isUnauthorized(error)) return null;
     throw error;
@@ -31,11 +23,7 @@ export const logOut = (locale: string) => send<null>('/auth/logout', 'POST', und
 
 export const useUserProfile = () => {
   const { locale } = useI18n();
-  const requestFetch = useRequestFetch();
-  return useAsyncData(
-    `${locale.value}:profile`,
-    () => requestFetch<UserProfile>('/api/profile', { query: { locale: locale.value } }),
-  );
+  return useAsyncData(`${locale.value}:profile`, () => fetchApi<UserProfile>('/profile', { locale: locale.value }));
 };
 
 export const saveUserName = (locale: string, name: string) =>

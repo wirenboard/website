@@ -1,11 +1,11 @@
-import { sendApi } from '~/api/gateway';
+import { fetchApi, sendApi } from '~/api/gateway';
 import type { Basket, BasketItemChoice, BasketValidation, PayerType } from '#shared/types';
 
 export interface BasketItemChange extends Partial<BasketItemChoice> {
   exchange_lead_time?: boolean;
 }
 
-export const fetchBasket = (locale: string) => $fetch<Basket>('/api/basket', { query: { locale } });
+export const fetchBasket = (locale: string) => fetchApi<Basket>('/basket', { locale });
 
 export const addBasketItem = (locale: string, body: Partial<BasketItemChoice> & { product_id: number }) =>
   sendApi<Basket>('/basket/items', 'POST', body, locale);

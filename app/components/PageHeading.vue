@@ -71,7 +71,7 @@ useSchemaOrg([
   line-height: 24px;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #7a7a7a;
+  color: #757575;
 }
 
 .pageHeading-crumbs li {
@@ -84,7 +84,7 @@ useSchemaOrg([
 }
 
 .pageHeading-crumbs a {
-  color: #7a7a7a;
+  color: #757575;
 }
 
 .pageHeading-crumbs a:hover {

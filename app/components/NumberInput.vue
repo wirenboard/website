@@ -91,7 +91,7 @@ const step = (delta: number) => {
   border: 1px solid var(--border-color, #dcdcdc);
   border-radius: 4px;
   text-align: center;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   font-size: 15px;
 }
 

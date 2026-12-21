@@ -10,7 +10,7 @@ const MORE_PAGES = 2;
 const { t, locale } = useI18n();
 const localePath = useLocalePath();
 
-const { data: news } = await useNewsList(1, NEWS_COUNT);
+const [{ data: news }] = await Promise.all([useNewsList(1, NEWS_COUNT), useHomeSlides()]);
 
 const moreNews = ref<NewsListItem[]>([]);
 const loadedPages = ref(1);
@@ -52,7 +52,7 @@ usePageSeo({ description: t('description') });
         <NuxtLink :to="localePath('/news')" class="home-newsAll">{{ t('allNews') }} →</NuxtLink>
       </div>
       <div class="home-newsList">
-        <NewsCard v-for="item in newsItems" :key="item.id" :item="item" :level="3" with-snippet />
+        <LazyNewsCard hydrate-on-visible v-for="item in newsItems" :key="item.id" :item="item" :level="3" with-snippet />
       </div>
       <p v-if="loadedPages < pageCount" class="home-more">
         <Button
@@ -87,7 +87,15 @@ usePageSeo({ description: t('description') });
     </section>
 
     <section class="home-about" aria-labelledby="home-about-title">
-      <div class="home-aboutPhoto" />
+      <NuxtImg
+        src="/images/home/about.jpg"
+        class="home-aboutPhoto"
+        alt=""
+        sizes="xs:100vw sm:100vw md:100vw lg:100vw xl:100vw"
+        format="webp"
+        quality="70"
+        loading="lazy"
+      />
       <div class="home-aboutCard">
         <h2 id="home-about-title" class="home-aboutTitle">{{ t('about.title') }}</h2>
         <p>{{ t('about.make') }}</p>
@@ -208,7 +216,9 @@ usePageSeo({ description: t('description') });
   left: 50%;
   width: 100vw;
   height: 380px;
-  background: #333 url('https://wirenboard.com/images/index.jpg') center / cover no-repeat;
+  max-width: none;
+  object-fit: cover;
+  background: #333;
   transform: translateX(-50%);
 }
 
@@ -220,7 +230,7 @@ usePageSeo({ description: t('description') });
   background: #fff;
   font-size: 21px;
   line-height: 32px;
-  color: #7a7a7a;
+  color: #757575;
 }
 
 .home-aboutTitle {

@@ -51,7 +51,7 @@ const model = defineModel();
   outline-color: transparent;
   box-shadow: var(--input-shadow);
   font-size: 16px;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   transition: border-color 0.2s, outline-offset 0.2s;
 
 }
@@ -128,7 +128,7 @@ const model = defineModel();
   padding: 6px 10px;
   cursor: pointer;
   margin-bottom: 2px;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
 }
 
 [data-pc-section="option"]:hover,

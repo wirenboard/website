@@ -59,17 +59,12 @@ pnpm dev
 файл не попадает.
 
 ```bash
-# Магазин на PHP: новости
-NUXT_API_URL=http://localhost:8321
-# API gateway (api_v2): каталог, товары, цены, поиск, прайс-лист, вход и профиль, корзина, заказы и оплата
-NUXT_API_GATEWAY=http://localhost:8543
+# API gateway (api_v2): каталог, товары, цены, поиск, прайс-лист, новости, вход и профиль,
+# корзина, заказы и оплата
+NUXT_API_URL=http://localhost:8543
 # reCAPTCHA v2 формы входа: ключ сайта в паре с RECAPTCHA_V2_SECRET_KEY у api_v2;
 # пустой — форма без капчи (api_v2 тогда тоже не должен её требовать)
 NUXT_PUBLIC_RECAPTCHA_SITE_KEY=
-
-# Basic-авторизация, если магазин стоит на закрытом тестовом стенде
-NUXT_SITE_LOGIN=
-NUXT_SITE_PASSWORD=
 
 # Ключи сервисов для оформления заказа: подсказки адресов DaData и карты
 NUXT_PUBLIC_DADATA_KEY=
@@ -77,7 +72,10 @@ NUXT_PUBLIC_YA_MAP_KEY=
 NUXT_PUBLIC_CARTO_API_KEY=
 ```
 
-Адреса в примере — бэкенды, запущенные на своей машине. Можно указать и тестовый стенд.
+Адрес в примере — API gateway, запущенный на своей машине. Можно указать и тестовый стенд.
+
+Картинки новостей API gateway отдаёт ссылками на PHP-магазин (`/storage/cache/…`), так что для
+них магазин тоже должен работать, локально или на стенде. Сайту его адрес не нужен.
 
 Ещё две переменные обычно не нужны:
 
@@ -90,9 +88,9 @@ NUXT_PUBLIC_CARTO_API_KEY=
 
 | Адрес на сайте | Куда уходит |
 | --- | --- |
-| `/api/catalog/…?locale=ru` | `NUXT_API_GATEWAY/api_v2/catalog/…` |
-| `/api/auth/…`, `/api/profile/…` | `NUXT_API_GATEWAY/api_v2/auth/…`, `…/profile/…` (вход по коду, профиль; кука `PHPSESSID` не передаётся) |
-| `/ru/ng/api/…`, `/en/ng/api/…` | `NUXT_API_URL` |
+| `/api/catalog/…?locale=ru` | `NUXT_API_URL/api_v2/catalog/…` |
+| `/api/auth/…`, `/api/profile/…` | `NUXT_API_URL/api_v2/auth/…`, `…/profile/…` (вход по коду, профиль; кука `PHPSESSID` не передаётся) |
+| `/api/news/…?locale=ru` | `NUXT_API_URL/api_v2/news/…` (список, новость, счётчик просмотров) |
 
 ### Полезные команды
 

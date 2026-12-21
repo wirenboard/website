@@ -40,6 +40,9 @@ const plainText = (html: string) => html
   .trim();
 
 const published = newsDate(item.created, locale.value);
+
+const IMAGE_SIZES = '(max-width: 839px) calc(100vw - 40px), 800px';
+const NEIGHBOUR_SIZES = '(max-width: 479px) calc(100vw - 40px), (max-width: 1023px) 50vw, 274px';
 const products = item.products.filter((product) => product.slug && product.name);
 
 usePageSeo({
@@ -80,8 +83,14 @@ useSchemaOrg([
       <h1 class="newsItem-title">{{ news!.title }}</h1>
     </header>
     <picture v-if="news!.image" class="newsItem-image">
-      <source type="image/webp" :srcset="news!.image.srcset_webp" />
-      <img :src="news!.image.src" :srcset="news!.image.srcset_jpg" alt="" fetchpriority="high" />
+      <source type="image/webp" :srcset="widthSrcset(news!.image.srcset_webp)" :sizes="IMAGE_SIZES" />
+      <img
+        :src="news!.image.src"
+        :srcset="widthSrcset(news!.image.srcset_jpg)"
+        :sizes="IMAGE_SIZES"
+        alt=""
+        fetchpriority="high"
+      />
     </picture>
     <div class="newsItem-text" v-html="news!.content" />
     <section v-if="products.length" class="newsItem-products" :aria-label="t('products')">
@@ -99,7 +108,7 @@ useSchemaOrg([
       <NuxtLink :to="localePath('/news')" class="newsMore-all">{{ t('allNews') }} →</NuxtLink>
     </div>
     <div class="newsMore-list" :style="{ '--columns': Math.max(3, news!.neighbours.length) }">
-      <NewsCard v-for="other in news!.neighbours" :key="other.id" :item="other" :level="3" />
+      <LazyNewsCard hydrate-on-visible v-for="other in news!.neighbours" :key="other.id" :item="other" :level="3" :sizes="NEIGHBOUR_SIZES" />
     </div>
   </section>
 </template>

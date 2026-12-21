@@ -119,7 +119,7 @@ function handleKeydown(event: KeyboardEvent, categories: Category[], index: numb
   cursor: pointer;
   padding: 12px 16px;
   margin: 0 8px 4px;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   font-size: 16px;
   line-height: 1.3;
   color: var(--text-strong-color, #000);

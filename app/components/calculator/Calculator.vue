@@ -735,7 +735,7 @@ const productImage = computed(() => product.value?.image ?? product.value?.main_
 }
 
 .calculator-title-eyebrow {
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
@@ -756,7 +756,7 @@ const productImage = computed(() => product.value?.image ?? product.value?.main_
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   font-size: 20px;
   font-weight: 700;
   line-height: 1.25;
@@ -771,7 +771,7 @@ a.calculator-title-main:hover {
 
 .calculator-title-availability {
   flex-shrink: 0;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   font-size: 12px;
   line-height: 1.3;
   color: var(--text-muted-color, #6b6b6b);
@@ -861,7 +861,7 @@ a.calculator-title-main:hover {
 }
 
 .calculator-footer-chip {
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   font-size: 13px;
   color: var(--text-strong-color, #000);
   background: var(--gray-color, #f0f0f0);
@@ -904,7 +904,7 @@ a.calculator-title-main:hover {
 }
 
 .calculator-footer-qty-label {
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   font-size: 14px;
   font-weight: 700;
   color: var(--text-strong-color, #000);
@@ -916,7 +916,7 @@ a.calculator-title-main:hover {
 
 .calculator-footer-price {
   flex-shrink: 0;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   display: flex;
   align-items: baseline;
   gap: 4px;
@@ -1007,7 +1007,7 @@ a.calculator-title-main:hover {
   border-radius: 8px;
   background: #fff;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   font-size: 14px;
   color: var(--text-body-color, #4a4a4a);
   cursor: default;
@@ -1039,7 +1039,7 @@ a.calculator-title-main:hover {
 .calculator-footer-available {
   flex: 1 1 auto;
   text-align: center;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   font-size: 16px;
   color: var(--text-strong-color, #000);
 }
@@ -1084,7 +1084,7 @@ a.calculator-title-main:hover {
 .calculator-footer-btn {
   position: relative;
   flex-shrink: 0;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   font-size: 16px;
   font-weight: 700;
   color: #fff;
@@ -1158,7 +1158,7 @@ a.calculator-title-main:hover {
   align-items: center;
   justify-content: center;
   text-align: center;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   font-size: 18px;
   color: var(--text-muted-color, #6b6b6b);
   padding: 24px;
@@ -1212,7 +1212,7 @@ a.calculator-title-main:hover {
   border-radius: 8px;
   background: none;
   padding: 14px 12px;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   font-size: 16px;
   color: var(--text-strong-color, #000);
   text-align: left;
@@ -1274,7 +1274,7 @@ a.calculator-title-main:hover {
 }
 
 .calculator-description {
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   font-size: 16px;
   line-height: 1.5;
   color: var(--text-muted-color, #6b6b6b);
@@ -1296,7 +1296,7 @@ a.calculator-title-main:hover {
 
 .calculator-qty-limit-note {
   margin: 0 0 12px;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   font-size: 13px;
   color: var(--text-muted-color, #6b6b6b);
 }

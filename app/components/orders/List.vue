@@ -303,7 +303,7 @@ const formatDate = (timestamp: number) => new Date(timestamp * 1000).toLocaleDat
   padding: 0 14px;
   border: 1px solid var(--border-color);
   border-radius: 8px;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   font-size: 16px;
   color: var(--heading-color);
   background: #fff;
@@ -322,7 +322,7 @@ const formatDate = (timestamp: number) => new Date(timestamp * 1000).toLocaleDat
 
 .orders-mobile [data-pc-name="select"] [data-pc-section="label"] {
   padding: 0 12px;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   font-size: 15px;
   line-height: 42px;
   color: var(--heading-color);
@@ -348,7 +348,7 @@ const formatDate = (timestamp: number) => new Date(timestamp * 1000).toLocaleDat
   border: 1px solid var(--border-color);
   border-radius: 8px;
   background: #fff;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   font-size: 15px;
   color: var(--heading-color);
   cursor: pointer;
@@ -590,7 +590,7 @@ const formatDate = (timestamp: number) => new Date(timestamp * 1000).toLocaleDat
   padding: 7px 10px;
   border: 1px solid var(--border-color);
   border-radius: 2px;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   font-size: 13px;
   color: var(--text-color);
   background: #fff;

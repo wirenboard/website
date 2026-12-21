@@ -12,7 +12,7 @@ const { data } = await useAsyncData(`product-solutions:${locale.value}:${props.d
 <template>
   <section class="productSolutions">
     <div class="productSolutions-list">
-      <Article v-bind="article as any" v-for="article in data" :key="article.path" />
+      <LazyArticle hydrate-on-visible v-bind="article as any" v-for="article in data" :key="article.path" />
     </div>
 
     <div class="productSolutions-other">{{ t('additionalInfo') }} <NuxtLink :to="localePath('/solutions')">{{ t('solutionsPage') }}</NuxtLink>.</div>

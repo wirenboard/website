@@ -15,7 +15,7 @@ defineProps<{
   padding: 2px 9px;
   border: 1px solid transparent;
   border-radius: 4px;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   font-size: 13px;
   font-weight: 500;
   line-height: 1.3;

@@ -198,7 +198,7 @@ const applyLabel = computed(() => t('presetApply'));
   border-radius: 4px;
   background: #fff;
   padding: 5px 10px;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   font-size: 12px;
   color: var(--text-color);
   cursor: pointer;
@@ -224,7 +224,7 @@ const applyLabel = computed(() => t('presetApply'));
   border-radius: 4px;
   background: var(--primary-color);
   padding: 5px 12px;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   font-size: 12px;
   font-weight: 600;
   color: #fff;
@@ -242,7 +242,7 @@ const applyLabel = computed(() => t('presetApply'));
   padding-bottom: 8px;
   margin-bottom: 6px;
   border-bottom: 1px solid var(--border-color);
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
 }
 
 [data-pc-section="title"] {
@@ -256,15 +256,12 @@ const applyLabel = computed(() => t('presetApply'));
 [data-pc-section="selectyear"] {
   border: 0;
   background: none;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
 }
 
-/* The prev/next month nav buttons render as data-pc-name="pcprevbutton"/"pcnextbutton", not
-   "button" — selecting on data-pc-group-section="navigator" (shared by both, and not used by
-   the selectmonth/selectyear title buttons) is the robust way to catch just these two. */
 [data-pc-section="panel"] [data-pc-group-section="navigator"] {
   border: 0;
   background: none;
@@ -290,7 +287,7 @@ const applyLabel = computed(() => t('presetApply'));
 [data-pc-section="dayview"] {
   width: 100%;
   border-collapse: collapse;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   font-size: 13px;
 }
 

@@ -1,3 +1,4 @@
+import { readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -7,54 +8,54 @@ const projectPublicDir = fileURLToPath(new URL('./public', import.meta.url));
 // Absolute address of the site: canonical, og:url, og:image, hreflang, sitemap, robots, JSON-LD.
 const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'https://wirenboard.com';
 
+// Plumb shows as soon as it loads (swap); until then Arial is scaled to its width, ascent and
+// descent, so lines do not move when it comes. The metrics were measured in a browser against
+// Arial (canvas measureText at 1000px): change them with the font files.
+const PLUMB_WEIGHTS = { re: 400, me: 500, bo: 700, bl: 800 };
+const fontFaces = [
+  ...Object.entries(PLUMB_WEIGHTS).map(([file, weight]) => '@font-face{font-family:\'Plumb\';src:'
+    + `url('/fonts/plumb-${file}-webfont.woff2') format('woff2');font-weight:${weight};font-style:normal;`
+    + 'font-display:swap}'),
+  '@font-face{font-family:\'Plumb Fallback\';src:local(\'Arial\'),local(\'Arimo\'),local(\'Liberation Sans\');'
+    + 'font-weight:400 500;size-adjust:98.22%;ascent-override:94.38%;descent-override:25.05%;line-gap-override:0%}',
+  '@font-face{font-family:\'Plumb Fallback\';src:local(\'Arial Bold\'),local(\'Arial-BoldMT\'),local(\'Arimo Bold\'),'
+    + 'local(\'Liberation Sans Bold\');font-weight:600 900;size-adjust:94.51%;ascent-override:98.09%;'
+    + 'descent-override:22.85%;line-gap-override:0%}',
+].join('');
+
+const CONTENT_PAGES = [
+  '/', '/news', '/news/**', '/articles', '/articles/**', '/solutions', '/solutions/**',
+  '/video', '/video-education', '/partners', '/jobs', '/integrators',
+];
+const SHOP_PAGES = ['/catalog', '/catalog/**', '/product/**'];
+// the pages of app/pages/[slug].vue, one by one: a pattern for them would also take /ru/order or
+// /ru/login, which need the visitor's cookies
+const textPages = (locale: string) => readdirSync(join(projectRoot, 'content', locale, 'pages'))
+  .filter((file) => file.endsWith('.md'))
+  .map((file) => `/${file.slice(0, -3)}`);
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   // not in dev, where edits would not show for 10 minutes
   $production: {
     nitro: {
-      routeRules: {
-        // nothing on these pages depends on the visitor, so one cached render serves everyone
-        '/ru/news': { swr: 600 },
-        '/en/news': { swr: 600 },
-        '/ru/news/**': { swr: 600 },
-        '/en/news/**': { swr: 600 },
-      },
+      // Nothing on these pages depends on the visitor, so one cached render serves everyone (it is
+      // made without the visitor's cookies; the browser loads the session and the basket itself,
+      // app/plugins/session.ts). Pages of the shop show prices and stock: a minute.
+      routeRules: Object.fromEntries(['ru', 'en'].flatMap((locale) => [
+        ...[...CONTENT_PAGES, ...textPages(locale)].map((path) => [`/${locale}${path}`, { swr: 600 }]),
+        ...SHOP_PAGES.map((path) => [`/${locale}${path}`, { swr: 60 }]),
+      ])),
     },
   },
   ssr: true,
   experimental: {
     payloadExtraction: false,
-    defaults: {
-      // Nuxt 4 makes useAsyncData's data a shallowRef by default. Keep the Nuxt 3 deep reactivity:
-      // nobody has yet checked that no page (the order form above all) changes nested fields of
-      // fetched data and expects the view to follow.
-      useAsyncData: { deep: true },
-    },
   },
-  // one handler per API: /** does not match /api/catalog itself
-  serverHandlers: [
-    ...['/api/catalog', '/api/catalog/**']
-      .map((route) => ({ route, method: 'get' as const, handler: '~~/server/handlers/catalogApi.ts' })),
-    ...[
-      '/api/auth/**', '/api/profile', '/api/profile/**', '/api/basket', '/api/basket/**',
-      '/api/checkout/**', '/api/orders', '/api/orders/**', '/api/news', '/api/news/**',
-    ]
-      .map((route) => ({ route, handler: '~~/server/handlers/accountApi.ts' })),
-    {
-      route: '/api/catalog/products/*/configure',
-      method: 'post' as const,
-      handler: '~~/server/handlers/accountApi.ts',
-    },
-  ],
   runtimeConfig: {
+    // API gateway (api_v2)
     apiUrl: process.env.NUXT_API_URL,
-    apiGateway: process.env.NUXT_API_GATEWAY,
-    siteLogin: process.env.NUXT_SITE_LOGIN,
-    sitePassword: process.env.NUXT_SITE_PASSWORD,
     public: {
-      apiUrl: process.env.NUXT_API_URL,
-      siteLogin: process.env.NUXT_SITE_LOGIN,
-      sitePassword: process.env.NUXT_SITE_PASSWORD,
       dadataKey: process.env.NUXT_PUBLIC_DADATA_KEY,
       yaMapKey: process.env.NUXT_PUBLIC_YA_MAP_KEY,
       cartoApiKey: process.env.NUXT_PUBLIC_CARTO_API_KEY,
@@ -126,6 +127,8 @@ export default defineNuxtConfig({
       transformers: [
         '~~/modules/content-transformers/rename-meta',
         '~~/modules/parse-inlined-images/image-path-transformer',
+        // after image-path-transformer: reads the files of the paths it rewrote
+        '~~/modules/content-transformers/image-sizes',
       ],
     },
     experimental: {
@@ -134,6 +137,8 @@ export default defineNuxtConfig({
       sqliteConnector: 'native',
     },
   },
+  // its CSS comes with the map (app/components/Map.vue), not on every page
+  leaflet: { injectCss: false },
   i18n: {
     locales: ['ru', 'en'],
     defaultLocale: 'ru',
@@ -146,14 +151,15 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
+      // Inline rather than a stylesheet: no request before the text can be drawn, and Vite does not
+      // re-insert it after load in dev (bundled CSS did, and the fonts flashed).
+      style: [{ innerHTML: fontFaces }],
       link: [
         {
           rel: 'icon',
           type: 'image/png',
           href: '/img/favicon.png',
         },
-        // not bundled: Vite re-inserts bundled CSS after load in dev, and the fonts flash
-        { rel: 'stylesheet', href: '/fonts/fonts.css' },
         ...['re', 'bo', 'bl'].map((weight) => ({
           rel: 'preload',
           as: 'font',
@@ -167,6 +173,9 @@ export default defineNuxtConfig({
   image: {
     format: ['webp'],
     ipx: {
+      // cache-control of the converted pictures: a minute by default, so a browser asked for each
+      // one again on every visit. Content pictures change rarely and keep their names when they do.
+      maxAge: 60 * 60 * 24 * 7,
       fs: {
         dir: [projectPublicDir, contentAssetsPublicDir],
       },
@@ -185,10 +194,11 @@ export default defineNuxtConfig({
           format: 'webp',
         },
       },
+      // 80: a preview at 100 weighed about twice as much and looked the same
       preview: {
         modifiers: {
           width: 400,
-          quality: 100,
+          quality: 80,
           fit: 'inside',
           format: 'webp',
         },
@@ -196,14 +206,14 @@ export default defineNuxtConfig({
       fullWidthPreview: {
         modifiers: {
           width: 1168,
-          quality: 100,
+          quality: 80,
           format: 'webp',
         },
       },
       fullWidthGalleryPreview: {
         modifiers: {
           width: 320,
-          quality: 100,
+          quality: 80,
           format: 'webp',
         },
       },
@@ -217,9 +227,13 @@ export default defineNuxtConfig({
     // none of it needs PrimeVue's own auto-import — which otherwise silently wins over any of
     // our own components sharing a name with a PrimeVue one (e.g. app/components/Badge.vue vs
     // PrimeVue's own Badge — components.exclude alone doesn't help, @primevue/auto-import-resolver
-    // ignores it). v-tooltip (the only directive this site uses) still gets registered — the
-    // module's own generated plugin registers directives by hand whenever autoImport is off.
+    // ignores it).
     autoImport: false,
+    // With autoImport off the module's plugin registers every PrimeVue directive globally, and they
+    // all land in the bundle of every page. v-tooltip, the only one used, is imported where needed.
+    directives: {
+      exclude: '*',
+    },
     // autoImport: false still globally registers every PrimeVue component via Nuxt's
     // addComponent() (a separate code path from the auto-import resolver above, but one that
     // *does* honor `exclude`) unless told not to — so exclude all of them here too.
@@ -234,12 +248,12 @@ export default defineNuxtConfig({
   },
   nitro: {
     routeRules: {
+      // the font files keep their names when they change (no hash): a month, not a year
+      '/fonts/**': { headers: { 'cache-control': 'public, max-age=2592000' } },
       '/.well-known/appspecific/**': {
         headers: { 'cache-control': 'max-age=31536000' },
         redirect: { to: '/', statusCode: 404 },
       },
-      '/ru/ng/api/**': { proxy: `${process.env.NUXT_API_URL}/ru/ng/api/**` },
-      '/en/ng/api/**': { proxy: `${process.env.NUXT_API_URL}/en/ng/api/**` },
       '/ru/order': { robots: false },
       '/en/order': { robots: false },
       '/ru/order/**': { robots: false, headers: { 'cache-control': 'private, no-store' } },

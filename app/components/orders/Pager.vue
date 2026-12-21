@@ -74,7 +74,7 @@ const goToPage = (p: number) => {
   border-radius: 4px;
   background: #fff;
   cursor: pointer;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   font-size: 14px;
   color: var(--text-color);
 }
@@ -103,7 +103,7 @@ const goToPage = (p: number) => {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   font-size: 14px;
   color: var(--text-secondary-color);
   white-space: nowrap;
@@ -115,7 +115,7 @@ const goToPage = (p: number) => {
   border: 1px solid var(--border-color);
   border-radius: 4px;
   background: #fff;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   font-size: 14px;
   color: var(--text-color);
   cursor: pointer;

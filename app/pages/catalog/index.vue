@@ -132,9 +132,11 @@ const stripAndTruncate = (html: string | null, maxLength = 500) => {
 }
 
 .catalog-categoryImg :deep(img) {
-  max-width: 100%;
-  height: auto;
   display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
 }
 
 @media (max-width: 768px) {

@@ -116,7 +116,7 @@ for (const [from, to] of Object.entries(redirects)) {
 
 const newsItem = urls.find((url) => /^\/ru\/news\/.+-\d+$/.test(url));
 if (!newsItem) {
-  fail('/sitemap.xml', 'нет ни одной новости (магазин не ответил?)');
+  fail('/sitemap.xml', 'нет ни одной новости (API gateway не ответил?)');
 } else {
   const oldAlias = newsItem.replace(/\/[^/]*-(\d+)$/, '/old-alias-$1');
   for (const from of [`${newsItem}/`, oldAlias]) {

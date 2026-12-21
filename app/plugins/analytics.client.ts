@@ -21,13 +21,16 @@ const publicUrl = (path: string) => {
   return url.href;
 };
 
-const loadScript = (src: string) => {
+// After the page has hydrated and the browser is idle (onNuxtReady): tag.js with the webvisor took
+// seconds of the main thread on a phone while the page was loading. The calls made before it loads
+// wait in the queues of ym and dataLayer, so no visit is lost.
+const loadScript = (src: string) => onNuxtReady(() => {
   if ([...document.scripts].some((script) => script.src === src)) return;
   const script = document.createElement('script');
   script.async = true;
   script.src = src;
   document.head.appendChild(script);
-};
+});
 
 export default defineNuxtPlugin(() => {
   if (!useCountersEnabled()) return;

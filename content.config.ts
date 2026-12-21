@@ -25,8 +25,19 @@ const sectionCollections = Object.fromEntries(
   ]),
 );
 
+const homeSlides = defineCollection({
+  type: 'page',
+  source: ['ru', 'en'].map((locale) => ({ include: `${locale}/home/slides/*.md` })),
+  schema: z.object({
+    kind: z.string(),
+    link: z.string(),
+    image: z.string(),
+  }),
+});
+
 export default defineContentConfig({
   collections: {
     ...sectionCollections,
+    homeSlides,
   },
 });

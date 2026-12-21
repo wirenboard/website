@@ -58,10 +58,10 @@ const search = reactive(useCatalogSearch());
           </div>
         </div>
         <div class="catalogList-products">
-          <CatalogProductCard
-            v-for="product in category.products"
-            :key="product.id"
-            :product="product"
+          <LazyCatalogProductCard hydrate-on-visible
+                                  v-for="product in category.products"
+                                  :key="product.id"
+                                  :product="product"
           />
         </div>
       </div>
@@ -91,9 +91,11 @@ const search = reactive(useCatalogSearch());
 }
 
 .catalogList-headerImg :deep(img) {
-  max-width: 100%;
-  height: auto;
   display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
 }
 
 .catalogList-headerInfo h2 {
@@ -115,7 +117,7 @@ const search = reactive(useCatalogSearch());
 .catalogList-headerDesc {
   font-size: 18px;
   line-height: 24px;
-  color: #7a7a7a;
+  color: #757575;
 }
 
 .catalogList-headerDesc :deep(img) {

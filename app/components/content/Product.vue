@@ -24,6 +24,14 @@ const invTotal = computed(() => {
   return expected ? expected.final_assembly + expected.ready_to_assembly + expected.scheduled : 0;
 });
 
+// The cover is the largest picture of the page (LCP). Its proportions come from the file
+// (modules/content-transformers/image-sizes.ts): the place is kept before it loads. Not the height
+// prop: NuxtImg makes width and height a resize of the file (s_WxH), which would crop it.
+const coverRatio = computed(() => {
+  const [width, height] = (data.value?.coverSize as [number, number] | undefined) ?? [];
+  return width && height ? `${width} / ${height}` : undefined;
+});
+
 const bigPrice = computed(() => (product.value ? localPrice(product.value.price_min, locale.value) : undefined));
 const priceText = (money: CatalogMoney) => {
   const { value, currency } = localPrice(money, locale.value);
@@ -47,9 +55,12 @@ const priceText = (money: CatalogMoney) => {
           class="product-cover"
           :alt="[product?.title, product?.name].filter(Boolean).join(' ') || data.article"
           width="552"
+          :style="coverRatio && { aspectRatio: coverRatio }"
           sizes="xs:100vw sm:50vw lg:552px"
           format="webp"
           quality="80"
+          :preload="{ fetchPriority: 'high' }"
+          fetchpriority="high"
         />
       </div>
     </div>
@@ -255,8 +266,9 @@ const priceText = (money: CatalogMoney) => {
 }
 
 .product-cover {
+  display: block;
   width: 100%;
-  height: inherit;
+  height: auto;
   object-fit: contain;
   max-height: 560px;
 
@@ -425,7 +437,7 @@ const priceText = (money: CatalogMoney) => {
 
 .product-orderButton {
   color: var(--primary-color);
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   border: 2px solid var(--primary-color);
   background: #fff;
   cursor: pointer;

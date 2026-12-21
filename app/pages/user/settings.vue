@@ -69,7 +69,7 @@ const verifyEmail = async (email: string, code: string) => {
   const added = await addUserEmail(locale.value, { email, code });
   if (settings.value) {
     const [first, ...rest] = settings.value.emails;
-    settings.value.emails = first ? [first, added, ...rest] : [added];
+    settings.value = { ...settings.value, emails: first ? [first, added, ...rest] : [added] };
   }
   succeed('emails', t('emailAdded', { email: added.email }));
   adding.value = false;
@@ -83,7 +83,9 @@ const removeEmail = async () => {
   if (!email) return;
   try {
     await deleteUserEmail(locale.value, email.id);
-    if (settings.value) settings.value.emails = settings.value.emails.filter((item) => item.id !== email.id);
+    if (settings.value) {
+      settings.value = { ...settings.value, emails: settings.value.emails.filter((item) => item.id !== email.id) };
+    }
     succeed('emails', t('emailRemoved', { email: email.email }));
   } catch (error) {
     fail('emails', error);

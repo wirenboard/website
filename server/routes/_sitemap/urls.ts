@@ -26,7 +26,7 @@ import type { SitemapUrlInput } from '#sitemap/types';
 
 const DOCUMENT_SECTIONS: ContentSection[] = ['pages', 'articles', 'solutions', 'catalog', 'jobs'];
 
-// Without the shop the sitemap goes without news rather than failing.
+// Without the API gateway the sitemap goes without news rather than failing.
 const fetchNews = async (event: H3Event, locale: SiteLocale) => {
   const items: NewsListResponse['news'] = [];
   try {

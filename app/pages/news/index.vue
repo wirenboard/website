@@ -44,7 +44,7 @@ usePageSeo({
   <PageHeading :title="t('title')" />
   <div class="news">
     <div v-if="data!.news.length" class="news-list">
-      <NewsCard
+      <LazyNewsCard hydrate-on-visible
         v-for="(item, index) in data!.news"
         :key="item.id"
         :item="item"

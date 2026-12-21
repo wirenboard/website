@@ -38,7 +38,7 @@ withDefaults(defineProps<{
 
 <style>
 .wb-button {
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   border-radius: 4px;
   white-space: nowrap;
   position: relative;

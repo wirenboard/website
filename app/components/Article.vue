@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import dayjs from 'dayjs';
-import 'dayjs/locale/ru';
 
 // Pages bind a whole content document (v-bind="doc"); keep its other fields (id, stem, body…)
 // out of the DOM.
@@ -19,13 +17,18 @@ const to = props.url || props.path;
     <NuxtImg
       :src="cover"
       class="article-cover"
+      width="400"
+      height="250"
+      sizes="sm:100vw md:50vw lg:368px"
+      format="webp"
+      quality="80"
       loading="lazy"
       :alt="title"
     />
     <div>
       <h4 class="article-title">{{ title }}</h4>
       <time :datetime="date" class="article-date">
-        {{ locale === 'ru' ? dayjs(date).locale('ru').format('D MMMM YYYY') : dayjs(date).format('MMM D, YYYY') }}
+        {{ longDate(date, locale, { month: 'short' }) }}
       </time>
     </div>
   </NuxtLink>
@@ -59,6 +62,7 @@ const to = props.url || props.path;
 
 .article-cover {
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 10;
   object-fit: cover;
   display: block;

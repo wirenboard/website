@@ -6,14 +6,14 @@
 
 body {
   margin: 0;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   color: var(--text-color);
 }
 
 main {
   font-size: 18px;
   line-height: 1.5;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   color: var(--text-color);
   margin: 0 auto;
   max-width: 1208px;
@@ -91,7 +91,7 @@ main h2 {
   padding: 6px 10px;
   border-radius: 4px;
   font-size: 12px;
-  font-family: 'Plumb', sans-serif;
+  font-family: 'Plumb', 'Plumb Fallback', sans-serif;
   white-space: nowrap;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }

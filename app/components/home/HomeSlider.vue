@@ -2,10 +2,10 @@
 const AUTOPLAY_MS = 6000;
 const DRAG_TURN_PX = 60;
 
-const { t, locale } = useI18n();
+const { t } = useI18n();
 const { resolve } = useSiteLink();
 
-const slides = computed(() => homeSlides(locale.value));
+const { data: slides } = await useHomeSlides();
 const track = ref<HTMLElement>();
 const current = ref(0);
 const paused = ref(false);
@@ -126,11 +126,14 @@ onBeforeUnmount(() => clearInterval(timer));
           <p class="homeSlider-description">{{ slide.text }}</p>
         </div>
         <div class="homeSlider-image">
-          <img
+          <NuxtImg
             :src="slide.image"
             :alt="slide.name"
+            format="webp"
+            sizes="xs:100vw sm:100vw md:660px"
             :loading="index ? 'lazy' : 'eager'"
             :fetchpriority="index ? undefined : 'high'"
+            :preload="index ? undefined : { fetchPriority: 'high' }"
             decoding="async"
             draggable="false"
           />
@@ -202,7 +205,7 @@ onBeforeUnmount(() => clearInterval(timer));
 .homeSlider-description {
   font-size: 22px;
   line-height: 30px;
-  color: #7a7a7a;
+  color: #757575;
 }
 
 .homeSlider-kind {
@@ -246,10 +249,10 @@ onBeforeUnmount(() => clearInterval(timer));
 }
 
 .homeSlider-image img {
-  max-width: 100%;
-  max-height: 600px;
-  height: auto;
-  vertical-align: top;
+  display: block;
+  width: 100%;
+  height: 600px;
+  object-fit: contain;
 }
 
 .homeSlider-dots {
@@ -282,6 +285,10 @@ onBeforeUnmount(() => clearInterval(timer));
     min-height: 440px;
   }
 
+  .homeSlider-image img {
+    height: 440px;
+  }
+
   .homeSlider-name {
     font-size: 48px;
     line-height: 56px;
@@ -311,7 +318,7 @@ onBeforeUnmount(() => clearInterval(timer));
   }
 
   .homeSlider-image img {
-    max-height: 320px;
+    height: 320px;
   }
 
   .homeSlider-name {
