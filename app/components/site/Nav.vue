@@ -3,37 +3,67 @@ import type { SiteNavItem } from '~/utils/siteNavigation';
 
 defineProps<{ items: SiteNavItem[] }>();
 
+const { t } = useI18n();
 const { resolve } = useSiteLink();
 
-// A drop opens on hover and on focus, and both stay after a click on one of its links: the
-// pointer is still over the item and the link keeps the focus. So a click closes the drop of that
-// item until the pointer leaves it or the focus comes back to it. (Not when the focus leaves it:
-// hiding the drop takes the focus off the clicked link, and the drop would open again at once.)
+const openItem = ref<string | null>(null);
+
 const closedItem = ref<string | null>(null);
+
+const toggle = (label: string) => {
+  closedItem.value = null;
+  openItem.value = openItem.value === label ? null : label;
+};
 
 const close = (label: string, event: MouseEvent) => {
   closedItem.value = label;
+  openItem.value = null;
   (event.currentTarget as HTMLElement | null)?.blur();
 };
 
 const reopen = (label: string) => {
   if (closedItem.value === label) closedItem.value = null;
 };
+
+const onFocusOut = (label: string, event: FocusEvent) => {
+  const item = event.currentTarget as HTMLElement;
+  if (openItem.value === label && !item.contains(event.relatedTarget as Node | null)) openItem.value = null;
+};
+
+const onEscape = (label: string, event: KeyboardEvent) => {
+  if (openItem.value !== label) return;
+  openItem.value = null;
+  (event.currentTarget as HTMLElement).querySelector<HTMLElement>('.siteNav-toggle')?.focus();
+};
 </script>
 
 <template>
-  <nav class="siteNav">
+  <nav class="siteNav" :aria-label="t('menu')">
     <ul class="siteNav-list">
       <li
-        v-for="item in items"
+        v-for="(item, index) in items"
         :key="item.label"
         class="siteNav-item"
-        :class="{ 'siteNav-item--drop': item.children?.length, 'siteNav-item--closed': closedItem === item.label }"
+        :class="{
+          'siteNav-item--drop': item.children?.length,
+          'siteNav-item--open': openItem === item.label,
+          'siteNav-item--closed': closedItem === item.label,
+        }"
         @mouseleave="reopen(item.label)"
-        @focusin="reopen(item.label)"
+        @focusout="onFocusOut(item.label, $event)"
+        @keydown.esc="onEscape(item.label, $event)"
       >
         <NuxtLink :to="resolve(item.to)" class="siteNav-link" @click="close(item.label, $event)">{{ item.label }}</NuxtLink>
-        <ul v-if="item.children?.length" class="siteNav-drop">
+        <button
+          v-if="item.children?.length"
+          type="button"
+          class="siteNav-toggle"
+          :aria-expanded="openItem === item.label"
+          :aria-controls="`siteNav-drop-${index}`"
+          :aria-label="t('submenu', { label: item.label })"
+          @click="toggle(item.label)"
+        />
+        <ul v-if="item.children?.length" :id="`siteNav-drop-${index}`" class="siteNav-drop">
           <li v-for="child in item.children" :key="child.label">
             <NuxtLink :to="resolve(child.to)" class="siteNav-dropLink" @click="close(item.label, $event)">
               {{ child.label }}
@@ -77,7 +107,19 @@ const reopen = (label: string) => {
   padding-right: 14px;
 }
 
-.siteNav-item--drop > .siteNav-link::after {
+.siteNav-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 14px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.siteNav-toggle::after {
   content: '';
   position: absolute;
   right: 0;
@@ -86,6 +128,11 @@ const reopen = (label: string) => {
   border-style: solid;
   border-width: 4px 3px 0;
   border-color: #000 transparent transparent;
+  transition: transform 0.2s linear;
+}
+
+.siteNav-item--open .siteNav-toggle::after {
+  transform: rotate(180deg);
 }
 
 .siteNav-item:hover > .siteNav-link,
@@ -93,8 +140,8 @@ const reopen = (label: string) => {
   color: var(--primary-color);
 }
 
-.siteNav-item:hover > .siteNav-link::after,
-.siteNav-item:focus-within > .siteNav-link::after {
+.siteNav-item:hover > .siteNav-toggle::after,
+.siteNav-item:focus-within > .siteNav-toggle::after {
   border-top-color: var(--primary-color);
 }
 
@@ -117,13 +164,12 @@ const reopen = (label: string) => {
 }
 
 .siteNav-item:hover > .siteNav-drop,
-.siteNav-item:focus-within > .siteNav-drop {
+.siteNav-item--open > .siteNav-drop {
   opacity: 1;
   visibility: visible;
   transition: opacity 0.2s linear;
 }
 
-/* after a click on one of its links, see closedItem */
 .siteNav-item--closed > .siteNav-drop,
 .siteNav-item--closed:hover > .siteNav-drop,
 .siteNav-item--closed:focus-within > .siteNav-drop {
@@ -132,7 +178,6 @@ const reopen = (label: string) => {
   transition: none;
 }
 
-/* the arrow pointing at the menu item */
 .siteNav-drop::before {
   content: '';
   position: absolute;
@@ -148,7 +193,6 @@ const reopen = (label: string) => {
   transform: rotate(-135deg);
 }
 
-/* keeps the hover while the pointer crosses the gap above the list */
 .siteNav-drop::after {
   content: '';
   position: absolute;
@@ -179,3 +223,16 @@ const reopen = (label: string) => {
   color: var(--primary-color);
 }
 </style>
+
+<i18n>
+{
+  "ru": {
+    "menu": "Основное меню",
+    "submenu": "Раздел «{label}»"
+  },
+  "en": {
+    "menu": "Main menu",
+    "submenu": "{label} section"
+  }
+}
+</i18n>

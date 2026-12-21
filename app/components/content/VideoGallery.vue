@@ -32,8 +32,7 @@ const getUrl = (url: string, time: string) => {
       />
       <ul v-if="view === 'list' && video[3] && Array.isArray(video[3]) && video[3].length" class="videoGallery-navigation">
         <li v-for="item in video[3]" class="videoGallery-navItem" :key="item.time + item.title">
-          <a :href="getUrl(video[0], item.time)" class="videoGallery-navItemLink" target="_blank"></a>
-          {{item.time}} {{item.title}}
+          <a :href="getUrl(video[0], item.time)" class="videoGallery-navItemLink" target="_blank">{{ item.time }} {{ item.title }}</a>
         </li>
       </ul>
     </div>
@@ -112,11 +111,14 @@ const getUrl = (url: string, time: string) => {
 }
 
 .videoGallery-navItemLink {
-  width: 100%;
-  height: 100%;
-  left: 0;
-  top: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.videoGallery-navItemLink::after {
+  content: '';
   position: absolute;
+  inset: 0;
 }
 
 .videoGallery-tile .videoGallery-card {

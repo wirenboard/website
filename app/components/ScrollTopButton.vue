@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import ScrollTopArrow from '~/assets/icons/scroll-top-arrow.svg';
 
+const { t } = useI18n();
 const isVisible = ref(false);
 
 const handleScroll = () => {
@@ -17,8 +18,8 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <button v-show="isVisible" class="scrollTopButton" @click="scrollToElementBySelector('body')">
-    <ScrollTopArrow />
+  <button v-show="isVisible" type="button" class="scrollTopButton" :aria-label="t('toTop')" @click="scrollToElementBySelector('body')">
+    <ScrollTopArrow aria-hidden="true" />
   </button>
 </template>
 
@@ -52,3 +53,10 @@ onUnmounted(() => {
   background: rgb(0,183,243);
 }
 </style>
+
+<i18n>
+{
+  "ru": { "toTop": "Наверх" },
+  "en": { "toTop": "Back to top" }
+}
+</i18n>

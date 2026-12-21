@@ -37,22 +37,26 @@ const { t } = useI18n();
 .siteLayout-skip {
   position: fixed;
   top: 8px;
-  left: 8px;
+  left: 50%;
   z-index: 300;
   padding: 8px 16px;
   border-radius: 4px;
-  background: #fff;
-  box-shadow: 0 0 8px #ccc;
+  /* a darker shade of --primary-color: white text on the brand green is not readable enough */
+  background: #448500;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
   font-size: 16px;
   font-weight: 700;
   line-height: 24px;
-  color: var(--site-text-color);
+  color: #fff;
   text-decoration: none;
-  transform: translateY(-200%);
+  white-space: nowrap;
+  transform: translate(-50%, -200%);
 }
 
 .siteLayout-skip:focus {
-  transform: none;
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+  transform: translateX(-50%);
 }
 </style>
 

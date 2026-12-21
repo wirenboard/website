@@ -4,7 +4,7 @@ defineProps<{ title: string; }>();
 
 <template>
   <section class="productSection">
-    <h3 class="productSection-title">{{ title }}</h3>
+    <h3 v-if="title" class="productSection-title">{{ title }}</h3>
     <slot name="default" />
     <div class="productSection-clear" />
   </section>

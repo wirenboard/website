@@ -7,7 +7,7 @@ import PeertubeIcon from '~/assets/icons/peertube.svg';
 import TelegramIcon from '~/assets/icons/telegram.svg';
 import VisaIcon from '~/assets/icons/visa.svg';
 
-const { locale } = useI18n();
+const { t, locale } = useI18n();
 const { resolve } = useSiteLink();
 
 const columns = computed(() => siteNavigation(locale.value, 'footer'));
@@ -42,7 +42,7 @@ const year = new Date().getFullYear();
           </ul>
         </div>
 
-        <nav class="siteFooter-nav">
+        <nav class="siteFooter-nav" :aria-label="t('footerMenu')">
           <div v-for="column in columns" :key="column.label" class="siteFooter-column">
             <NuxtLink :to="resolve(column.to)" class="siteFooter-title">{{ column.label }}</NuxtLink>
             <ul v-if="column.children?.length" class="siteFooter-links">
@@ -219,3 +219,10 @@ const year = new Date().getFullYear();
   }
 }
 </style>
+
+<i18n>
+{
+  "ru": { "footerMenu": "Меню в подвале" },
+  "en": { "footerMenu": "Footer menu" }
+}
+</i18n>

@@ -13,7 +13,7 @@ const maxColumns = Math.min(props.data.length, 4);
         :src="getImageUrl(src)"
         class="linkGallery-photo"
         loading="lazy"
-        :alt="caption"
+        alt=""
       />
       <div>
         <div class="linkGallery-title">{{ caption }}</div>

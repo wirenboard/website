@@ -12,6 +12,7 @@ const props = withDefaults(defineProps<{
   height: '450px',
 });
 
+const { t } = useI18n();
 const mapContainer = ref<HTMLElement>();
 
 function initMap() {
@@ -24,6 +25,10 @@ function initMap() {
     });
 
     map.geoObjects.add(new ymaps.Placemark([props.lat, props.lon]));
+
+    mapContainer.value?.querySelectorAll('iframe:not([title])').forEach((frame) => {
+      frame.title = t('map');
+    });
 
     if (props.routeSegments && props.routeSegments.length) {
       for (const segment of props.routeSegments) {
@@ -55,7 +60,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div ref="mapContainer" class="yandex-map" :style="{ height }" />
+  <div ref="mapContainer" class="yandex-map" role="region" :aria-label="t('map')" :style="{ height }" />
 </template>
 
 <style>
@@ -66,3 +71,10 @@ onMounted(() => {
   background-color: var(--gray-color, #e2e2e2);
 }
 </style>
+
+<i18n>
+{
+  "ru": { "map": "Карта" },
+  "en": { "map": "Map" }
+}
+</i18n>

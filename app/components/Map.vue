@@ -57,6 +57,7 @@ const onMapMove = (ev: any) => {
         <template v-if="Array.isArray(item.coordinates[0])" v-for="(markerCoordinates, key) in item.coordinates" :key="key">
           <LMarker
             :lat-lng="markerCoordinates"
+            :options="{ title: item.title }"
           >
             <LIcon
               :icon-size="[34, 34]"
@@ -67,16 +68,17 @@ const onMapMove = (ev: any) => {
               />
             </LIcon>
             <LPopup>
-              <NuxtImg :src="item.logo" class="partner-logo" />
-              <strong class="map-detailsLink" @click="scrollToElementBySelector(`#${slug(item.title as string)}`)">
+              <NuxtImg :src="item.logo" alt="" class="partner-logo" />
+              <button type="button" class="map-detailsLink" @click="scrollToElementBySelector(`#${slug(item.title as string)}`)">
                 {{ item.title }}
-              </strong>
+              </button>
             </LPopup>
           </LMarker>
         </template>
         <template v-else>
           <LMarker
             :lat-lng="item.coordinates"
+            :options="{ title: item.title }"
           >
             <LIcon
               :icon-size="[34, 34]"
@@ -87,10 +89,10 @@ const onMapMove = (ev: any) => {
               />
             </LIcon>
             <LPopup>
-              <NuxtImg :src="item.logo" class="partner-logo" />
-              <strong class="map-detailsLink" @click="scrollToElementBySelector(`#${slug(item.title as string)}`)">
+              <NuxtImg :src="item.logo" alt="" class="partner-logo" />
+              <button type="button" class="map-detailsLink" @click="scrollToElementBySelector(`#${slug(item.title as string)}`)">
                 {{ item.title }}
-              </strong>
+              </button>
             </LPopup>
           </LMarker>
         </template>
@@ -114,7 +116,14 @@ const onMapMove = (ev: any) => {
 }
 
 .map-detailsLink {
+  display: block;
   margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
   color: var(--link-color);
   cursor: pointer;
 }

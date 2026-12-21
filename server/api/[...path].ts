@@ -76,6 +76,10 @@ const withContent = async (event: H3Event, locale: SiteLocale, path: string, dat
     return { ...repeated, basket: await withBasketCovers(event, locale, repeated.basket) };
   }
   if (/^orders\/[\w-]+$/.test(path)) return withOrderCovers(event, locale, data as UserOrderInfo);
+  if (/^news\/\d+$/.test(path)) {
+    const news = data as { content?: string };
+    return typeof news.content === 'string' ? { ...news, content: accessibleHtml(news.content, locale) } : news;
+  }
   return data;
 };
 

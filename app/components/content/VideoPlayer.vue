@@ -41,6 +41,8 @@ const src = computed(() => {
   return source.href
 });
 
+const { t } = useI18n();
+
 const width = Number.isInteger(props.width) ? `${(props.width || 500)}px` : props.width;
 </script>
 
@@ -66,6 +68,8 @@ const width = Number.isInteger(props.width) ? `${(props.width || 500)}px` : prop
       loading="lazy"
       :alt="title ?? ''"
     />
+    <span v-if="!title" class="sr-only">{{ t('watch') }}</span>
+    <span class="sr-only">{{ t('newTab') }}</span>
   </a>
 
   <iframe
@@ -76,7 +80,7 @@ const width = Number.isInteger(props.width) ? `${(props.width || 500)}px` : prop
     :height="height || 280"
     :style="`${width ? `max-width: ${width}` : ''}`"
     :src="src"
-    :title="title || 'YouTube'"
+    :title="title || t('video')"
     loading="lazy"
     frameborder="0"
     allowfullscreen
@@ -135,3 +139,18 @@ const width = Number.isInteger(props.width) ? `${(props.width || 500)}px` : prop
   opacity: 0.9;
 }
 </style>
+
+<i18n>
+{
+  "ru": {
+    "watch": "Смотреть видео",
+    "video": "Видео",
+    "newTab": "(откроется в новой вкладке)"
+  },
+  "en": {
+    "watch": "Watch the video",
+    "video": "Video",
+    "newTab": "(opens in a new tab)"
+  }
+}
+</i18n>

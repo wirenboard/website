@@ -175,12 +175,6 @@ author: Роман Матвеев
 
 Для управления воротами можно использовать голосовые помощники. Wiren Board может работать с Алисой в составе приложения «Умный дом» от Яндекса, «Салют! Умный дом» от Сбер, Siri и др. Настройка подключения Wiren Board к голосовым помощникам подробно описана в документации.
 
-##
-
-##
-
-##
-
 ::related-materials{kind="article"}
 - [Программное обеспечение контроллеров Wiren Board](https://wirenboard.com/ru/programmirovanie-kontrollerov)
 - [Подключение MQTT-Dash к контроллеру Wiren Board](https://wirenboard.com/wiki/MQTT_Dash)

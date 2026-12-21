@@ -42,10 +42,10 @@ const getInstagramHandle = (url: string) => {
 <template>
   <article class="partner">
     <div class="partner-info">
-      <NuxtImg :src="logo" :alt="title" class="partner-logo" />
-      <h3 class="partner-title" :id="slug(title)">
+      <NuxtImg :src="logo" alt="" class="partner-logo" />
+      <h2 class="partner-title" :id="slug(title)">
         {{ title }}
-      </h3>
+      </h2>
       <ul v-if="website || email || phone" class="partner-contacts">
         <li v-if="website">
           <a v-if="isInstagramLink(website)" :href="normalizeUrl(website)" target="_blank" rel="noopener noreferrer" class="partner-contact">
@@ -123,6 +123,7 @@ const getInstagramHandle = (url: string) => {
 .partner-title {
   margin: 0;
   font-size: 18px;
+  line-height: 1.3;
   scroll-margin-top: calc(var(--app-bar-height) + 64px);
 }
 
