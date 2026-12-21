@@ -479,9 +479,9 @@ const getPriceWithCurrencyIcon = (price: number) => {
     "dependsOnOptions": "в зависимости от опций",
     "inStock": "На складе {n} шт.",
     "scheduled": "ещё {n} шт. ожидается:",
-    "invFinalAssembly": "{n} шт. через 2-3 дня",
+    "invFinalAssembly": "{n} шт. в течение недели",
     "invReadyToAssembly": "{n} шт. через 1-2 недели",
-    "invScheduled": "{n} шт. через 2-3 месяца",
+    "invScheduled": "{n} шт. через 1-2 месяца",
     "otherVideos": "Все ролики про оборудование можно",
     "videosLink": "посмотреть здесь"
   },
@@ -507,9 +507,9 @@ const getPriceWithCurrencyIcon = (price: number) => {
     "dependsOnOptions": "depending on options",
     "inStock": "In stock {n} pcs",
     "scheduled": "{n} more on order:",
-    "invFinalAssembly": "{n} more in a few days",
+    "invFinalAssembly": "{n} more within a week",
     "invReadyToAssembly": "{n} more in 1-2 weeks",
-    "invScheduled": "{n} more in 2-3 months",
+    "invScheduled": "{n} more in 1-2 months",
     "otherVideos": "Other hardware videos",
     "videosLink": "here"
   }
