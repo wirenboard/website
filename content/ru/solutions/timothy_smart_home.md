@@ -19,7 +19,7 @@ category: apartments_automation
 | [Wiren Board 8](https://wirenboard.com/ru/catalog/kontrollery/) | Контроллер |
 | [WBIO-DI-WD-14](https://wirenboard.com/ru/product/WBIO-DI-WD-14/) | Подключение дискретных сигналов |
 | [WB-MDM3](https://wirenboard.com/ru/product/WB-MDM3/) | Диммирование светильников |
-| [WB-MRM2-mini](https://wirenboard.com/ru/product/WB-MRM2-mini-v3/) | Управление недиммируемыми группами освещения |
+| [WB-MRM2-mini](https://wirenboard.com/ru/product/WB-MRM2-mini/) | Управление недиммируемыми группами освещения |
 | [WB-MSW v.4](https://wirenboard.com/ru/product/wb-msw-v4/) | Комбинированный датчик с сенсорами движения, температуры, влажности, CO₂ |
 
 > «В моём случае Wiren Board — это не просто контроллер, а конструктор для взрослых. Можно прикрутить герконы за 100 рублей, можно завести бризер через Modbus, можно написать правила самому. Главное, что всё это реально работает в одной системе.»
