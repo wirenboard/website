@@ -300,7 +300,7 @@ const { submitPending, orderError, orderErrorKind, orderErrorMessage, fieldError
     "emptyCart": "Ваша корзина пуста",
     "checkout": "Оформить заказ",
     "error": "При создании заказа возникла ошибка. Попробуйте позднее или свяжитесь с {office}.",
-    "paymentError": "Возникла проблема с выбранным способом оплаты. Попробуйте другой способ, повторите попытку позже или свяжитесь с нашим {office}.",
+    "paymentError": "Выбранный способ оплаты сейчас недоступен. Выберите другой способ оплаты, повторите попытку позже или свяжитесь с нашим {office}.",
     "office": "офисом",
     "accept": "Я принимаю {terms}",
     "terms": "условия покупки"
@@ -310,7 +310,7 @@ const { submitPending, orderError, orderErrorKind, orderErrorMessage, fieldError
     "emptyCart": "Your cart is empty",
     "checkout": "Checkout",
     "error": "An error occurred while creating the order. Please try again later or contact our {office}.",
-    "paymentError": "There was an issue with your selected payment method. Please try another payment method, try again later, or contact our {office}.",
+    "paymentError": "The selected payment method is currently unavailable. Please choose another payment method, try again later, or contact our {office}.",
     "office": "office",
     "accept": "I accept the {terms}",
     "terms": "purchase terms"
