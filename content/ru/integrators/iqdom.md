@@ -2,7 +2,7 @@
 district: [spb, southern]
 tags: [smart_home]
 coordinates: [59.8616, 30.1890]
-title: iQДом
+title: Ай Кью Дом
 logo: iqdom/iqdom.webp
 phone: 79219158500
 website: https://www.iqdom.pro
