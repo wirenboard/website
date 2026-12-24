@@ -19,7 +19,7 @@ title: Booklets and leaflets
 
 <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; flex: 1; min-width: 200px;">
 
-<h3><a href="booklets/WB-Booklet_EN_2026-12_web.pdf" target="_blank">Wiren Board Booklet in English (December 2026)</a></h3>
+<h3><a href="/en/pages/booklets/WB-Booklet_EN_2026-12_web.pdf" target="_blank">Wiren Board Booklet in English (December 2026)</a></h3>
 
 The latest booklet on all our products with up-to-date prices and installation examples in English.
 
@@ -43,7 +43,7 @@ The latest booklet on all our products with up-to-date prices and installation e
 
 <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; flex: 1; min-width: 200px;">
 
-<h3><a href="booklets/WB-Booklet_IT_2026-12_web.pdf" target="_blank">Opuscolo Wiren Board in italiano (dicembre 2026)</a></h3>
+<h3><a href="/en/pages/booklets/WB-Booklet_IT_2026-12_web.pdf" target="_blank">Opuscolo Wiren Board in italiano (dicembre 2026)</a></h3>
 
 L’opuscolo più recente su tutti i nostri prodotti con prezzi aggiornati ed esempi di installazioni in italiano.
 
@@ -67,7 +67,7 @@ L’opuscolo più recente su tutti i nostri prodotti con prezzi aggiornati ed es
 
 <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; flex: 1; min-width: 200px;">
 
-<h3><a href="booklets/WB-Booklet_FR_2026-12_web.pdf" target="_blank">Brochure Wiren Board en français (décembre 2026)</a></h3>
+<h3><a href="/en/pages/booklets/WB-Booklet_FR_2026-12_web.pdf" target="_blank">Brochure Wiren Board en français (décembre 2026)</a></h3>
 
 La brochure la plus récente sur tous nos produits avec des prix à jour et des exemples d’installations en français.
 
@@ -91,7 +91,7 @@ La brochure la plus récente sur tous nos produits avec des prix à jour et des 
 
 <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; flex: 1; min-width: 200px;">
 
-<h3><a href="booklets/WB-Booklet_DE_2026-12_web.pdf" target="_blank">Wiren-Board-Broschüre auf Deutsch (Dezember 2026)</a></h3>
+<h3><a href="/en/pages/booklets/WB-Booklet_DE_2026-12_web.pdf" target="_blank">Wiren-Board-Broschüre auf Deutsch (Dezember 2026)</a></h3>
 
 Die neueste Broschüre zu allen unseren Produkten mit aktuellen Preisen und Installationsbeispielen auf Deutsch.
 
@@ -115,7 +115,7 @@ Die neueste Broschüre zu allen unseren Produkten mit aktuellen Preisen und Inst
 
 <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; flex: 1; min-width: 200px;">
 
-<h3><a href="booklets/WB-Booklet_ES_2026-12_web.pdf" target="_blank">Folleto de Wiren Board en español (diciembre de 2026)</a></h3>
+<h3><a href="/en/pages/booklets/WB-Booklet_ES_2026-12_web.pdf" target="_blank">Folleto de Wiren Board en español (diciembre de 2026)</a></h3>
 
 El folleto más reciente sobre todos nuestros productos con precios actualizados y ejemplos de instalaciones en español.
 
