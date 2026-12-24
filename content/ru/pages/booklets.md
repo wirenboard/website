@@ -19,7 +19,8 @@ title: Печатные каталоги
 
 <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; flex: 1; min-width: 360px;">
 
-### [Буклет Wiren Board на русском языке (декабрь, 2026)](booklets/WB-Booklet_RU_2026-12_web.pdf)
+<h3><a href="booklets/WB-Booklet_RU_2026-12_web.pdf" target="_blank">Буклет Wiren Board на русском языке (декабрь, 2026)</a></h3>
+
 Самый свежий буклет обо всей нашей продукции с актуальными ценами и примерами инсталляций на русском языке.
 
 <a href="booklets/WB-Booklet_RU_2026-12_web.pdf" target="_blank">Скачать PDF</a>
@@ -42,7 +43,8 @@ title: Печатные каталоги
 
 <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; flex: 1; min-width: 360px;">
 
-### [Буклет Wiren Board на русском языке, цены в тенге (декабрь, 2026)](booklets/WB-Booklet_KZ_2026-12_web.pdf)
+<h3><a href="booklets/WB-Booklet_KZ_2026-12_web.pdf" target="_blank">Буклет Wiren Board на русском языке, цены в тенге (декабрь, 2026)</a></h3>
+
 Буклет обо всей нашей продукции с актуальными ценами в тенге и примерами инсталляций на русском языке.
 
 <a href="booklets/WB-Booklet_KZ_2026-12_web.pdf" target="_blank">Скачать PDF</a>
