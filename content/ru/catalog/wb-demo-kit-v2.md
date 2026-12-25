@@ -12,7 +12,7 @@ documentation: "https://wirenboard.com/wiki/Wb-demo-kit_v.2"
 ::product
 #description
 
-**Модель снята с производства. Рекомендуемая замена — [WB-demo-kit v.3](https://wirenboard.com/ru/product/WB-demo-kit/)**Демо-чемодан — это собранный и запрограммированный набор оборудования. Используется для демонстрации конечному заказчику или для быстрого самостоятельного освоения устройств Wiren Board.
+**Модель снята с производства. Рекомендуемая замена — [WB-demo-kit v.3](/ru/contents/product/WB-demo-kit)**Демо-чемодан — это собранный и запрограммированный набор оборудования. Используется для демонстрации конечному заказчику или для быстрого самостоятельного освоения устройств Wiren Board.
 
 С помощью него можно демонстрировать:
 
@@ -41,18 +41,18 @@ documentation: "https://wirenboard.com/wiki/Wb-demo-kit_v.2"
 #info
 
 ::product-section{title="УСТРОЙСТВА WIREN BOARD"}
-- [Контроллер Wiren Board 6](https://wirenboard.com/ru/product/wiren-board-6/) (2G модем; Wi-Fi+Bluetooth и антенна; -40..+75 °С)
-- [Модуль резервного питания для Wiren Board 6 WBMZ3-BATTERY](https://wirenboard.com/ru/product/wbmz3-battery/)
-- [Модуль ввода-вывода WBIO-DO-R10A-8](https://wirenboard.com/ru/product/WBIO-DO-R10A-8/)
-- [Модуль для учета водопотребления и контроля протечек WB-MWAC](https://wirenboard.com/ru/product/WB-MWAC/)
-- [Диммер светодиодных лент на DIN-рейку WB-MRGBW-D](https://wirenboard.com/ru/product/WB-MRGBW-D/)
-- [Многоканальный измеритель WB-MAP12H](https://wirenboard.com/ru/product/WB-MAP12H/)
-- [Модуль реле 3-канальный WB-MR3](https://wirenboard.com/ru/product/WB-MR3/)
-- [Датчик температуры 1-wire DS18B20](https://wirenboard.com/ru/product/1wire-DS18B20/)
-- [Преобразователь сигнала M1W2](https://wirenboard.com/ru/product/WB-M1W2/)
-- [Настенный комбинированный датчик WB-MSW v.3](https://wirenboard.com/ru/product/wb-msw-v3/) (датчик температуры, влажности, освещенности, движения, уровня шума, концентрации CO2 и летучих органических соединений, ИК-передатчик и приемник)
-- [Устройство ИК-управления WB-MIR](https://wirenboard.com/ru/product/WB-MIR/)
-- [Комбинированный датчик WB-MS](https://wirenboard.com/ru/product/WB-MS/)
+- [Контроллер Wiren Board 6](/ru/contents/product/wiren-board-6) (2G модем; Wi-Fi+Bluetooth и антенна; -40..+75 °С)
+- [Модуль резервного питания для Wiren Board 6 WBMZ3-BATTERY](/ru/contents/product/wbmz3-battery)
+- [Модуль ввода-вывода WBIO-DO-R10A-8](/ru/contents/product/WBIO-DO-R10A-8)
+- [Модуль для учета водопотребления и контроля протечек WB-MWAC](/ru/contents/product/WB-MWAC)
+- [Диммер светодиодных лент на DIN-рейку WB-MRGBW-D](/ru/contents/product/WB-MRGBW-D)
+- [Многоканальный измеритель WB-MAP12H](/ru/contents/product/WB-MAP12H)
+- [Модуль реле 3-канальный WB-MR3](/ru/contents/product/WB-MR3)
+- [Датчик температуры 1-wire DS18B20](/ru/contents/product/1wire-DS18B20)
+- [Преобразователь сигнала M1W2](/ru/contents/product/WB-M1W2)
+- [Настенный комбинированный датчик WB-MSW v.3](/ru/contents/product/wb-msw-v3) (датчик температуры, влажности, освещенности, движения, уровня шума, концентрации CO2 и летучих органических соединений, ИК-передатчик и приемник)
+- [Устройство ИК-управления WB-MIR](/ru/contents/product/WB-MIR)
+- [Комбинированный датчик WB-MS](/ru/contents/product/WB-MS)
 ::
 
 ::product-section{title="СТОРОННЕЕ ОБОРУДОВАНИЕ"}

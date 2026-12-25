@@ -16,7 +16,7 @@ keywords: "ParLan Patch Г/UTP Cat5e PVC 2х2х0,35 sq.mm"
 ::product
 #description
 
-Model discontinued. Recommended replacement: [WB-CABLE v.1 2x2x0.35 mm²](https://wirenboard.com/product/wb-cable_v1/)
+Model discontinued. Recommended replacement: [WB-CABLE v.1 2x2x0.35 mm²](/en/contents/product/wb-cable_v1)
 
 This is a flexible (stranded) twisted-pair cable. It has 2 pairs of conductors with a diameter of 0.78 mm (cross-section 0.35 mm2, 22 AWG), Category 5e.
 

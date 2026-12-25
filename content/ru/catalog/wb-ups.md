@@ -16,7 +16,7 @@ documentation: "https://wirenboard.com/wiki/index.php/WB-UPS"
 ::product
 #description
 
-**Модель снята с производства. Рекомендуемая замена: [WB-UPS v.3](https://wirenboard.com/ru/contents/product/wb-ups-v3).**
+**Модель снята с производства. Рекомендуемая замена: [WB-UPS v.3](/ru/contents/product/wb-ups-v3).**
 
 
 #info

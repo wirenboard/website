@@ -18,7 +18,7 @@ keywords: "RS-485, Modbus RTU"
 
 New
 
-[WB-MR6C v.2](https://wirenboard.com/en/product/WB-MR6C_v2/)with more powerful relays is available for ordering.
+[WB-MR6C v.2](/en/contents/product/WB-MR6C_v2)with more powerful relays is available for ordering.
 
 Designed for direct control of low-power loads (rated current 7 A) and contactors
 

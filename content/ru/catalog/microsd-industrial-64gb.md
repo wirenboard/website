@@ -14,7 +14,7 @@ keywords: "Промышленная карта памяти Transcend 64GB"
 ::product
 #description
 
-**Снято с продажи. Рекомендуемая замена - [TS64GUSD460T](https://wirenboard.com/ru/product/TS64GUSD460T/).**
+**Снято с продажи. Рекомендуемая замена - [TS64GUSD460T](/ru/contents/product/TS64GUSD460T).**
 
 Индустриальная карта памяти Transcend Micro-SD 64 Гбайт — это расширенный температурный диапазон, хорошая скорость работы и высокая надёжность.
 

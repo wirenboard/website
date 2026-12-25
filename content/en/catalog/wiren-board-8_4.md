@@ -19,7 +19,7 @@ keywords: "controller for automation, wiren board, dispatching, PLC on Linux, PL
 ::product
 #description
 
-**The remaining stock of the old revision is being sold.** In new projects, please use the [revision 8.5](/en/product/wiren-board-8_5/).
+**The remaining stock of the old revision is being sold.** In new projects, please use the [revision 8.5](/en/contents/product/wiren-board-8).
 
 Wiren Board 8 is a PLC powered by free software.
 

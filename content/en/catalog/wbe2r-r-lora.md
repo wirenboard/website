@@ -29,7 +29,7 @@ Not suitable for devices with LoRaWan.
 ::
 
 ::product-section{title="Connected Devices"}
-- [WB-MSW-LORA v.4 universal sensor](https://wirenboard.com/product/wb-msw-lora-v4/)
+- [WB-MSW-LORA v.4 universal sensor](/en/contents/product/wb-msw4-lora)
 ::
 
 ::product-section{title="Compatibility"}

@@ -45,7 +45,7 @@ There are many leak protection systems on the market; here is how ours differs:
 - Support for Larnitech floor-mounted sensors.
 - Fast and simple integration into automation and monitoring systems.
 
-Supports [Fast Modbus](https://wirenboard.com/wiki/Fast_Modbus/en) ⚡, which allows events to be delivered instantly from the module to the [WBPRO-PLC8-4G-64G](https://wirenboard.com/en/contents/product/wbpro-plc8-4g-64g) controller.
+Supports [Fast Modbus](https://wirenboard.com/wiki/Fast_Modbus/en) ⚡, which allows events to be delivered instantly from the module to the [WBPRO-PLC8-4G-64G](/en/contents/product/wbpro-plc8-4g-64g) controller.
 ::
 
 ::product-section{title="Hardware"}
@@ -87,7 +87,7 @@ For the user, the additional features are enabled transparently: if the device s
 :include{path="/catalog/includes/quality_control"}
 
 ::product-section{title="Mode settings"}
-When used with the [WBPRO-PLC8-4G-64G](https://wirenboard.com/en/contents/product/wbpro-plc8-4g-64g) controller, you can use the mouse in the web interface to:
+When used with the [WBPRO-PLC8-4G-64G](/en/contents/product/wbpro-plc8-4g-64g) controller, you can use the mouse in the web interface to:
 
 - switch input operating modes: leak sensor or button;
 - configure the response of outputs and the alarm signal to input triggering;
@@ -99,7 +99,7 @@ When used with other equipment, the module can be configured over the RS-485 bus
 ::
 
 ::product-section{title="Status reading and control"}
-If the [WBPRO-PLC8-4G-64G](https://wirenboard.com/en/contents/product/wbpro-plc8-4g-64g) controller is used, the counter values, as well as the state of the outputs and the alarm signal, are available in the controller's web interface and can be used in automation scenarios or transferred to a higher-level system. The device card displays only the channels enabled in the polling settings.
+If the [WBPRO-PLC8-4G-64G](/en/contents/product/wbpro-plc8-4g-64g) controller is used, the counter values, as well as the state of the outputs and the alarm signal, are available in the controller's web interface and can be used in automation scenarios or transferred to a higher-level system. The device card displays only the channels enabled in the polling settings.
 
 The module also provides all data via Modbus RTU (RS-485), which can be read by any equipment or software that supports this protocol: third-party controllers, HMI panels or SCADA.
 ::

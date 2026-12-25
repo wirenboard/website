@@ -14,7 +14,7 @@ keywords: "PLC, controller, automation, metal case, data center monitoring, Wire
 ::product
 #description
 
-**Discontinued, recommended replacement [Wiren Board 8M](https://wirenboard.com/product/wiren-board-8M/)**
+**Discontinued, recommended replacement [Wiren Board 8M](/en/contents/product/wiren-board-8M)**
 
 Wiren Board 7M is a PLC powered by free software.
 

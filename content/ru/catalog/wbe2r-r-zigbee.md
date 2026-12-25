@@ -16,9 +16,9 @@ keywords: "Zigbee, zigbe , zigbi, зигби, варенборд зигби, в�
 
 <
 
-**Модель снята с производства. Рекомендуемая замена: **[WBE2R-R-ZIGBEE v.2 + антенна](/ru/product/WBE2R-R-ZIGBEE-v2/)****
+**Модель снята с производства. Рекомендуемая замена: **[WBE2R-R-ZIGBEE v.2 + антенна](/ru/contents/product/WBE2R-R-ZIGBEE-v2)****
 
-**p>Zigbee-модуль для контроллеров Wiren Board 6/7 на чипе CC2530. Снят с производства, рекомендуемая замена - [WBE2R-R-ZIGBEE v.2](https://wirenboard.com/product/WBE2R-R-ZIGBEE-v2/). Из-за невысокой производительности подходит для небольших инсталляций на 15-20 Zigbee-устройств. Модуль устанавливается внутрь корпуса контроллера, снаружи через разъём RP-SMA female подключается [антенна](https://wirenboard.com/ru/product/wi-fi-2dbi-antenna/), которая идёт в комплекте.
+**p>Zigbee-модуль для контроллеров Wiren Board 6/7 на чипе CC2530. Снят с производства, рекомендуемая замена - [WBE2R-R-ZIGBEE v.2](/ru/contents/product/WBE2R-R-ZIGBEE-v2). Из-за невысокой производительности подходит для небольших инсталляций на 15-20 Zigbee-устройств. Модуль устанавливается внутрь корпуса контроллера, снаружи через разъём RP-SMA female подключается [антенна](/ru/contents/product/wi-fi-2dbi-antenna), которая идёт в комплекте.
 
  Работает с zigbee2mqtt, Home Assistant и другими Open Source решениями.**
 
@@ -35,7 +35,7 @@ keywords: "Zigbee, zigbe , zigbi, зигби, варенборд зигби, в�
 ::
 
 ::product-section{title="Подключаемые устройства"}
-- [Универсальный датчик WB-MSW v.3 Zigbee](https://wirenboard.com/ru/product/wb-msw-v3/)
+- [Универсальный датчик WB-MSW v.3 Zigbee](/ru/contents/product/wb-msw-v3)
 - [Полный список поддерживаемых устройств](http://www.zigbee2mqtt.io/information/supported_devices.html)
 ::
 

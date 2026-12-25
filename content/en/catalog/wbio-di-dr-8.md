@@ -14,7 +14,7 @@ keywords: "I/O module , Ethernet, dry contact inputs"
 ::product
 #description
 
-**This model is **discontinued**. [**WBIO-DI-WD-14**](https://wirenboard.com/ru/product/WBIO-DI-WD-14/) is a recommended replacement.**
+**This model is **discontinued**. [**WBIO-DI-WD-14**](/en/contents/product/WBIO-DI-WD-14) is a recommended replacement.**
 Designed for connecting pulse counters, buttons, switches and sensors with dry contact type intput.
 
 

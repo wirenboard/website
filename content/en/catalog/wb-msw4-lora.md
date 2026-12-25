@@ -15,13 +15,13 @@ documentation: "https://wirenboard.com/wiki/WB-MSW-LORA_v.4_Sensor"
 ::product
 #description
 
-**Discontinued** due to low demand. As a replacement, we suggest using the model [WB-MSW-ZIGBEE v.4](https://wirenboard.com/product/wb-msw4-zigbee/). Don’t put it into projects; leftovers are being sold out in the warehouse. The model is available for order within three months.
+**Discontinued** due to low demand. As a replacement, we suggest using the model [WB-MSW-ZIGBEE v.4](/en/contents/product/wb-msw4-zigbee). Don’t put it into projects; leftovers are being sold out in the warehouse. The model is available for order within three months.
 
 Combined digital sensor for temperature, humidity, light, motion, noise, CO2 and volatile organic compounds. Has a built-in receiver and transmitter of IR signals for controlling household appliances. Uses the LoRa wireless protocol to transmit data.
 
 It is used to measure climate parameters in difficult radio environments, for example, basements with thick walls, remote warehouses and change houses, rooms on different floors of a building.
 
-Connects to the Wiren Board controller via LoRa or RS-485. The connection method is selected by a switch on the board; in all cases, the device requires external power. When using LoRa, you need to install the [WBE2R-R-LORA](https://wirenboard.com/product/WBE2R-R-LORA/) adapter into the controller.
+Connects to the Wiren Board controller via LoRa or RS-485. The connection method is selected by a switch on the board; in all cases, the device requires external power. When using LoRa, you need to install the [WBE2R-R-LORA](/en/contents/product/WBE2R-R-LORA) adapter into the controller.
 
 
 #info

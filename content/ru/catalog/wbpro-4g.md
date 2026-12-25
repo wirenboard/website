@@ -13,7 +13,7 @@ keywords: "WBPRO-4G"
 
 4G (LTE) модем. Устанавливается в контроллер
 
-[WBPRO-PLC8-4G-64G](https://wirenboard.com/ru/product/WBPRO-PLC8-4G-64G/). В комплекте идёт угловая антенна с разъёмом SMA.
+[WBPRO-PLC8-4G-64G](/ru/contents/product/WBPRO-PLC8-4G-64G). В комплекте идёт угловая антенна с разъёмом SMA.
 
 
 #info

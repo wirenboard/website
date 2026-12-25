@@ -17,7 +17,7 @@ keywords: "Automation controller Wiren Board 6"
 ::product
 #description
 
-**Obsolete. Recommended replacement is [Wiren Board 7](https://wirenboard.com/en/product/wiren-board-7/).**
+**Obsolete. Recommended replacement is [Wiren Board 7](/en/contents/product/wiren-board-7).**
 Wiren Board is designed for home and industrial automation and monitoring. It is suitable for polling sensors and meters, for sensors and meters data acquisition, and as a transmission device, as a replacement of programmable logic controllers, in SCADA and in Smart Home systems. The number of ports and interfaces supported and the user-friendly Web interface allow you to use the Wiren Board as a Smart Home master controller working together with wireless and wired devices from other manufacturers. Protection of ports from excessive voltage surges, the enclosure compatible with a DIN rail, the watchdog timer allow you to use the Wiren Board controller in solutions where the reliability of operation is of utmost importance.
 
 

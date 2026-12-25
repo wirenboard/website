@@ -24,7 +24,7 @@ use_cases: ["liten_magnit", "techsensor_module_cafe", "rekota_hotel_vertical"]
 
 Применяется для контроля климата.
 
-Есть беспроводная версия: [WB-MSW-ZIGBEE v.4](https://wirenboard.com/ru/product/wb-msw4-zigbee/).
+Есть беспроводная версия: [WB-MSW-ZIGBEE v.4](/ru/contents/product/wb-msw4-zigbee).
 
 Является средством измерений. Номер в реестре СИ: [87443-22](https://fgis.gost.ru/fundmetrology/cm/mits/a10542eb-2d27-a60c-f98b-51bab672629a).
 

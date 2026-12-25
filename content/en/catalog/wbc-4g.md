@@ -12,7 +12,7 @@ documentation: "https://wirenboard.com/wiki/WBC-4G_v.1"
 ::product
 #description
 
-**Model discontinued. Recommended replacement: **[WBC-4G v.2](/ru/product/wbc-4g-v2/)****
+**Model discontinued. Recommended replacement: **[WBC-4G v.2](/en/contents/product/wbc-4g-v2)****
 
 **4G (LTE) modem. Installed into the Wiren Board 6.7–6.9 controller. The kit includes a right-angle antenna with an SMA connector.**
 

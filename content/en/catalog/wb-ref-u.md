@@ -16,7 +16,7 @@ documentation: "https://wirenboard.com/wiki/WB-REF-U_Carel_and_Eliwell_Modbus_Mo
 
 Network card for Carel and Eliwell refrigeration controllers that adds an RS-485 interface with Modbus RTU protocol support. The device is connected to the refrigeration controllers via a standard connector. Cable for connection included.
 
-WB-REF-U can be used to connect Carel and Eliwell controllers to [Wiren Board](/product/wiren-board-7/) controller, replacement card list:
+WB-REF-U can be used to connect Carel and Eliwell controllers to [Wiren Board](/en/contents/product/wiren-board-7) controller, replacement card list:
 
 - Carel - IROPZ48505 (IROPZ48500) and MCH2004850.
 - Eliwell - DMI1001002000, DMI1002002000, DMI1003002000, SAR0RA00X701, BA11250N3700, BA00000XD000, BA00000XD002, BA00000XD001, BA10000R3700.

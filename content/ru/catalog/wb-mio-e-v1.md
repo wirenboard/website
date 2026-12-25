@@ -14,7 +14,7 @@ documentation: "https://wirenboard.com/wiki/WB-MIO-E_v.1_Modbus_Interface_Conver
 ::product
 #description
 
-**Модель снята с производства. Рекомендуемая замена: [WB-MIO-E v.2](/ru/product/WB-MIO-E/)**
+**Модель снята с производства. Рекомендуемая замена: [WB-MIO-E v.2](/ru/contents/product/WB-MIO-E)**
 
 Предназначен для удалённого подключения устройств WBIO (модули ввода-вывода) по протоколу Modbus по шине RS-485 и/или Ethernet.
 

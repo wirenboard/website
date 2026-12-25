@@ -81,7 +81,7 @@ For the user, the additional features are enabled transparently: if the device s
   float="right"
 }
 
-When used with the [WBPRO-PLC8-4G-64G](https://wirenboard.com/en/contents/product/wbpro-plc8-4g-64g) controller, you can use the mouse in the web interface to:
+When used with the [WBPRO-PLC8-4G-64G](/en/contents/product/wbpro-plc8-4g-64g) controller, you can use the mouse in the web interface to:
 
 - select the input operating mode: 1-Wire or discrete;
 - configure input parameters: debounce time, double and long press time;

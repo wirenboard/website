@@ -22,7 +22,7 @@ keywords: "CV LED Dimmer, RGB Strip, RGB+W Strip, CCT Strip, W Strip"
 
 Four-channel LED strip dimmer with RS-485 interface and 4 discrete inputs for connecting switches. Supports all types of LED strips with voltage up to 48 V.
 
-Used to control artistic LED lighting in smart home systems for residential and commercial premises. Allows you to organize local backlight control without using a controller. To increase power, an amplifier [WB-AMPLED](https://wirenboard.com/ru/product/WB-AMPLED/) is used.
+Used to control artistic LED lighting in smart home systems for residential and commercial premises. Allows you to organize local backlight control without using a controller. To increase power, an amplifier [WB-AMPLED](/en/contents/product/WB-AMPLED) is used.
 
 
 #info

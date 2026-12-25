@@ -18,7 +18,7 @@ keywords: "Uninterruptible Power Supply Module on DIN Rail"
 ::product
 #description
 
-**The device is discontinued, [a new version](/en/product/wb-ups-v3/) is available.**
+**The device is discontinued, [a new version](/en/contents/product/wb-ups-v3) is available.**
 
 Li-polymer battery backup module. Maintains an output voltage of 12 or 24V in the absence of input power.
 

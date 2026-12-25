@@ -11,7 +11,7 @@ documentation: "https://wirenboard.com/wiki/index.php/Wiren_Board_5:_%D0%9C%D0%B
 ::product
 #description
 
-**Модель снята с производства. Рекомендуемая замена: [WBE2-I-RS232](/ru/product/WBE2-I-RS232/)**
+**Модель снята с производства. Рекомендуемая замена: [WBE2-I-RS232](/ru/contents/product/WBE2-I-RS232)**
  Добавляет один неизолированный интерфейс RS-232. Для Wiren Board 5. Устанавливается в разъем на плате контроллера.
 
 

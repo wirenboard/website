@@ -18,11 +18,11 @@ use_cases: ["liten_magnit", "techsensor_module_cafe", "smart_dcim_telecom"]
 ::product
 #description
 
-**Модель снята с производства. Рекомендуемая замена: [WB-MSW-ZIGBEE v.4](https://wirenboard.com/product/wb-msw4-zigbee/).**
+**Модель снята с производства. Рекомендуемая замена: [WB-MSW-ZIGBEE v.4](/ru/contents/product/wb-msw4-zigbee).**
 
 Применяется для измерения параметров климата в условиях сложной радиообстановки, например, подвалах с толстыми стенами, удалённых складских помещениях и бытовках, помещениях на разных этажах здания.
 
-Подключается к контроллеру Wiren Board через LoRa (нужно установить адаптер [WBE2R-R-LORA](https://wirenboard.com/product/WBE2R-R-LORA/)) или RS-485.
+Подключается к контроллеру Wiren Board через LoRa (нужно установить адаптер [WBE2R-R-LORA](/ru/contents/product/WBE2R-R-LORA)) или RS-485.
 
 
 #info

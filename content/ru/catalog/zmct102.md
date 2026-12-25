@@ -11,7 +11,7 @@ documentation: "https://wirenboard.com/wiki/ZMCT102"
 ::product
 #description
 
-**Модель снята с производства. Рекомендуемая замена: [ZMCT102w](/ru/product/ZMCT102W/)**
+**Модель снята с производства. Рекомендуемая замена: [ZMCT102w](/ru/contents/product/ZMCT102W)**
  Один неразъёмный трансформатор тока для использования с измерителями серии WB-MAP.
 
 

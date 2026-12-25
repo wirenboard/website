@@ -11,7 +11,7 @@ images: [
 ::product
 #description
 
-**Модель снята с производства. Рекомендуемая замена: [WBIO-DI-WD-14](https://wirenboard.com/ru/product/WBIO-DI-WD-14/).**
+**Модель снята с производства. Рекомендуемая замена: [WBIO-DI-WD-14](/ru/contents/product/WBIO-DI-WD-14).**
 
 Ввод дискретных сигналов, контроль целостности цепи и т.п.
 

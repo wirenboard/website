@@ -16,7 +16,7 @@ keywords: "Modbus RTU"
 ::product
 #description
 
-**This model has been discontinued. Please use [WB-MDM3](/en/product/WB-MDM3/) instead.**
+**This model has been discontinued. Please use [WB-MDM3](/en/contents/product/WB-MDM3) instead.**
 
 Designed for dimming incandescent lamps, this dimmer also supports dimming LED bulbs, LED strips’ drivers, electronic power transformers driving halogen lights, etc.
 

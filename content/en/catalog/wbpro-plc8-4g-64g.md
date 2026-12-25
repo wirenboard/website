@@ -13,7 +13,7 @@ images: [
 
 WBPRO-PLC8-4G-64G is a universal modular automation controller running free open-source software.
 
-Main differences from [WBPRO-PLC7-2G-64G](https://wirenboard.com/en/contents/product/wbpro-plc7-2g-64g): 64-bit 1.5 GHz 28 nm ARM processor, up to 4 GB of RAM, and CAN is now connected as an expansion module.
+Main differences from [WBPRO-PLC7-2G-64G](/en/contents/product/wbpro-plc7-2g-64g): 64-bit 1.5 GHz 28 nm ARM processor, up to 4 GB of RAM, and CAN is now connected as an expansion module.
 
 
 #info

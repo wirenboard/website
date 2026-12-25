@@ -15,11 +15,11 @@ keywords: "LoRa, Modbus RTU"
 ::product
 #description
 
-**Outdated model, discontinued. Recommended [WB-MSW-LORA v.4](https://wirenboard.com/product/wb-msw4-lora/).**
+**Outdated model, discontinued. Recommended [WB-MSW-LORA v.4](/en/contents/product/wb-msw4-lora).**
 
 Wireless hybrid digital sensor of temperature, humidity, illumination, noise, CO2 and VOC level. It is equipped with the IR blaster (and the receiver for learning). Designed for climate control in residential and office premises.
 
-The sensor connects to the Wiren Board controller via LoRa or RS-485. The mode is selected by a switch on the board, in all cases the device needs external power. When using LoRa, you need to put a extension module in the controller [WBE2R-R-LORA](https://wirenboard.com/product/WBE2R-R-LORA/).
+The sensor connects to the Wiren Board controller via LoRa or RS-485. The mode is selected by a switch on the board, in all cases the device needs external power. When using LoRa, you need to put a extension module in the controller [WBE2R-R-LORA](/en/contents/product/WBE2R-R-LORA).
 
 
 #info

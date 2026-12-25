@@ -16,7 +16,7 @@ keywords: "Zigbee interface, Wiren Board 6 Zigbee, zigbe , zigbi, зигби, в
 
 Adds a Zigbee interface. It is installed in the connector on the controller board. For Wiren Board 6 and 7.
 
-Wi-Fi [antenna](https://wirenboard.com/en/product/wi-fi-2dbi-antenna/) is included, connection is made through the RP-SMA female connector.
+Wi-Fi [antenna](/en/contents/product/wi-fi-2dbi-antenna) is included, connection is made through the RP-SMA female connector.
 
 Zigbee is a wireless communication standard as Wi-Fi and Bluetooth, created specifically for the Internet of things: from home automation (control of light, household appliances, audio-video equipment) to the construction of monitoring systems for large industrial facilities (temperature control and vibration of devices, collection of readings of electricity, water and gas consumption sensors, survey of fire and security sensors, etc.). Zigbee is used by all large companies in the smart home market.
 
@@ -32,7 +32,7 @@ Zigbee is a wireless communication standard as Wi-Fi and Bluetooth, created spec
 ::
 
 ::product-section{title="Supported devices"}
-- [Universal sensor WB-MSW v.3 Zigbee](https://wirenboard.com/product/wb-msw-v3/)
+- [Universal sensor WB-MSW v.3 Zigbee](/en/contents/product/wb-msw-v3)
 - [Full list of supported devices](http://www.zigbee2mqtt.io/information/supported_devices.html)
 ::
 

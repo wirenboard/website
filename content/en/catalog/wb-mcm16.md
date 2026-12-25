@@ -14,7 +14,7 @@ keywords: "pulse counter module with Modbus RTU RS-485, modbus module, modbus pu
 ::product
 #description
 
-**This model is discounted, [WB-MCM8](https://wirenboard.com/en/product/WB-MCM8/) is a recommemded replacement.**
+**This model is discounted, [WB-MCM8](/en/contents/product/WB-MCM8) is a recommemded replacement.**
 Pulse counter module for connecting water, electricity, gas, and other types of meters with pulsed outputs of dry contact or open collector type
 
 

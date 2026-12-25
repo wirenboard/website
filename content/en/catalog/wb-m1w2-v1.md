@@ -14,13 +14,13 @@ documentation: "https://wirenboard.com/wiki/WB-M1W2_1-Wire_to_Modbus_Temperature
 ::product
 #description
 
-**The module has been discontinued. Recommended replacement**[**WB-M1W2 v.3**](https://wirenboard.com/product/WB-M1W2-v3/)
+**The module has been discontinued. Recommended replacement**[**WB-M1W2 v.3**](/en/contents/product/wb-m1w2)
 
 Compact adapter with RS-485 interface and universal inputs for connecting 1-Wire sensors and discrete signals.
 
 Used to poll 1-Wire sensors in conditions of strong interference and at a great distance from the controller. Polling buttons, reed switches, energy meters with pulse output.
 
-There is a more compact version [WB-M1W2 v.3](https://wirenboard.com/product/WB-M1W2-v3/)
+There is a more compact version [WB-M1W2 v.3](/en/contents/product/wb-m1w2)
 
 
 #info

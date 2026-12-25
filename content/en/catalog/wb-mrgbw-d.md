@@ -21,11 +21,11 @@ keywords: "RS-485, Modbus RTU"
 ::product
 #description
 
-**The model is out of production. Recommended Replacement: Dimmer [WB-LED](https://wirenboard.com/en/product/WB-LED/).**4-channel dimmer to control LED strips: colored (RGB, RGB+W), yellow-white (CCT) or white (W). Types of connected strips, PWM frequency and the function of inputs can be changed in device settings.
+**The model is out of production. Recommended Replacement: Dimmer [WB-LED](/en/contents/product/WB-LED).**4-channel dimmer to control LED strips: colored (RGB, RGB+W), yellow-white (CCT) or white (W). Types of connected strips, PWM frequency and the function of inputs can be changed in device settings.
 
 The dimmer can be configured in web interface of a Wiren Board controller, by third-party controllers or by PC with RS-485 adapter.
 
-The dimmer can work stand-alone or paired with a controller. If you need more power, you can combine dimmer channels or use [WB-AMPLED](/product/WB-AMPLED/) amplifier.
+The dimmer can work stand-alone or paired with a controller. If you need more power, you can combine dimmer channels or use [WB-AMPLED](/en/contents/product/WB-AMPLED) amplifier.
 
 
 #info

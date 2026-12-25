@@ -14,7 +14,7 @@ keywords: "Модуль резервного питания для Wiren Board 6
 ::product
 #description
 
-**Модель снята с производства. Рекомендуемая замена: [WBMZ6-BATTERY](/ru/product/WBMZ6-BATTERY/)**
+**Модель снята с производства. Рекомендуемая замена: [WBMZ6-BATTERY](/ru/contents/product/WBMZ6-BATTERY)**
 
 Модуль питает сам контроллер, модули расширения и ввода-вывода, и подключенные через клеммы 5Vout, Vout и USB внешние устройства.
 

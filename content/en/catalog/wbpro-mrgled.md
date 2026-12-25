@@ -15,7 +15,7 @@ keywords: "RS-485, Modbus RTU 4-channel dimmer WBPRO-LEDDIM"
 
 The dimmer can be configured in web interface of a Wiren Board controller, by third-party controllers or by PC with RS-485 adapter.
 
-The dimmer can work stand-alone or paired with a controller. If you need more power, you can combine dimmer channels or use [WBPRO-AMP](/product/WBPRO-AMP/) amplifier.
+The dimmer can work stand-alone or paired with a controller. If you need more power, you can combine dimmer channels or use [WBPRO-AMP](/en/contents/product/WBPRO-AMP) amplifier.
 
 
 #info

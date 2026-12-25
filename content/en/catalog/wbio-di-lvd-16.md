@@ -11,7 +11,7 @@ images: [
 ::product
 #description
 
-**This model is **discontinued**. [**WBIO-DI-WD-14**](https://wirenboard.com/ru/product/WBIO-DI-WD-14/) is a recommended replacement.**
+**This model is **discontinued**. [**WBIO-DI-WD-14**](/en/contents/product/WBIO-DI-WD-14) is a recommended replacement.**
 Input of discrete signals, circuit integrity monitoring, etc.
 
 

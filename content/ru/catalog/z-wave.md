@@ -11,7 +11,7 @@ keywords: "z-wave, zigbee, домашняя автоматизация, умын
 ::product
 #description
 
-**Модель снята с производства. Рекомендуемая замена: [WBE2R-R-ZWAVE-ZWAY](/ru/product/WBE2R-R-ZWAVE-ZWAY/)**
+**Модель снята с производства. Рекомендуемая замена: [WBE2R-R-ZWAVE-ZWAY](/ru/contents/product/WBE2R-R-ZWAVE-ZWAY)**
 
 USB стик Z-Wave.Me Z-Stick 4 позволяет соединить Wiren Board к сети Z-Wave.
 

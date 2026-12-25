@@ -17,7 +17,7 @@ keywords: "RS-485, Modbus RTU"
 ::product
 #description
 
-**Outdated model, discontinued. Recommended [WB-MSW v.4](https://wirenboard.com/product/wb-msw-v4/).**
+**Outdated model, discontinued. Recommended [WB-MSW v.4](/en/contents/product/wb-msw-v4).**
 
 Hybrid digital sensor of temperature, humidity, illumination, noise, CO2 and VOC level. It is equipped with the IR blaster (and the receiver for learning). Designed for climate control in residential and office premises.
 

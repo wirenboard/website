@@ -14,7 +14,7 @@ keywords: "ПЛК, контроллер, автоматизация, метал�
 ::product
 #description
 
-**Модель снята с производства. Рекомендуемая замена [Wiren Board 8M](https://wirenboard.com/product/wiren-board-8M/)**
+**Модель снята с производства. Рекомендуемая замена [Wiren Board 8M](/ru/contents/product/wiren-board-8M)**
 
 Wiren Board 7M — это универсальный контроллер автоматизации, работающий под управлением свободного программного обеспечения.
 

@@ -15,11 +15,11 @@ keywords: "Hybrid wall-mounted sensor with Zigbee interface"
 ::product
 #description
 
-**Outdated model, discontinued. Recommended [WB-MSW-ZIGBEE v.4](https://wirenboard.com/product/wb-msw4-zigbee/).**
+**Outdated model, discontinued. Recommended [WB-MSW-ZIGBEE v.4](/en/contents/product/wb-msw4-zigbee).**
 
 Hybrid digital sensor of temperature, humidity, illumination, noise, CO2 and VOC level. It is equipped with the IR blaster (and the receiver for learning). Designed for climate control in residential and office premises.
 
-The sensor connects to the Wiren Board controller via Zigbee or RS-485. The connection method is selected by a switch on the board, in all cases the device needs external power. When using Zigbee, you need to put an adapter in the controller [WBE2R-R-ZIGBEE](https://wirenboard.com/product/WBE2R-R-ZIGBEE-v2/).
+The sensor connects to the Wiren Board controller via Zigbee or RS-485. The connection method is selected by a switch on the board, in all cases the device needs external power. When using Zigbee, you need to put an adapter in the controller [WBE2R-R-ZIGBEE](/en/contents/product/WBE2R-R-ZIGBEE-v2).
 
 
 #info

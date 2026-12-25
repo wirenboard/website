@@ -15,7 +15,7 @@ keywords: "RS-485, Modbus RTU"
 ::product
 #description
 
-**Discontinued. Recommended replacement - [WB-MWAC v.2](/product/WB-MWAC/)**
+**Discontinued. Recommended replacement - [WB-MWAC v.2](/en/contents/product/WB-MWAC)**
 
 Everything you need for the typical task of monitoring the wet core of the apartment:
 

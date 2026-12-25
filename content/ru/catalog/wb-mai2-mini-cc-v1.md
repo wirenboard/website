@@ -19,7 +19,7 @@ use_cases: ["liten_magnit", "meteo_piter"]
 ::product
 #description
 
-**Модель снята с производства. Рекомендуемая замена: [WB-MAI2-mini / СС v.3](https://wirenboard.com/ru/product/WB-MAI2-mini-CC/).**
+**Модель снята с производства. Рекомендуемая замена: [WB-MAI2-mini / СС v.3](/ru/contents/product/WB-MAI2-mini-CC).**
 
 Двухканальный модуль аналоговых входов 0-20 мА. Устанавливается в распаечные коробки и кабельные каналы, подключается по Modbus RTU.
 

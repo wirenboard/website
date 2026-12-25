@@ -12,7 +12,7 @@ images: [
 ::product
 #description
 
-**This model has been discontinued. It has been replaced by the [WB-MRGBW-D](https://wirenboard.com/en/product/WB-MRGBW-D/) model. For gross purchases please contact us [info@wirenboard.com](mailto:info@contactless.ru).**
+**This model has been discontinued. It has been replaced by the [WB-MRGBW-D](/en/contents/product/WB-MRGBW-D) model. For gross purchases please contact us [info@wirenboard.com](mailto:info@contactless.ru).**
 
 Three channel dimmer for managing LED strips. Can manage one RGB strip or three monochrome strips individually
 

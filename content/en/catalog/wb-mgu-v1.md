@@ -22,7 +22,7 @@ use_cases: []
 #description
 **Attention!** This is a "DIY device". It is primarily intended for prototyping, debugging, and developing devices based on it — not for use in projects "as is", unlike the rest of our catalog.
 
-If you need an RS-485 ⇄ Ethernet/Wi-Fi gateway, that is **[WB-MGE v.3](/en/contents/product/wb-mge-v3/)** — you can just buy it at any time.
+If you need an RS-485 ⇄ Ethernet/Wi-Fi gateway, that is **[WB-MGE v.3](/en/contents/product/wb-mge-v3)** — you can just buy it at any time.
 
 The difference between MGE and MGU (devices on the same hardware base, differing in that MGU has a WBE2 module slot instead of the second port, no MIO converter, and added PSRAM memory):
 
