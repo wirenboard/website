@@ -1,5 +1,7 @@
 ---
 article: "WB7M-ALL"
+replacement: "wiren-board-8M"
+replacementName: "Wiren Board 8M"
 cover: "wiren-board-7m/cover.jpg"
 catalogCover: "wiren-board-7m/catalog-cover.jpg"
 images: [
@@ -13,8 +15,6 @@ keywords: "PLC, controller, automation, metal case, data center monitoring, Wire
 ---
 ::product
 #description
-
-**Discontinued, recommended replacement [Wiren Board 8M](https://wirenboard.com/product/wiren-board-8M/)**
 
 Wiren Board 7M is a PLC powered by free software.
 

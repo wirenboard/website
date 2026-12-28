@@ -13,7 +13,7 @@ keywords: "IR-transmitter for WB-MIR"
 ::product
 #description
 
-IR-transmitter for [WB-MIR](https://wirenboard.com/ru/product/WB-MIR/) with cable and connector similar to the one included with WB-MIR.
+IR-transmitter for [WB-MIR](/en/contents/product/WB-MIR) with cable and connector similar to the one included with WB-MIR.
 
 
 ::

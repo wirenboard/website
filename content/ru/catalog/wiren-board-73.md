@@ -1,5 +1,7 @@
 ---
 article: "WB7-ALL"
+replacement: "wiren-board-8"
+replacementName: "Wiren Board 8"
 cover: "wiren-board-73/cover.png"
 catalogCover: "wiren-board-73/catalog-cover.png"
 images: [
@@ -20,8 +22,6 @@ video: [
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена: [Wiren Board 8](/ru/product/wiren-board-8/)**
 
 Wiren Board 7 — это универсальный контроллер автоматизации, работающий под управлением свободного программного обеспечения.
 

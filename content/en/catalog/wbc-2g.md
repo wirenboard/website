@@ -1,5 +1,7 @@
 ---
 article: "WBC-2G"
+replacement: "wbc-4g-v2"
+replacementName: "WBC-4G v.2"
 cover: "wbc-2g/cover.png"
 catalogCover: "wbc-2g/catalog-cover.png"
 images: [

@@ -1,5 +1,6 @@
 ---
 article: "WB-REF-U-CR"
+replacement: "WB-REF-U"
 cover: "wb-ref-u-cr/cover.jpg"
 catalogCover: "wb-ref-u-cr/catalog-cover.jpg"
 images: [
@@ -18,11 +19,9 @@ meta: "Сетевая карта для контроллера холодиль�
 ::product
 #description
 
-**Модель снята с производства. Рекомендуемая замена [WB-REF-U](https://wirenboard.com/product/WB-REF-U/)**
-
 Сетевая карта для контроллера холодильного оборудования Carel, которая добавляет в него интерфейс RS-485 с поддержкой протокола Modbus RTU. Устройство подключается к контроллеру Carel через штатный разъём. Шлейф для подключения в комплекте.
 
-WB-REF-U-CR можно использовать вместо оригинальной сетевой карты _IROPZ48505 (IROPZ48500)_ для подключения контроллера температуры Carel к контроллеру [Wiren Board](/product/wiren-board-6/).
+WB-REF-U-CR можно использовать вместо оригинальной сетевой карты _IROPZ48505 (IROPZ48500)_ для подключения контроллера температуры Carel к контроллеру [Wiren Board](/ru/contents/product/wiren-board-6).
 
 Подходит к семействам контроллеров Carel BASIC и Carel EASY, неполный список моделей:
 

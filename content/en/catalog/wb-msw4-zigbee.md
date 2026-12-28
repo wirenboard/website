@@ -20,7 +20,7 @@ Combined digital sensor for temperature, humidity, light, motion, noise, CO2 and
 
 It is used to control climate parameters as part of ZigBee networks.
 
-Connects to the Wiren Board controller via ZigBee or RS-485. The connection method is selected by a switch on the board; in all cases, the device requires external power. When using ZigBee, you need to install the [WBE2R-R-ZIGBEE-V.2](https://wirenboard.com/ru/product/WBE2R-R-ZIGBEE-v2) adapter into the controller.
+Connects to the Wiren Board controller via ZigBee or RS-485. The connection method is selected by a switch on the board; in all cases, the device requires external power. When using ZigBee, you need to install the [WBE2R-R-ZIGBEE-V.2](/en/contents/product/WBE2R-R-ZIGBEE-v2) adapter into the controller.
 
 Supported in zigbee2mqtt from version 2.13.0 and in Sprut.hub.
 

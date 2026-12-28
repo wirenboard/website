@@ -1,5 +1,6 @@
 ---
 article: "00087"
+replacement: "WBIO-DO-SSR-8"
 cover: "wbio-dio-ttl-8/cover.png"
 catalogCover: "wbio-dio-ttl-8/catalog-cover.png"
 images: [
@@ -12,8 +13,6 @@ images: [
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена: [WBIO-DO-SSR-8](/ru/product/WBIO-DO-SSR-8/)**
 
 Содержит 8 каналов ввода-вывода с уровнями напряжения 5В,каналы по умолчанию настроены как "выход".
 

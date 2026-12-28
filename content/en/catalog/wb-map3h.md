@@ -1,5 +1,6 @@
 ---
 article: "WB-MAP3H"
+replacement: "WB-MAP3E"
 cover: "wb-map3h/cover.png"
 catalogCover: "wb-map3h/catalog-cover.png"
 images: [

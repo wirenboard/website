@@ -1,5 +1,7 @@
 ---
 article: "Wiren Board 5"
+replacement: "wiren-board-8"
+replacementName: "Wiren Board 8"
 cover: "wiren-board-5/cover.png"
 catalogCover: "wiren-board-5/catalog-cover.png"
 images: [
@@ -15,8 +17,6 @@ keywords: "Контроллер для автоматизации Wiren Board 5"
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена: [Wiren Board 8](/ru/product/wiren-board-8/)**
 
 Wiren Board предназначен для домашней и промышленной автоматизации и мониторинга: опроса датчиков и счетчиков, использования в качестве УСПД, в системах АСКУЭ, для замены ПЛК, а также в системах «умного дома».
 

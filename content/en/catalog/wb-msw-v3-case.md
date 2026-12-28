@@ -1,5 +1,7 @@
 ---
 article: "WB-MSW v.3-Case"
+replacement: "WB-MSW-v4-Case"
+replacementName: "WB-MSW v.4 Case"
 cover: "wb-msw-v3-case/cover.png"
 catalogCover: "wb-msw-v3-case/catalog-cover.png"
 images: [

@@ -85,7 +85,7 @@ keywords: "Plug-in module for digital thermometers WBPRO-DTHERM v.3"
   float="right"
 }
 
-При использовании с контроллером [WBPRO-PLC8-4G-64G](https://wirenboard.com/ru/contents/product/wbpro-plc8-4g-64g) вы можете мышкой в веб-интерфейсе:
+При использовании с контроллером [WBPRO-PLC8-4G-64G](/ru/contents/product/wbpro-plc8-4g-64g) вы можете мышкой в веб-интерфейсе:
 
 - выбрать режим работы входов: 1-Wire или дискретный;
 - настроить параметры входов: время подавления дребезга, время двойного и длинного нажатия;

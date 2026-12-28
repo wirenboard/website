@@ -15,7 +15,7 @@ keywords: "CV LED Dimmer, RGB Strip, RGB+W Strip, CCT Strip, W Strip"
 
 The dimmer can be configured in web interface of a Wiren Board controller, by third-party controllers or by PC with RS-485 adapter.
 
-The dimmer can work stand-alone or paired with a controller. If you need more power, you can combine dimmer channels or use [WBPRO-AMP](https://wirenboard.com/en/product/WBPRO-AMP/) amplifier.
+The dimmer can work stand-alone or paired with a controller. If you need more power, you can combine dimmer channels or use [WBPRO-AMP](/en/contents/product/WBPRO-AMP) amplifier.
 
 
 #info

@@ -1,5 +1,7 @@
 ---
 article: "wb-mr6-hv"
+replacement: "WB-MR6"
+replacementName: "WB-MR6-LV"
 cover: "wb-mr6-hv/cover.png"
 catalogCover: "wb-mr6-hv/catalog-cover.png"
 images: [
@@ -9,7 +11,7 @@ images: [
 ::product
 #description
 
-**The model is discontinued. The leftovers are being sold. Please check availability before purchasing.**
+**The leftovers are being sold. Please check availability before purchasing.**
 
 Relay module with high in-rush current capacity for lighting management and switching general purpose loads. Designed for industrial and home automation systems.
 

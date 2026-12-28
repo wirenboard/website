@@ -1,5 +1,7 @@
 ---
 article: "WB-CT309"
+replacement: "wb-ct309-v2"
+replacementName: "WB-CT309 v.2"
 cover: "wb-ct309/cover.png"
 catalogCover: "wb-ct309/catalog-cover.png"
 images: [
@@ -16,8 +18,6 @@ keywords: "Сборка трансформаторов тока WB-CT309"
 ---
 ::product
 #description
-
-**Снято с производства. Рекомендуемая замена — [WB-CT309 v.2](/product/wb-ct309-v2/)**
 
 Сборка трех неразъемных трансформаторов тока для использования с измерителями серии WB-MAP. Расположены с шагом в 1 DIN модуль. В комплекте с переходником с RJ-12 в клеммник, кабелем 70 см и запасными вилками RJ-12.
 

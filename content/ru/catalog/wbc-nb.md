@@ -1,5 +1,6 @@
 ---
 article: "WBC-NB"
+replacement: "WBC2-4G"
 cover: "wbc-nb/cover.png"
 catalogCover: "wbc-nb/catalog-cover.png"
 images: [
@@ -13,7 +14,6 @@ keywords: "Модем NB-IoT"
 ::product
 #description
 
-**Модель снята с производства. Рекомендуемая замена: [WBC2-4G](https://wirenboard.com/ru/product/WBC2-4G/)**
  NB-IoT модем. Устанавливается в контроллер Wiren Board 6.7. В комплекте идет угловая антенна с разъёмом SMA.
 
 

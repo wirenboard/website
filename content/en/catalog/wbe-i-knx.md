@@ -1,5 +1,6 @@
 ---
 article: "WBE-I-KNX"
+replacement: "WBE2-I-KNX"
 cover: "wbe-i-knx/cover.png"
 catalogCover: "wbe-i-knx/catalog-cover.png"
 images: [

@@ -13,7 +13,7 @@ keywords: "ParLan Patch F/UTP Cat5e PVC 4х2х0,20 мм кв."
 ::product
 #description
 
-**Recommended replacement [ParLan Patch U/UTP Cat5e PVC 2x2x0.35 mm sq.](/product/cable-LAN-2/)**
+**Recommended replacement [ParLan Patch U/UTP Cat5e PVC 2x2x0.35 mm sq.](/en/contents/product/cable-LAN-2)**
 
 The сable is used in low-cost installations for laying RS-485 networks instead of the indoor signal cable. One of the four twisted pairs is used for signals A and B, and the other two pairs are used for power.
 

@@ -1,5 +1,6 @@
 ---
 article: "WB-MAI11"
+replacement: "wb-mai6"
 cover: "wb-mai/cover.png"
 catalogCover: "wb-mai/catalog-cover.png"
 images: [

@@ -1,5 +1,6 @@
 ---
 article: "WBMZ2-BATTERY"
+replacement: "WBMZ6-BATTERY"
 cover: "wbmz2-battery/cover.png"
 catalogCover: "wbmz2-battery/catalog-cover.png"
 images: [
@@ -10,8 +11,6 @@ images: [
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена: [WBMZ6-BATTERY](/ru/product/WBMZ6-BATTERY/)**
 
 Встраиваемый источник бесперебойного питания для Wiren Board версий **6.3-6.6**. Модуль питает сам контроллер, модули расширения и ввода-вывода, и подключенные через клеммы 5Vout, Vout и USB внешние устройства.
 

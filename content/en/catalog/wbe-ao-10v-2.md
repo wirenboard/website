@@ -1,5 +1,6 @@
 ---
 article: "00106"
+replacement: "WB-MAO4"
 cover: "wbe-ao-10v-2/cover.png"
 catalogCover: "wbe-ao-10v-2/catalog-cover.png"
 images: [

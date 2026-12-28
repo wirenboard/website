@@ -1,5 +1,6 @@
 ---
 article: "00098"
+replacement: "WBE2-I-1-WIRE"
 cover: "wbe-i-1wire/cover.png"
 catalogCover: "wbe-i-1wire/catalog-cover.png"
 images: [

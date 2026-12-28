@@ -1,5 +1,6 @@
 ---
 article: "KCT-16"
+replacement: "ZEMCTK04-13"
 cover: "ct-heyi-kct-16/cover.png"
 catalogCover: "ct-heyi-kct-16/catalog-cover.png"
 images: [
@@ -13,7 +14,6 @@ keywords: "Разъёмный трансформатор тока KCT-16"
 ::product
 #description
 
-**Модель снята с производства. Рекомендуемая замена: [ZEMCTK04-13](/ru/product/ZEMCTK04-13/)**
  Один разъёмный трансформатор тока для использования с измерителями серии WB-MAP.
 
 

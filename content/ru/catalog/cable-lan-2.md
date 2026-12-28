@@ -1,5 +1,7 @@
 ---
 article: "ParLanPatch-U/UTP"
+replacement: "wb-cable_v1"
+replacementName: "WB-CABLE v.1 2х2х0.35 мм кв."
 cover: "cable-lan-2/cover.png"
 catalogCover: "cable-lan-2/catalog-cover.png"
 images: [
@@ -17,8 +19,6 @@ video: [
 ---
 ::product
 #description
-
-Модель снята с производства. Рекомендуемая замена: [WB-CABLE v.1 2х2х0.35 мм кв.](https://wirenboard.com/product/wb-cable_v1/)
 
 Это гибкий (многопроволочный) кабель парной скрутки. Он имеет 2 пары жил диаметром 0,78 мм (сечение 0.35 мм2, 22 AWG), категория 5е.
 

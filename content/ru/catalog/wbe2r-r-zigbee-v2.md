@@ -18,7 +18,7 @@ video: [
 
 Zigbee-модуль для контроллеров Wiren Board 6…8 на высокопроизводительном чипе CC2652P. Подходит для инсталляций с большим количеством Zigbee-устройств.
 
-Модуль устанавливается внутрь корпуса контроллера, снаружи через разъём RP-SMA female подключается [антенна](https://wirenboard.com/ru/product/wi-fi-2dbi-antenna/), которая идёт в комплекте.
+Модуль устанавливается внутрь корпуса контроллера, снаружи через разъём RP-SMA female подключается [антенна](/ru/contents/product/wi-fi-2dbi-antenna), которая идёт в комплекте.
 
 Работает с zigbee2mqtt, Home Assistant и другими Open Source решениями.
 
@@ -35,7 +35,7 @@ Zigbee-модуль для контроллеров Wiren Board 6…8 на вы�
 ::
 
 ::product-section{title="Подключаемые устройства"}
-- [универсальный датчик WB-MSW v.4 Zigbee](https://wirenboard.com/product/wb-msw-v4/);
+- [универсальный датчик WB-MSW v.4 Zigbee](/ru/contents/product/wb-msw-v4);
 - [полный список поддерживаемых устройств](http://www.zigbee2mqtt.io/information/supported_devices.html).
 ::
 

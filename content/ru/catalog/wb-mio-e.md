@@ -1,5 +1,7 @@
 ---
 article: "WB-MIO-E"
+replacement: "wb-mge-v3"
+replacementName: "WB-MGE v.3"
 cover: "wb-mio-e/cover.jpeg"
 catalogCover: "wb-mio-e/catalog-cover.png"
 images: [
@@ -17,8 +19,6 @@ video: [
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена [WB-MGE v.3](/ru/contents/product/wb-mge-v3).**
 
 Предназначен для удалённого подключения устройств WBIO (модули ввода-вывода) по протоколу Modbus по шине RS-485 и/или Ethernet (протоколы Modbus TCP и Modbus RTU over TCP).
 

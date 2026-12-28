@@ -28,7 +28,7 @@ Zigbee – открытый стандарт беспроводной связи
 ::
 
 ::product-section{title="Подключаемые устройства"}
-- [Универсальный датчик WB-MSW v.3 Zigbee](https://wirenboard.com/ru/product/wb-msw-v3/)
+- [Универсальный датчик WB-MSW v.3 Zigbee](/ru/contents/product/wb-msw-v3)
 - [Полный список поддерживаемых устройств](http://www.zigbee2mqtt.io/information/supported_devices.html)
 ::
 

@@ -15,7 +15,7 @@ keywords: "RS-485, Modbus RTU"
 ::product
 #description
 
-Combined digital sensor for temperature, humidity, light and volatile organic compounds (VOC). It has two inputs that can be used to connect external 1-wire sensors like [DS18B20](https://wirenboard.com/ru/product/1wire-DS18B20/), pulse counting or reading discrete signals.
+Combined digital sensor for temperature, humidity, light and volatile organic compounds (VOC). It has two inputs that can be used to connect external 1-wire sensors like [DS18B20](/en/contents/product/1wire-DS18B20), pulse counting or reading discrete signals.
 
 Applicable to control climate parameters in data centers, server rooms, warehouses, technical rooms, as well as inside automation cabinets and other equipment.
 

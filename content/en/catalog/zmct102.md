@@ -1,5 +1,6 @@
 ---
 article: "ZMCT102"
+replacement: "ZMCT102W"
 cover: "zmct102/cover.png"
 catalogCover: "zmct102/catalog-cover.png"
 images: [

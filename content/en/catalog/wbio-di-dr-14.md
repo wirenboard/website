@@ -1,5 +1,6 @@
 ---
 article: "00151"
+replacement: "WBIO-DI-WD-14"
 cover: "wbio-di-dr-14/cover.png"
 catalogCover: "wbio-di-dr-14/catalog-cover.png"
 images: [
@@ -12,7 +13,6 @@ images: [
 ::product
 #description
 
-**This model is discontinued. [**WBIO-DI-WD-14**](https://wirenboard.com/ru/product/WBIO-DI-WD-14/) is a recommended replacement.**
 Designed for connecting pulse counters, buttons, switches, sensors with a dry contact output.
 
 

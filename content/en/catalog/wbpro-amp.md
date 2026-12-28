@@ -13,7 +13,7 @@ keywords: "LED amplifier WBPRO-AMP"
 
 4-channel amplifier for dimming LED strips. Up to 10 A per channel. Can be used in conjunction with
 
-[WBPRO-LEDDIM](https://wirenboard.com/en/product/WBPRO-LEDDIM/)dimmer or other LED strip controllers.
+[WBPRO-LEDDIM](/en/contents/product/WBPRO-LEDDIM)dimmer or other LED strip controllers.
 
 
 #info

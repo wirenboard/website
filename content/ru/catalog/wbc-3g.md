@@ -1,5 +1,7 @@
 ---
 article: "WBC-3G"
+replacement: "wbc-4g-v2"
+replacementName: "WBC-4G v.2"
 cover: "wbc-3g/cover.png"
 catalogCover: "wbc-3g/catalog-cover.png"
 images: [
@@ -12,8 +14,6 @@ meta: "Модуль расширения для WirenBoard 6.7"
 ---
 ::product
 #description
-
-Модель снята с производства. Рекомендуемая замена: [WBC-4G v.2](/ru/product/wbc-4g-v2/).
 
 3G модем. Устанавливается в контроллер Wiren Board 6.7. В комплекте идет угловая антенна с разъёмом SMA.
 

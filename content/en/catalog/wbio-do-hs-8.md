@@ -1,5 +1,6 @@
 ---
 article: "WBIO-DO-HS-8"
+replacement: "WBIO-DO-SSR-8"
 cover: "wbio-do-hs-8/cover.png"
 catalogCover: "wbio-do-hs-8/catalog-cover.png"
 images: [

@@ -22,7 +22,7 @@ keywords: "Network card for Danfoss refrigeration controller"
 
 Network card for Danfoss refrigeration controller, which adds RS-485 interface with Modbus RTU protocol support. The device is connected to a Danfoss controller via a standard TTL connector. Flex cable included.
 
-WB-REF-DF-ERC21 can be used in place of the original _Danfoss 191U0021_ NIC to connect a Danfoss temperature controller to a controller [Wiren Board](/product/wiren-board-6/).
+WB-REF-DF-ERC21 can be used in place of the original _Danfoss 191U0021_ NIC to connect a Danfoss temperature controller to a controller [Wiren Board](/en/contents/product/wiren-board-6).
 
 Suitable for models:
 

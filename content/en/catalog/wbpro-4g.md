@@ -13,7 +13,7 @@ keywords: "WBPRO-4G"
 
 4G (LTE) modem. Installed in the
 
-[WBPRO-PLC7-2G-64G](https://wirenboard.com/en/product/WBPRO-PLC7-2G-64G/)controller. The set includes an angular antenna with an SMA connector.
+[WBPRO-PLC7-2G-64G](/en/contents/product/WBPRO-PLC7-2G-64G)controller. The set includes an angular antenna with an SMA connector.
 
 
 #info

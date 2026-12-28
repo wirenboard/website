@@ -16,7 +16,7 @@ documentation: "https://wirenboard.com/wiki/WB-VDIV"
 ::product
 #description
 
-A set of 6 voltage dividers for [WB-MAI6](https://wirenboard.com/product/wb-mai6/).
+A set of 6 voltage dividers for [WB-MAI6](/en/contents/product/wb-mai6).
 
 Allows to measure DC voltage up to 60 V with input impedance of 150 kOhm
 

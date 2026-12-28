@@ -63,7 +63,7 @@ The module supports all popular sensors and types of analog signals, for example
 - or 12 Hall effect current sensors, e.g. HSTS016L;
 - or 12 discrete signals;
 - or 12 voltage sources up to 30 VDC;
-- or 12 voltage sources up to 60 VDC using [WB-VDIV](https://wirenboard.com/product/wb-vdiv/);
+- or 12 voltage sources up to 60 VDC using [WB-VDIV](/en/contents/product/wb-vdiv);
 - or any combination of these and dozens of other sensors.
 
 The module firmware can automatically recalculate the values of standard signals into physical quantities, you just need to specify the parameters for the calculation.

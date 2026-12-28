@@ -20,7 +20,7 @@ keywords: "Network card for Danfoss refrigeration controller"
 
 Network card for Danfoss refrigeration controller, which adds RS-485 interface with Modbus RTU protocol support. The device is installed in the controller case into a standard connector.
 
-WB-REF-DF-178A can be used instead of original network card _ModBus EKA 178A (084B8564)_ to connect Danfoss temperature controller to controller [Wiren Board](/product/wiren-board-6).
+WB-REF-DF-178A can be used instead of original network card _ModBus EKA 178A (084B8564)_ to connect Danfoss temperature controller to controller [Wiren Board](/en/contents/product/wiren-board-6).
 
 Suitable for models:
 

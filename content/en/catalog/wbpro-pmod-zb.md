@@ -29,7 +29,7 @@ Zigbee is a wireless communication standard as Wi-Fi and Bluetooth, created spec
 ::
 
 ::product-section{title="Supported devices"}
-- [Universal sensor WB-MSW v.3 Zigbee](https://wirenboard.com/product/wb-msw-v3/)
+- [Universal sensor WB-MSW v.3 Zigbee](/en/contents/product/wb-msw-v3)
 - [Full list of supported devices](http://www.zigbee2mqtt.io/information/supported_devices.html)
 ::
 

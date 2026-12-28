@@ -24,7 +24,7 @@ keywords: "RS-485, Modbus RTU"
 
 Combined digital sensor for temperature, humidity, light, motion, noise, CO2 and volatile organic compounds. Has a built-in receiver and transmitter of IR signals for controlling household appliances. Designed for climate control.
 
-There are wireless version [WB-MSW-ZIGBEE v.4](https://wirenboard.com/product/wb-msw4-zigbee/).
+There are wireless version [WB-MSW-ZIGBEE v.4](/en/contents/product/wb-msw4-zigbee).
 
 WB-MSW v.4 is included in the Register of the State System for Ensuring the Uniformity of Measurements of the Republic of Kazakhstan. Reg. No. KZ.02.03.024533-2026/87443-22.
 

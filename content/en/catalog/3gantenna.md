@@ -1,5 +1,7 @@
 ---
 article: "ANT-3G-2M"
+replacement: "4g-vnesnaa-vynosnaa"
+replacementName: "JCG821"
 cover: "3gantenna/cover.png"
 catalogCover: "3gantenna/catalog-cover.png"
 images: [

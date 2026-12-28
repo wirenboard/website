@@ -1,5 +1,7 @@
 ---
 article: "WB-MSW v.3-Case"
+replacement: "WB-MSW-v4-Case"
+replacementName: "WB-MSW v.4 Case"
 cover: "wb-msw-v3-case/cover.png"
 catalogCover: "wb-msw-v3-case/catalog-cover.png"
 images: [
@@ -15,7 +17,6 @@ keywords: "Корпус для датчика WB-MSW v.3"
 ::product
 #description
 
-**Модель снята с производства. Рекомендуемая замена: [WB-MSW v.4 Case](/ru/product/WB-MSW-v4-Case/)**
  
 Пластиковый корпус для датчика WB-MSW v.3 с возможностью крепления на стену (83x83x20 мм).
 

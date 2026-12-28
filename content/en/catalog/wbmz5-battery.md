@@ -1,5 +1,6 @@
 ---
 article: "WBMZ5-BATTERY"
+replacement: "WBMZ6-BATTERY"
 cover: "wbmz5-battery/cover.png"
 catalogCover: "wbmz5-battery/catalog-cover.png"
 images: [

@@ -1,5 +1,7 @@
 ---
 article: "WB-MIR"
+replacement: "WB-MIR"
+replacementName: "WB-MIR v.3"
 cover: "wb-mir-v1/cover.png"
 catalogCover: "wb-mir-v1/catalog-cover.png"
 images: [
@@ -21,8 +23,6 @@ use_cases: ["abrom_module_house", "greenery_city"]
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена: [WB-MIR v.3](/ru/product/WB-MIR/)**
 
 Обучаемый модуль с выносным инфракрасным передатчиком и интерфейсом RS-485. ИК-команды программируются с помощью оригинального пульта дистанционного управления или по интерфейсу RS-485.
 

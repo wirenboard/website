@@ -1,5 +1,6 @@
 ---
 article: "WBIO-AI-DV-12"
+replacement: "wb-mai6"
 cover: "wbio-ai-dv-12/cover.png"
 catalogCover: "wbio-ai-dv-12/catalog-cover.png"
 images: [

@@ -16,7 +16,7 @@ keywords: "RS-485, Modbus RTU Wall-mounted sensor"
 
 Combined digital sensor for temperature and humidity.
 
-A wireless version: [WB-MSW-ZIGBEE v.4](https://wirenboard.com/ru/product/wb-msw4-zigbee/).
+A wireless version: [WB-MSW-ZIGBEE v.4](/en/contents/product/wb-msw4-zigbee).
 
 
 #info

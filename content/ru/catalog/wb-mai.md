@@ -1,5 +1,6 @@
 ---
 article: "WB-MAI11"
+replacement: "wb-mai6"
 cover: "wb-mai/cover.png"
 catalogCover: "wb-mai/catalog-cover.png"
 images: [
@@ -13,8 +14,6 @@ keywords: "Модуль аналогового ввода по RS-485, Modbus RT
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена: [WB-MAI6](/ru/product/wb-mai6/).**
 
 Поддерживает датчики температуры всех распространённых типов, термопары, сигналы 4-20мА и других стандартные аналоговые сигналы.
 

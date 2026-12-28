@@ -1,5 +1,7 @@
 ---
 article: "WB6-ZERO"
+replacement: "wiren-board-8"
+replacementName: "Wiren Board 8"
 cover: "wiren-board-zero/cover.png"
 catalogCover: "wiren-board-zero/catalog-cover.png"
 images: [

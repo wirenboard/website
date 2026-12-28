@@ -1,5 +1,6 @@
 ---
 article: "WBMZ5-BATTERY"
+replacement: "WBMZ6-BATTERY"
 cover: "wbmz5-battery/cover.png"
 catalogCover: "wbmz5-battery/catalog-cover.png"
 images: [
@@ -16,8 +17,6 @@ video: [
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена: [WBMZ6-BATTERY](/ru/product/WBMZ6-BATTERY/)**
 
 Встраиваемый источник бесперебойного питания для **Wiren Board 8.4**. **Не использовать** с другими версиями контроллеров.
 

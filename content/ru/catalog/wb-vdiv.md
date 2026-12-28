@@ -16,7 +16,7 @@ documentation: "https://wirenboard.com/wiki/WB-VDIV"
 ::product
 #description
 
-Комплект из 6 делителей напряжения для [WB-MAI6](https://wirenboard.com/product/wb-mai6/).
+Комплект из 6 делителей напряжения для [WB-MAI6](/ru/contents/product/wb-mai6).
 
 Позволяет измерять постоянное напряжения до 60 В со входным сопротивлением более 150 кОм.
 

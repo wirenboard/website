@@ -1,5 +1,7 @@
 ---
 article: "WB-M1W2"
+replacement: "wb-m1w2"
+replacementName: "WB-M1W2 v.3"
 cover: "wb-m1w2-v1/cover.png"
 catalogCover: "wb-m1w2-v1/catalog-cover.png"
 images: [
@@ -20,13 +22,11 @@ use_cases: ["zhelezno"]
 ::product
 #description
 
-**Модель снята с производства. Рекомендуемая замена**[**WB-M1W2 v.3**](https://wirenboard.com/product/WB-M1W2-v3/)
-
 Компактный адаптер с интерфейсом RS-485 и универсальными входами для подключения 1-Wire датчиков и дискретных сигналов.
 
 Применяется для опроса 1-Wire датчиков в условиях сильных помех и на большом удалении от контроллера. Опроса кнопок, герконов, счетчиков энергоресурсов с импульсным выходом.
 
-Есть более компактная версия [WB-M1W2 v.3](https://wirenboard.com/product/WB-M1W2-v3/)
+Есть более компактная версия [WB-M1W2 v.3](/ru/contents/product/wb-m1w2)
 
 Является средством измерения. Номер в реестре СИ: [87443-22](https://fgis.gost.ru/fundmetrology/registry/4/items/1404016).
 

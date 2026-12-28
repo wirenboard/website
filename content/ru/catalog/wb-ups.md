@@ -1,5 +1,7 @@
 ---
 article: "WB-UPS"
+replacement: "wb-ups-v3"
+replacementName: "WB-UPS v.3"
 cover: "wb-ups/cover.png"
 catalogCover: "wb-ups/catalog-cover.png"
 images: [
@@ -15,8 +17,6 @@ documentation: "https://wirenboard.com/wiki/index.php/WB-UPS"
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена: [WB-UPS v.3](https://wirenboard.com/ru/contents/product/wb-ups-v3).**
 
 
 #info

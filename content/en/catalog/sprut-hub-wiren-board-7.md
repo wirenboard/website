@@ -19,7 +19,7 @@ Wiren Board 7 is a universal automation controller powered by open-source softwa
 
 The controller is used in the tasks of monitoring server and climatic equipment, dispatching and collecting data from metering devices, as a heart of a smart home and industrial automation.
 
-This is a customized version of [Wiren Board 7](/en/product/wiren-board-7/).
+This is a customized version of [Wiren Board 7](/en/contents/product/wiren-board-7).
 
 
 #info

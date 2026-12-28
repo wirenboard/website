@@ -13,7 +13,7 @@ keywords: "ParLan Patch F/UTP Cat5e PVC 4х2х0,20 мм кв."
 ::product
 #description
 
-**Рекомендуемая замена [ParLan Patch U/UTP Cat5e PVC 2х2х0.35 мм кв](/product/cable-LAN-2/)**
+**Рекомендуемая замена [ParLan Patch U/UTP Cat5e PVC 2х2х0.35 мм кв](/ru/contents/product/cable-LAN-2)**
 
 Это гибкий (многопроволочный) экранированный кабель парной скрутки. Он имеет 4 пары жил диаметром 0,6 мм (сечение 0.2 мм2, 24 AWG), категория 5е.
 

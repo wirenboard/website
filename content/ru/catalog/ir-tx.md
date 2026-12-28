@@ -13,7 +13,7 @@ keywords: "ИК-передатчик для WB-MIR"
 ::product
 #description
 
-ИК-передатчик для [WB-MIR](https://wirenboard.com/ru/product/WB-MIR/) с проводом и разъёмом, аналогичный идущему в комплекте с WB-MIR.
+ИК-передатчик для [WB-MIR](/ru/contents/product/WB-MIR) с проводом и разъёмом, аналогичный идущему в комплекте с WB-MIR.
 
 
 ::
