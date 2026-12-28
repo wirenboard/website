@@ -1,5 +1,7 @@
 ---
 article: "WB-MSW-LORA-v.3"
+replacement: "wb-msw4-lora"
+replacementName: "WB-MSW-LORA v.4"
 cover: "wb-msw-lora-v3/cover.jpg"
 catalogCover: "wb-msw-lora-v3/catalog-cover.jpg"
 images: [
@@ -14,8 +16,6 @@ keywords: "LoRa, Modbus RTU"
 ---
 ::product
 #description
-
-**Outdated model, discontinued. Recommended [WB-MSW-LORA v.4](/en/contents/product/wb-msw4-lora).**
 
 Wireless hybrid digital sensor of temperature, humidity, illumination, noise, CO2 and VOC level. It is equipped with the IR blaster (and the receiver for learning). Designed for climate control in residential and office premises.
 

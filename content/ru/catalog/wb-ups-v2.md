@@ -1,5 +1,7 @@
 ---
 article: "WB-UPS v.2"
+replacement: "wb-ups-v3"
+replacementName: "WB-UPS v.3"
 cover: "wb-ups-v2/cover.png"
 catalogCover: "wb-ups-v2/catalog-cover.png"
 images: [
@@ -17,8 +19,6 @@ keywords: "Модуль бесперебойного питания на DIN-р�
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена: [WB-UPS v.3](/ru/contents/product/wb-ups-v3)**
 
 Модуль бесперебойного питания на литий-полимерных аккумуляторах. Поддерживает выходное напряжение в 12 или 24В при отсутствии входного питания.
 

@@ -1,5 +1,6 @@
 ---
 article: "YC-SM06E"
+replacement: "YC-SM41P"
 cover: "yc-sm06e/cover.jpeg"
 catalogCover: "yc-sm06e/catalog-cover.jpeg"
 images: [
@@ -19,8 +20,6 @@ documentation: "https://wirenboard.com/wiki/HMI_Wall_Panel_With_Android_and_PoE_
 ---
 ::product
 #description
-
-**The panel has been discontinued. Recommended replacement [YC-SM41P](/en/contents/product/YC-SM41P)**
 
 Panel with IPS display and touchscreen for creating HMI panels.
 

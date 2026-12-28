@@ -1,5 +1,7 @@
 ---
 article: "wb-mr6-hv"
+replacement: "WB-MR6"
+replacementName: "WB-MR6-LV"
 cover: "wb-mr6-hv/cover.png"
 catalogCover: "wb-mr6-hv/catalog-cover.png"
 images: [
@@ -8,8 +10,6 @@ images: [
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена: [WB-MR6-LV](/ru/contents/product/WB-MR6)**
 
 Модуль реле с большими пусковыми токами для управления освещением, коммутирования нагрузки общего назначения. Предназначен для систем промышленной и домашней автоматизации.
 

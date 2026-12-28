@@ -1,5 +1,6 @@
 ---
 article: "WBIO-AI-DV-12/4-20mA"
+replacement: "wb-mai6"
 cover: "wbio-ai-dv-12_4-20ma/cover.png"
 catalogCover: "wbio-ai-dv-12_4-20ma/catalog-cover.png"
 images: [
@@ -14,8 +15,6 @@ keywords: "Модуль ввода-вывода WBIO-AI-DV-12/4-20mA"
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена: [WB-MAI6](/ru/contents/product/wb-mai6)**
 
 Предназначен для измерения аналоговых сигналов 4-20ma. Типичное применение модуля - получение данных с датчиков с токовым выходом: термометры, датчики давления и т.д.
 

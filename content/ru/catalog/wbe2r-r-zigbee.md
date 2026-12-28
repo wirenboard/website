@@ -1,5 +1,7 @@
 ---
 article: "WBE2R-R-ZIGBEE"
+replacement: "WBE2R-R-ZIGBEE-v2"
+replacementName: "WBE2R-R-ZIGBEE v.2 + антенна"
 cover: "wbe2r-r-zigbee/cover.png"
 catalogCover: "wbe2r-r-zigbee/catalog-cover.png"
 images: [
@@ -15,8 +17,6 @@ keywords: "Zigbee, zigbe , zigbi, зигби, варенборд зигби, в�
 #description
 
 <
-
-**Модель снята с производства. Рекомендуемая замена: [WBE2R-R-ZIGBEE v.2 + антенна](/ru/contents/product/WBE2R-R-ZIGBEE-v2)**
 
 **p>Zigbee-модуль для контроллеров Wiren Board 6/7 на чипе CC2530. Из-за невысокой производительности подходит для небольших инсталляций на 15-20 Zigbee-устройств. Модуль устанавливается внутрь корпуса контроллера, снаружи через разъём RP-SMA female подключается [антенна](/ru/contents/product/wi-fi-2dbi-antenna), которая идёт в комплекте.
 

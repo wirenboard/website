@@ -1,5 +1,6 @@
 ---
 article: "00162"
+replacement: "WBIO-DI-WD-14"
 cover: "wbio-di-lvd-16/cover.png"
 catalogCover: "wbio-di-lvd-16/catalog-cover.png"
 images: [
@@ -10,8 +11,6 @@ images: [
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена: [WBIO-DI-WD-14](/ru/contents/product/WBIO-DI-WD-14)**
 
 Ввод дискретных сигналов, контроль целостности цепи и т.п.
 

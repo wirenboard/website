@@ -1,5 +1,6 @@
 ---
 article: "WB-REF-U-CR"
+replacement: "WB-REF-U"
 cover: "wb-ref-u-cr/cover.jpg"
 catalogCover: "wb-ref-u-cr/catalog-cover.jpg"
 images: [
@@ -18,8 +19,6 @@ keywords: "Network card for Carel refrigeration controller"
 ---
 ::product
 #description
-
-**Recommended Replacement [WB-REF-U](/en/contents/product/WB-REF-U)**
 
 Network card for Carel refrigeration controller, which adds an RS-485 interface with Modbus RTU protocol support. The device is connected to the Carel controller through a standard connector. Flex cable included.
 

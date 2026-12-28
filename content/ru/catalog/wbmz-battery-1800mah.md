@@ -1,5 +1,6 @@
 ---
 article: "WBMZ-BATTERY"
+replacement: "WBMZ6-BATTERY"
 cover: "wbmz-battery-1800mah/cover.png"
 catalogCover: "wbmz-battery-1800mah/catalog-cover.png"
 images: [
@@ -9,8 +10,6 @@ images: [
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена: [WBMZ6-BATTERY](/ru/contents/product/WBMZ6-BATTERY)**
 
 Встраиваемый источник бесперебойного питания для Wiren Board 5 с литий-ионным аккумулятором. Модуль питает сам контроллер, модули расширения и ввода-вывода, и подключенные через USB и клемму 5Vout внешние устройства.
 

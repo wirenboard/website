@@ -1,5 +1,6 @@
 ---
 article: "WB-MRGBW-D"
+replacement: "WB-LED"
 cover: "wb-mrgbw-d/cover.png"
 catalogCover: "wb-mrgbw-d/catalog-cover.png"
 images: [
@@ -21,7 +22,7 @@ keywords: "RS-485, Modbus RTU"
 ::product
 #description
 
-**The model is out of production. Recommended Replacement: Dimmer [WB-LED](/en/contents/product/WB-LED).**4-channel dimmer to control LED strips: colored (RGB, RGB+W), yellow-white (CCT) or white (W). Types of connected strips, PWM frequency and the function of inputs can be changed in device settings.
+4-channel dimmer to control LED strips: colored (RGB, RGB+W), yellow-white (CCT) or white (W). Types of connected strips, PWM frequency and the function of inputs can be changed in device settings.
 
 The dimmer can be configured in web interface of a Wiren Board controller, by third-party controllers or by PC with RS-485 adapter.
 

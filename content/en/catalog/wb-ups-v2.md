@@ -1,5 +1,7 @@
 ---
 article: "WB-UPS v.2"
+replacement: "wb-ups-v3"
+replacementName: "WB-UPS v.3"
 cover: "wb-ups-v2/cover.png"
 catalogCover: "wb-ups-v2/catalog-cover.png"
 images: [
@@ -17,8 +19,6 @@ keywords: "Uninterruptible Power Supply Module on DIN Rail"
 ---
 ::product
 #description
-
-**The device is discontinued, [a new version](/en/contents/product/wb-ups-v3) is available.**
 
 Li-polymer battery backup module. Maintains an output voltage of 12 or 24V in the absence of input power.
 

@@ -1,5 +1,6 @@
 ---
 article: "00160"
+replacement: "WBE2-DO-SSR-2"
 cover: "wbe-do-os-2/cover.png"
 catalogCover: "wbe-do-os-2/catalog-cover.png"
 images: [
@@ -9,8 +10,6 @@ images: [
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена: [WBE2-DO-SSR-2](/ru/contents/product/WBE2-DO-SSR-2)**
 
 Два выхода типа "открытый коллектор". Ток до 2 А, 30 V DC. Для Wiren Board 5. Устанавливается в разъем на плате контроллера.
 

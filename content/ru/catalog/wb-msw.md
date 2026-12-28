@@ -1,5 +1,7 @@
 ---
 article: "00099"
+replacement: "wb-msw-v4"
+replacementName: "WB-MSW v.4"
 cover: "wb-msw/cover.png"
 catalogCover: "wb-msw/catalog-cover.png"
 images: [
@@ -12,8 +14,6 @@ keywords: "датчик, температуры, влажности, освещ�
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена: [WB-MSW v.4](/ru/contents/product/wb-msw-v4)**
 
  Комбинированный цифровой датчик температуры, влажности, освещенности, уровня шума и концентрации CO2 с Modbus RTU по шине RS-485. Предназначен для контроля климата в жилых и офисных помещениях.
 

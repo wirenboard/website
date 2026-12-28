@@ -1,5 +1,7 @@
 ---
 article: "WB7M-ALL"
+replacement: "wiren-board-8M"
+replacementName: "Wiren Board 8M"
 cover: "wiren-board-7m/cover.jpg"
 catalogCover: "wiren-board-7m/catalog-cover.jpg"
 images: [
@@ -13,8 +15,6 @@ keywords: "ПЛК, контроллер, автоматизация, метал�
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена [Wiren Board 8M](/ru/contents/product/wiren-board-8M)**
 
 Wiren Board 7M — это универсальный контроллер автоматизации, работающий под управлением свободного программного обеспечения.
 

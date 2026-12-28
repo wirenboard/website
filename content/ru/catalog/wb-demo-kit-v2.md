@@ -1,5 +1,7 @@
 ---
 article: "WB-DEMO-KIT-V2"
+replacement: "WB-demo-kit"
+replacementName: "WB-demo-kit v.3"
 cover: "wb-demo-kit-v2/cover.png"
 catalogCover: "wb-demo-kit-v2/catalog-cover.png"
 images: [
@@ -11,8 +13,6 @@ documentation: "https://wirenboard.com/wiki/Wb-demo-kit_v.2"
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена: [WB-demo-kit v.3](/ru/contents/product/WB-demo-kit)**
 
 Демо-чемодан — это собранный и запрограммированный набор оборудования. Используется для демонстрации конечному заказчику или для быстрого самостоятельного освоения устройств Wiren Board.
 

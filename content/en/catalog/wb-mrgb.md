@@ -1,5 +1,6 @@
 ---
 article: "00039"
+replacement: "WB-MRGBW-D"
 cover: "wb-mrgb/cover.png"
 catalogCover: "wb-mrgb/catalog-cover.png"
 images: [
@@ -10,8 +11,6 @@ images: [
 ---
 ::product
 #description
-
-**This model has been discontinued. It has been replaced by the [WB-MRGBW-D](/en/contents/product/WB-MRGBW-D) model.**
 
 Three channel dimmer for managing LED strips. Can manage one RGB strip or three monochrome strips individually.
 

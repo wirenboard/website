@@ -1,5 +1,6 @@
 ---
 article: "WBIO-AO-10V-8"
+replacement: "WB-MAO4"
 cover: "wbio-ao-10v-8/cover.jpg"
 catalogCover: "wbio-ao-10v-8/catalog-cover.jpg"
 images: [
@@ -14,8 +15,6 @@ keywords: "Модуль аналоговых выходов"
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена: [WB-MAO4](/ru/contents/product/WB-MAO4)**
 
 Содержит 8 аналоговых выходов с регулируемым напряжением от 0 до 10 В. Может использоваться для управления сервоприводами или другим оборудованием.
 

@@ -1,5 +1,7 @@
 ---
 article: "WB-M1W2"
+replacement: "wb-m1w2"
+replacementName: "WB-M1W2 v.3"
 cover: "wb-m1w2-v1/cover.png"
 catalogCover: "wb-m1w2-v1/catalog-cover.png"
 images: [
@@ -13,8 +15,6 @@ documentation: "https://wirenboard.com/wiki/WB-M1W2_1-Wire_to_Modbus_Temperature
 ---
 ::product
 #description
-
-**The module has been discontinued. Recommended replacement**[**WB-M1W2 v.3**](/en/contents/product/wb-m1w2)
 
 Compact adapter with RS-485 interface and universal inputs for connecting 1-Wire sensors and discrete signals.
 

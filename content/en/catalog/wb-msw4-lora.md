@@ -1,5 +1,7 @@
 ---
 article: "WB-MSW4-LORA"
+replacement: "wb-msw4-zigbee"
+replacementName: "WB-MSW-ZIGBEE v.4"
 cover: "wb-msw4-lora/cover.png"
 catalogCover: "wb-msw4-lora/catalog-cover.png"
 images: [
@@ -14,8 +16,6 @@ documentation: "https://wirenboard.com/wiki/WB-MSW-LORA_v.4_Sensor"
 ---
 ::product
 #description
-
-**Discontinued** due to low demand. As a replacement, we suggest using the model [WB-MSW-ZIGBEE v.4](/en/contents/product/wb-msw4-zigbee). Don’t put it into projects; leftovers are being sold out in the warehouse. The model is available for order within three months.
 
 Combined digital sensor for temperature, humidity, light, motion, noise, CO2 and volatile organic compounds. Has a built-in receiver and transmitter of IR signals for controlling household appliances. Uses the LoRa wireless protocol to transmit data.
 

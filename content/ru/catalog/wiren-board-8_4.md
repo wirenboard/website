@@ -1,5 +1,7 @@
 ---
 article: "WB8-ALL"
+replacement: "wiren-board-8"
+replacementName: "Wiren Board 8"
 cover: "wiren-board-8_4/cover.png"
 catalogCover: "wiren-board-8_4/catalog-cover.png"
 images: [
@@ -21,8 +23,6 @@ video: [
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена: [Wiren Board 8](/ru/contents/product/wiren-board-8)**
 
 Wiren Board 8 — это универсальный модульный контроллер автоматизации, работающий под управлением свободного программного обеспечения.
 

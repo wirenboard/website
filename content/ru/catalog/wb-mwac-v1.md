@@ -1,5 +1,7 @@
 ---
 article: "WB-MWAC v.1"
+replacement: "WB-MWAC"
+replacementName: "WB-MWAC v.2"
 cover: "wb-mwac-v1/cover.png"
 catalogCover: "wb-mwac-v1/catalog-cover.png"
 images: [
@@ -14,8 +16,6 @@ keywords: "RS-485, Modbus RTU"
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена: [WB-MWAC v.2](/ru/contents/product/WB-MWAC)**
 
 Всё, что нужно для типовой задачи контроля "мокрой зоны" квартиры:
 

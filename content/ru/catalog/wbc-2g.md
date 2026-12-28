@@ -1,5 +1,7 @@
 ---
 article: "WBC-2G"
+replacement: "wbc-4g-v2"
+replacementName: "WBC-4G v.2"
 cover: "wbc-2g/cover.png"
 catalogCover: "wbc-2g/catalog-cover.png"
 images: [
@@ -12,8 +14,6 @@ keywords: "Модем 2G"
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена: [WBC-4G v.2](/ru/contents/product/wbc-4g-v2)**
 
 2G модем. Устанавливается в контроллер Wiren Board 6.7. В комплекте идет угловая антенна с разъёмом SMA.
 

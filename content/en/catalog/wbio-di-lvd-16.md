@@ -1,5 +1,6 @@
 ---
 article: "00162"
+replacement: "WBIO-DI-WD-14"
 cover: "wbio-di-lvd-16/cover.png"
 catalogCover: "wbio-di-lvd-16/catalog-cover.png"
 images: [
@@ -11,7 +12,6 @@ images: [
 ::product
 #description
 
-**This model is **discontinued**. [**WBIO-DI-WD-14**](/en/contents/product/WBIO-DI-WD-14) is a recommended replacement.**
 Input of discrete signals, circuit integrity monitoring, etc.
 
 

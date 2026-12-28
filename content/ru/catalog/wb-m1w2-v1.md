@@ -1,5 +1,7 @@
 ---
 article: "WB-M1W2"
+replacement: "wb-m1w2"
+replacementName: "WB-M1W2 v.3"
 cover: "wb-m1w2-v1/cover.png"
 catalogCover: "wb-m1w2-v1/catalog-cover.png"
 images: [
@@ -19,8 +21,6 @@ use_cases: ["zhelezno"]
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена**[**WB-M1W2 v.3**](/ru/contents/product/wb-m1w2)
 
 Компактный адаптер с интерфейсом RS-485 и универсальными входами для подключения 1-Wire датчиков и дискретных сигналов.
 

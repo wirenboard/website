@@ -1,5 +1,7 @@
 ---
 article: "WB8-ALL"
+replacement: "wiren-board-8"
+replacementName: "Wiren Board 8"
 cover: "wiren-board-8_4/cover.png"
 catalogCover: "wiren-board-8_4/catalog-cover.png"
 images: [
@@ -18,8 +20,6 @@ keywords: "controller for automation, wiren board, dispatching, PLC on Linux, PL
 ---
 ::product
 #description
-
-**The remaining stock of the old revision is being sold.** In new projects, please use the [revision 8.5](/en/contents/product/wiren-board-8).
 
 Wiren Board 8 is a PLC powered by free software.
 

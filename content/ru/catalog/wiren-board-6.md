@@ -1,5 +1,7 @@
 ---
 article: "WB6-WF-IND"
+replacement: "wiren-board-8"
+replacementName: "Wiren Board 8"
 cover: "wiren-board-6/cover.png"
 catalogCover: "wiren-board-6/catalog-cover.png"
 images: [
@@ -16,8 +18,6 @@ keywords: "Контроллер для автоматизации Wiren Board 6"
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена: [Wiren Board 8](/ru/contents/product/wiren-board-8)**
 
 Wiren Board 6 — это универсальный контроллер автоматизации, работающий под управлением свободного программного обеспечения.
 

@@ -1,5 +1,6 @@
 ---
 article: "WBIO-AI-DV-12"
+replacement: "wb-mai6"
 cover: "wbio-ai-dv-12/cover.png"
 catalogCover: "wbio-ai-dv-12/catalog-cover.png"
 images: [
@@ -13,8 +14,6 @@ keywords: "Модуль ввода-вывода WBIO-AI-DV-12"
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена: [WB-MAI6](/ru/contents/product/wb-mai6)**
 
 Предназначен для измерения значений аналоговых сигналов. Типичное применение модуля - получение данных с аналоговых термометров, замер напряжений на каждом элементе аккумуляторных батарей и т.п.
 

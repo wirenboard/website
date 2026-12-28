@@ -1,5 +1,6 @@
 ---
 article: "00090"
+replacement: "WBIO-DI-WD-14"
 cover: "wbio-di-dr-8/cover.png"
 catalogCover: "wbio-di-dr-8/catalog-cover.png"
 images: [
@@ -13,8 +14,6 @@ keywords: "Модуль ввода-вывода с Modbus RTU, WBIO-DI-DR-8 , Et
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена: [WBIO-DI-WD-14](/ru/contents/product/WBIO-DI-WD-14)**
 
 Предназначен для подключения импульсных счетчиков, кнопок, переключателей, датчиков с выходом "сухой контакт".
 

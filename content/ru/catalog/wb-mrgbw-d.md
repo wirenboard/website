@@ -1,5 +1,6 @@
 ---
 article: "WB-MRGBW-D"
+replacement: "WB-LED"
 cover: "wb-mrgbw-d/cover.png"
 catalogCover: "wb-mrgbw-d/catalog-cover.png"
 images: [
@@ -20,8 +21,6 @@ keywords: "RS-485, Modbus RTU"
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена: Диммер [WB-LED](/ru/contents/product/WB-LED)**
 
 Четырёхканальный диммер для управления светодиодными лентами: цветными (RGB, RGB+W), жёлто-белыми (CCT) или белыми (W). Типы подключаемых лент, частоту ШИМ и назначение входов можно изменить в настройках устройства.
 

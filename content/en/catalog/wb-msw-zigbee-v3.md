@@ -1,5 +1,7 @@
 ---
 article: "WB-MSW-ZIGBEE-v.3"
+replacement: "wb-msw4-zigbee"
+replacementName: "WB-MSW-ZIGBEE v.4"
 cover: "wb-msw-zigbee-v3/cover.jpg"
 catalogCover: "wb-msw-zigbee-v3/catalog-cover.jpg"
 images: [
@@ -14,8 +16,6 @@ keywords: "Hybrid wall-mounted sensor with Zigbee interface"
 ---
 ::product
 #description
-
-**Outdated model, discontinued. Recommended [WB-MSW-ZIGBEE v.4](/en/contents/product/wb-msw4-zigbee).**
 
 Hybrid digital sensor of temperature, humidity, illumination, noise, CO2 and VOC level. It is equipped with the IR blaster (and the receiver for learning). Designed for climate control in residential and office premises.
 

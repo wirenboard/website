@@ -1,5 +1,6 @@
 ---
 article: "KCT-10"
+replacement: "ZEMCTK05-14"
 cover: "ct-heyi-kct-10/cover.png"
 catalogCover: "ct-heyi-kct-10/catalog-cover.png"
 images: [
@@ -11,8 +12,6 @@ keywords: "Разъёмный трансформатор тока KCT-10"
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена: [ZEMCTK05-14](/ru/contents/product/ZEMCTK05-14)**
 
  Один разъёмный трансформатор тока для использования с измерителями серии WB-MAP.
 

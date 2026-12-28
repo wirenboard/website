@@ -1,5 +1,7 @@
 ---
 article: "ANT-3G-2M"
+replacement: "4g-vnesnaa-vynosnaa"
+replacementName: "JCG821"
 cover: "3gantenna/cover.png"
 catalogCover: "3gantenna/catalog-cover.png"
 images: [
@@ -12,8 +14,6 @@ keywords: "Антенна GSM/3G внешняя выносная"
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена: [JCG821](/ru/contents/product/4g-vnesnaa-vynosnaa)**
 
  3G антенна внешняя выносная на магнитном основании с разъёмом SMA-male. Длина кабеля 2м. Кабель RG174. Высота антенны 24 см.
 

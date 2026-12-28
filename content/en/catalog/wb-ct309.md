@@ -1,5 +1,7 @@
 ---
 article: "WB-CT309"
+replacement: "wb-ct309-v2"
+replacementName: "WB-CT309 v.2"
 cover: "wb-ct309/cover.png"
 catalogCover: "wb-ct309/catalog-cover.png"
 images: [
@@ -17,7 +19,7 @@ keywords: "Current Transformer Strip Rated 5(125) A"
 ::product
 #description
 
-The module has been discontinued. Recommended replacement - [WB-CT309 v.2](/en/contents/product/wb-ct309-v2). Сurrent transformer strip with three solid-core current transformers for use with WB-MAP energy meters. CTs are arranged in 1 DIN module increments. Sold with an adapter from RJ-12 to terminal block, 70 cm cable and spare RJ-12 plugs.
+Сurrent transformer strip with three solid-core current transformers for use with WB-MAP energy meters. CTs are arranged in 1 DIN module increments. Sold with an adapter from RJ-12 to terminal block, 70 cm cable and spare RJ-12 plugs.
 
 
 #info

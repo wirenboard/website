@@ -1,5 +1,6 @@
 ---
 article: "WBE2-I-RS232"
+replacement: "WBE2-I-RS232-ISO"
 cover: "wbe2-i-rs232/cover.png"
 catalogCover: "wbe2-i-rs232/catalog-cover.png"
 images: [
@@ -15,8 +16,6 @@ video: [
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена: [WBE2-I-RS232-ISO](/ru/contents/product/WBE2-I-RS232-ISO)**
 
 Устанавливается в разъем на плате контроллера, подходит для Wiren Board 6…8
 

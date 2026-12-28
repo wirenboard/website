@@ -1,5 +1,6 @@
 ---
 article: "00056"
+replacement: "WB-MCM8"
 cover: "wb-mcm16/cover.png"
 catalogCover: "wb-mcm16/catalog-cover.png"
 images: [
@@ -13,8 +14,6 @@ keywords: "RS-485, Modbus RTU, модуль с Modbus, modbus, модуль с �
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена: [WB-MCM8](/ru/contents/product/WB-MCM8)**
 
 Модуль счетных входов для подключения приборов учёта воды, электричества, газа и т.д. с импульсными выходами типа «сухой контакт» и «открытый коллектор».
 

@@ -79,9 +79,12 @@ const getPriceWithCurrencyIcon = (price: number) => {
     </nav>
 
     <div class="product-descriptionWrapper">
-      <div class="product-description product-section" id="description" v-if="$slots.description || product?.discontinued">
+      <div class="product-description product-section" id="description" v-if="$slots.description || product?.discontinued || data.replacement">
         <p v-if="product?.discontinued" class="product-discontinued">
           {{ t('discontinued') }} — <a href="https://wirenboard.com/ru/pages/contacts/" class="product-contactLink">{{ t('contactUs') }}</a>.
+        </p>
+        <p v-if="data.replacement" class="product-replacement">
+          {{ t('replacement') }} <a :href="`/${locale}/contents/product/${data.replacement}`">{{ data.replacementName || data.replacement }}</a>
         </p>
         <ContentSlot v-if="$slots.description" :use="$slots.description" />
       </div>
@@ -325,6 +328,10 @@ const getPriceWithCurrencyIcon = (price: number) => {
   color: var(--danger-color);
 }
 
+.product-replacement {
+  font-weight: bold;
+}
+
 .product-description {
   font-size: 21px;
   flex-grow: 1;
@@ -470,6 +477,7 @@ const getPriceWithCurrencyIcon = (price: number) => {
     "documentation": "Документация",
     "discontinued": "Товар не продаётся, чтобы заказать",
     "contactUs": "свяжитесь с нами",
+    "replacement": "Модель снята с производства. Рекомендуемая замена:",
     "notAvailable": "Нет в наличии",
     "addToBasket": "Добавить в заказ",
     "chooseOptions": "Посмотреть опции",
@@ -498,6 +506,7 @@ const getPriceWithCurrencyIcon = (price: number) => {
     "documentation": "Documentation",
     "discontinued": "Product is no longer available to order",
     "contactUs": "contact us",
+    "replacement": "This model has been discontinued. Recommended replacement:",
     "notAvailable": "Not available",
     "addToBasket": "Add to Basket",
     "chooseOptions": "View options",

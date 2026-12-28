@@ -1,5 +1,7 @@
 ---
 article: "WB-MGE"
+replacement: "wb-mge-v3"
+replacementName: "WB-MGE v.3"
 cover: "wb-mge/cover.jpeg"
 catalogCover: "wb-mge/catalog-cover.png"
 images: [
@@ -17,8 +19,6 @@ video: [
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена: [WB-MGE v.3](/ru/contents/product/wb-mge-v3)**
 
 Преобразователь интерфейсов WB-MGE предназначен для удалённого подключения устройств Modbus RTU с интерфейсом RS-485 по Ethernet (протоколы Modbus TCP и Modbus RTU over TCP). Возможно прямое подключение контроллера к модулю, а также через локальную сеть или Интернет.
 

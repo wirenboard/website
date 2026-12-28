@@ -1,5 +1,7 @@
 ---
 article: "WB-MR6C"
+replacement: "WB-MR6C_v2"
+replacementName: "WB-MR6C v.2"
 cover: "wb-mr6c/cover.png"
 catalogCover: "wb-mr6c/catalog-cover.png"
 images: [
@@ -15,8 +17,6 @@ keywords: "RS-485, Modbus RTU"
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена: [WB-MR6C v.2](/ru/contents/product/WB-MR6C_v2)**
 
 Предназначен для прямого управления маломощной нагрузкой (до 7А) без больших пусковых токов: сигнальные лампы, промежуточные контакторы.
 

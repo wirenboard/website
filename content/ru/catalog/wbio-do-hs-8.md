@@ -1,5 +1,6 @@
 ---
 article: "WBIO-DO-HS-8"
+replacement: "WBIO-DO-SSR-8"
 cover: "wbio-do-hs-8/cover.png"
 catalogCover: "wbio-do-hs-8/catalog-cover.png"
 images: [
@@ -10,8 +11,6 @@ images: [
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена: [WBIO-DO-SSR-8](/ru/contents/product/WBIO-DO-SSR-8)**
 
 Управление низковольтной нагрузкой - реле, низковольтные моторы, сигнальные лампы и т.д.
 

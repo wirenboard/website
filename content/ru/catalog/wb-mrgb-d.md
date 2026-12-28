@@ -1,5 +1,6 @@
 ---
 article: "00137"
+replacement: "WB-LED"
 cover: "wb-mrgb-d/cover.png"
 catalogCover: "wb-mrgb-d/catalog-cover.png"
 images: [
@@ -11,8 +12,6 @@ images: [
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена: [WB-LED](/ru/contents/product/WB-LED)**
 
  Трёхканальный диммер для управления светодиодными лентами. Может управлять лентой RGB либо независимо тремя одноцветными лентами.
 

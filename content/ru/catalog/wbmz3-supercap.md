@@ -1,5 +1,6 @@
 ---
 article: "WBMZ3-SUPERCAP"
+replacement: "WBMZ6-SUPERCAP"
 cover: "wbmz3-supercap/cover.png"
 catalogCover: "wbmz3-supercap/catalog-cover.png"
 images: [
@@ -12,8 +13,6 @@ keywords: "Модуль резервного питания на ионисто�
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена: [WBMZ6-SUPERCAP](/ru/contents/product/WBMZ6-SUPERCAP)**
 
 Модуль питает сам контроллер, модули расширения и ввода-вывода, и подключенные через клеммы 5Vout, Vout и USB внешние устройства.
 

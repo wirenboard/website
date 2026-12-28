@@ -1,5 +1,7 @@
 ---
 article: "00099"
+replacement: "wb-msw-v4"
+replacementName: "WB-MSW v.4"
 cover: "wb-msw/cover.png"
 catalogCover: "wb-msw/catalog-cover.png"
 images: [
@@ -13,7 +15,6 @@ keywords: "Modbus RTU sensor, temperature, humidity, lighting, noise and CO2 lev
 ::product
 #description
 
-**This model is discontinued. [WB-MSW v.3](/en/contents/product/wb-msw-v3) is a recommended replacement**
 Hybrid digital sensor of temperature, humidity, lighting, noise level and CO2 concentration. Designed for climate control in residential and office premises.
 
 

@@ -1,5 +1,6 @@
 ---
 article: "00084"
+replacement: "WBE2R-R-GPS"
 cover: "wbe-gps/cover.png"
 catalogCover: "wbe-gps/catalog-cover.png"
 images: [
@@ -9,8 +10,6 @@ images: [
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена: [WBE2R-R-GPS](/ru/contents/product/WBE2R-R-GPS)**
 
  Определение координат.Сигнал точного времени. Для Wiren Board 5. Устанавливается в разъем на плате контроллера.
 

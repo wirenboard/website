@@ -1,5 +1,7 @@
 ---
 article: "WB-MSW-ZIGBEE-v.3"
+replacement: "wb-msw4-zigbee"
+replacementName: "WB-MSW-ZIGBEE v.4"
 cover: "wb-msw-zigbee-v3/cover.jpg"
 catalogCover: "wb-msw-zigbee-v3/catalog-cover.jpg"
 images: [
@@ -14,8 +16,6 @@ keywords: "Настенный комбинированный датчик с б�
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена: [WB-MSW-ZIGBEE v.4](/ru/contents/product/wb-msw4-zigbee)**
 
 Комбинированный цифровой датчик температуры, влажности, освещенности, движения, уровня шума, концентрации CO2 и летучих органических соединений. Оснащен ИК-передатчиком (и приемником для обучения). Предназначен для контроля климата в жилых и офисных помещениях.
 

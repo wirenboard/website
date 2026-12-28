@@ -1,5 +1,7 @@
 ---
 article: "wb-mr3-hv"
+replacement: "WB-MR3"
+replacementName: "WB-MR3LV"
 cover: "wb-mr3-hv/cover.png"
 catalogCover: "wb-mr3-hv/catalog-cover.png"
 images: [
@@ -10,8 +12,6 @@ keywords: "RS-485, Modbus RTU"
 ---
 ::product
 #description
-
-**Модель снята с производства. Рекомендуемая замена: [WB-MR3LV](/ru/contents/product/WB-MR3)**
 
 Модуль реле с большими пусковыми токами для управления освещением, коммутирования нагрузки общего назначения.
 
