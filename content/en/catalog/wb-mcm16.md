@@ -1,5 +1,6 @@
 ---
 article: "00056"
+replacement: "WB-MCM8"
 cover: "wb-mcm16/cover.png"
 catalogCover: "wb-mcm16/catalog-cover.png"
 images: [

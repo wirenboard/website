@@ -1,5 +1,7 @@
 ---
 article: "WB-MIO-E v.1"
+replacement: "WB-MIO-E"
+replacementName: "WB-MIO-E v.2"
 cover: "wb-mio-e-v1/cover.png"
 catalogCover: "wb-mio-e-v1/catalog-cover.png"
 images: [

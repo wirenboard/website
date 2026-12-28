@@ -1,5 +1,6 @@
 ---
 article: "WBIO-AI-DV-12/4-20mA"
+replacement: "wb-mai6"
 cover: "wbio-ai-dv-12_4-20ma/cover.png"
 catalogCover: "wbio-ai-dv-12_4-20ma/catalog-cover.png"
 images: [

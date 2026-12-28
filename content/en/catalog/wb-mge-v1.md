@@ -1,5 +1,7 @@
 ---
 article: "WB-MGE v.1"
+replacement: "wb-mge-v3"
+replacementName: "WB-MGE v.3"
 cover: "wb-mge-v1/cover.png"
 catalogCover: "wb-mge-v1/catalog-cover.png"
 images: [

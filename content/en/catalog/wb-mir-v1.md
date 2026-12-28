@@ -1,5 +1,7 @@
 ---
 article: "WB-MIR"
+replacement: "WB-MIR"
+replacementName: "WB-MIR v.3"
 cover: "wb-mir-v1/cover.png"
 catalogCover: "wb-mir-v1/catalog-cover.png"
 images: [

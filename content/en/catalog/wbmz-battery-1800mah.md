@@ -1,5 +1,6 @@
 ---
 article: "WBMZ-BATTERY"
+replacement: "WBMZ6-BATTERY"
 cover: "wbmz-battery-1800mah/cover.png"
 catalogCover: "wbmz-battery-1800mah/catalog-cover.png"
 images: [

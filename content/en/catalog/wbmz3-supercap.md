@@ -1,5 +1,6 @@
 ---
 article: "WBMZ3-SUPERCAP"
+replacement: "WBMZ6-SUPERCAP"
 cover: "wbmz3-supercap/cover.png"
 catalogCover: "wbmz3-supercap/catalog-cover.png"
 images: [

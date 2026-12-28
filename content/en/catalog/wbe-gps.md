@@ -1,5 +1,6 @@
 ---
 article: "00084"
+replacement: "WBE2R-R-GPS"
 cover: "wbe-gps/cover.png"
 catalogCover: "wbe-gps/catalog-cover.png"
 images: [

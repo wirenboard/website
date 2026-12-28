@@ -1,5 +1,6 @@
 ---
 article: "00083"
+replacement: "WBE2-I-RS232"
 cover: "wbe-i-rs232/cover.png"
 catalogCover: "wbe-i-rs232/catalog-cover.png"
 images: [

@@ -1,5 +1,7 @@
 ---
 article: "WBE2R-R-ZIGBEE"
+replacement: "WBE2R-R-ZIGBEE-v2"
+replacementName: "WBE2R-R-ZIGBEE v.2 + antenna"
 cover: "wbe2r-r-zigbee/cover.png"
 catalogCover: "wbe2r-r-zigbee/catalog-cover.png"
 images: [

@@ -1,5 +1,7 @@
 ---
 article: "WB-UPS"
+replacement: "wb-ups-v3"
+replacementName: "WB-UPS v.3"
 cover: "wb-ups/cover.png"
 catalogCover: "wb-ups/catalog-cover.png"
 images: [

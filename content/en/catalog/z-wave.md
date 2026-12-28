@@ -1,5 +1,6 @@
 ---
 article: "Z-Wave.Me UZB1"
+replacement: "WBE2R-R-ZWAVE-ZWAY"
 cover: "z-wave/cover.png"
 catalogCover: "z-wave/catalog-cover.png"
 images: [

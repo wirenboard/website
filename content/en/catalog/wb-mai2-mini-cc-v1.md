@@ -1,5 +1,7 @@
 ---
 article: "WB-MAI2-mini / СС"
+replacement: "WB-MAI2-mini-CC"
+replacementName: "WB-MAI2-mini / CC v.3"
 cover: "wb-mai2-mini-cc-v1/cover.png"
 catalogCover: "wb-mai2-mini-cc-v1/catalog-cover.png"
 images: [

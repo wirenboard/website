@@ -1,5 +1,6 @@
 ---
 article: "00101"
+replacement: "WBE2-DO-R6C-1"
 cover: "wbe-do-r6c-1/cover.png"
 catalogCover: "wbe-do-r6c-1/catalog-cover.png"
 images: [

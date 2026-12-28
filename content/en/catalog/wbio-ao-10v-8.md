@@ -1,5 +1,6 @@
 ---
 article: "WBIO-AO-10V-8"
+replacement: "WB-MAO4"
 cover: "wbio-ao-10v-8/cover.jpg"
 catalogCover: "wbio-ao-10v-8/catalog-cover.jpg"
 images: [

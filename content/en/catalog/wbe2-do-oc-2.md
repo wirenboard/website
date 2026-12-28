@@ -1,5 +1,6 @@
 ---
 article: "WBE2-DO-OC-2"
+replacement: "WBE2-DO-SSR-2"
 cover: "wbe2-do-oc-2/cover.png"
 catalogCover: "wbe2-do-oc-2/catalog-cover.png"
 images: [

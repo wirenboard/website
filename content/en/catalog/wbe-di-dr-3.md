@@ -1,5 +1,6 @@
 ---
 article: "00092"
+replacement: "WBE2-DI-DR-3"
 cover: "wbe-di-dr-3/cover.png"
 catalogCover: "wbe-di-dr-3/cover.png"
 images: [

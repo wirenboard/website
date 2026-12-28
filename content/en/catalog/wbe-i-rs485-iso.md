@@ -1,5 +1,6 @@
 ---
 article: "00091"
+replacement: "WBE2-I-RS485-ISO"
 cover: "wbe-i-rs485-iso/cover.png"
 catalogCover: "wbe-i-rs485-iso/catalog-cover.png"
 images: [

@@ -1,5 +1,7 @@
 ---
 article: "WB-DEMO-KIT-V2"
+replacement: "WB-demo-kit"
+replacementName: "WB-demo-kit v.3"
 cover: "wb-demo-kit-v2/cover.png"
 catalogCover: "wb-demo-kit-v2/catalog-cover.png"
 images: [

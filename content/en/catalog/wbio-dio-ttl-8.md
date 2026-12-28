@@ -1,5 +1,6 @@
 ---
 article: "00087"
+replacement: "WBIO-DO-SSR-8"
 cover: "wbio-dio-ttl-8/cover.png"
 catalogCover: "wbio-dio-ttl-8/catalog-cover.png"
 images: [

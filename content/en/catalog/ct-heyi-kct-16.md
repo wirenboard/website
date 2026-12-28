@@ -1,5 +1,6 @@
 ---
 article: "KCT-16"
+replacement: "ZEMCTK04-13"
 cover: "ct-heyi-kct-16/cover.png"
 catalogCover: "ct-heyi-kct-16/catalog-cover.png"
 images: [

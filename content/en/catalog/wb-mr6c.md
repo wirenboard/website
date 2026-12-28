@@ -1,5 +1,7 @@
 ---
 article: "WB-MR6C"
+replacement: "WB-MR6C_v2"
+replacementName: "WB-MR6C v.2"
 cover: "wb-mr6c/cover.png"
 catalogCover: "wb-mr6c/catalog-cover.png"
 images: [

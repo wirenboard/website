@@ -1,5 +1,7 @@
 ---
 article: "WB7-ALL"
+replacement: "wiren-board-8"
+replacementName: "Wiren Board 8"
 cover: "wiren-board-73/cover.png"
 catalogCover: "wiren-board-73/catalog-cover.png"
 images: [

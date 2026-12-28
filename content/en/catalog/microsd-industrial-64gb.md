@@ -1,5 +1,6 @@
 ---
 article: "TS64GUSD430T"
+replacement: "TS64GUSD460T"
 cover: "microsd-industrial-64gb/cover.jpg"
 catalogCover: "microsd-industrial-64gb/catalog-cover.jpg"
 images: [
