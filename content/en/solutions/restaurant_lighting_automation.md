@@ -17,7 +17,7 @@ Site: [Embers Restaurant](https://www.instagram.com/embers.ast/) at Radisson Hot
 | Equipment | Function |
 | :---- | :---- |
 | [Wiren Board 8](https://wirenboard.com/en/product/wiren-board-8/) | Controller |
-| [Sprut.stick ZigBee WBE2R-R-ZIGBEE-SH](https://wirenboard.com/en/product/WBE2R-R-ZIGBEE-SH/) | Zigbee device connectivity + Sprut.Hub license |
+| [Sprut.stick Zigbee WBE2R-R-ZIGBEE-SH](https://wirenboard.com/en/product/WBE2R-R-ZIGBEE-SH/) | Zigbee device connectivity + Sprut.Hub license |
 | [WB-LED](https://wirenboard.com/en/product/WB-LED/) + [WB-AMPLED](https://wirenboard.com/en/product/WB-AMPLED/) | LED strip dimming |
 | [WB-MDM3](https://wirenboard.com/en/product/WB-MDM3/) | Dimming 230 V luminaires |
 | [WB-MR6C v.2](https://wirenboard.com/en/product/WB-MR6C_v2/) | Switching non-dimmable lighting groups on and off |

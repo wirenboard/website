@@ -20,7 +20,7 @@ keywords: "Zigbee, zigbe , zigbi, зигби, варенборд зигби, в�
 
 **p>Zigbee-модуль для контроллеров Wiren Board 6/7 на чипе CC2530. Из-за невысокой производительности подходит для небольших инсталляций на 15-20 Zigbee-устройств. Модуль устанавливается внутрь корпуса контроллера, снаружи через разъём RP-SMA female подключается [антенна](/ru/contents/product/wi-fi-2dbi-antenna), которая идёт в комплекте.
 
- Работает с zigbee2mqtt, Home Assistant и другими Open Source решениями.**
+ Работает с Zigbee2MQTT, Home Assistant и другими Open Source решениями.**
 
 
 #info

@@ -15,7 +15,7 @@ title: Конференция и выставка WBCE
 
 ## Предстоящие мероприятия:
 
-- **[WBCE 2027](https://wirenboard.timepad.ru/event/3892350/)**. Даты уточняются
+- **[WBCE 2027](https://wirenboard.timepad.ru/event/3892350/)**. 15 и 16 апреля 2027 года.
 
 Отчёты:
 

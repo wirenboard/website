@@ -148,7 +148,7 @@ The owner prioritized functionality by leaving several access hatches throughout
 
 The owner had a clear goal: to manage the smart home using HomeKit and Alice, as these platforms were already familiar and convenient. However, the Wiren Board controller does not natively support creating bridges to HomeKit or Yandex, presenting an initial challenge in the project’s implementation.
 
-To address this, the team installed a Sprut.stick ZigBee and configured all automation through Sprut.Hub. Bridges were set up within Sprut.Hub to integrate with HomeKit and Yandex, enabling seamless communication with the voice assistants Siri and Alice. Some additional templates were also written for the Wiren Board controller.
+To address this, the team installed a Sprut.stick Zigbee and configured all automation through Sprut.Hub. Bridges were set up within Sprut.Hub to integrate with HomeKit and Yandex, enabling seamless communication with the voice assistants Siri and Alice. Some additional templates were also written for the Wiren Board controller.
 
 One significant challenge was integrating the air conditioners. The TargetHeatingCoolingState widget was used to switch modes:
 

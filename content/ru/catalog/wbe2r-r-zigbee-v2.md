@@ -20,7 +20,7 @@ Zigbee-модуль для контроллеров Wiren Board 6…8 на вы�
 
 Модуль устанавливается внутрь корпуса контроллера, снаружи через разъём RP-SMA female подключается [антенна](/ru/contents/product/wi-fi-2dbi-antenna), которая идёт в комплекте.
 
-Работает с zigbee2mqtt, Home Assistant и другими Open Source решениями.
+Работает с Zigbee2MQTT, Home Assistant и другими Open Source решениями.
 
 
 #info
