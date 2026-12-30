@@ -12,3 +12,5 @@ There are more than 30 people in our engineering team. The work can be roughly d
 * software development and support for microcontrollers.
 
 ## Our vacancies
+
+We don't have any current vacancies at the moment.

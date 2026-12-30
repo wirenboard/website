@@ -17,7 +17,7 @@
 - [Произвольные страницы](/doc/pages.md)
 - [Партнёры](/doc/partners.md)
 - [Интеграторы](/doc/integrators.md)
-- [Вакансии](/doc/jobs.md)
+- [Работа в Wiren Board](/doc/jobs.md)
 - [Статьи](/doc/articles.md)
 - [Видео](/doc/video.md)
 - [Образовательные видео](/doc/video-education.md)
