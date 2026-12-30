@@ -17,7 +17,7 @@ category: shops_restaurants_monitoring
 | Оборудование | Функции |
 | :---- | :---- |
 | [Wiren Board 8](https://wirenboard.com/ru/product/wiren-board-8/) | Контроллер |
-| [Sprut.stick ZigBee WBE2R-R-ZIGBEE-SH](https://wirenboard.com/ru/product/WBE2R-R-ZIGBEE-SH/) | Подключение Zigbee-устройств + лицензия Sprut.Hub |
+| [Sprut.stick Zigbee WBE2R-R-ZIGBEE-SH](https://wirenboard.com/ru/product/WBE2R-R-ZIGBEE-SH/) | Подключение Zigbee-устройств + лицензия Sprut.Hub |
 | [WB-LED](https://wirenboard.com/ru/product/WB-LED/) + [WB-AMPLED](https://wirenboard.com/ru/product/WB-AMPLED/) | Диммирование светодиодных лент |
 | [WB-MDM3](https://wirenboard.com/ru/product/WB-MDM3/) | Диммирование светильников 230 В |
 | [WB-MR6C v.2](https://wirenboard.com/ru/product/WB-MR6C_v2/) | Включение и выключение недиммируемых групп освещения |

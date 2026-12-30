@@ -14,7 +14,7 @@ keywords: "Wall sensor 8 in 1 with Zigbee WBPRO-WALLSENS-ZB"
 
 Combined digital sensor for temperature, humidity, light, motion, noise, CO2 and volatile organic compounds. Equipped with an IR transmitter (and receiver for learning). Designed for climate control in residential and office premises.
 
-The sensor runs over Zigbee: it works with zigbee2mqtt 1.23 and later or with SprutHub.
+The sensor runs over Zigbee: it works with Zigbee2MQTT 1.23 and later or with SprutHub.
 
 
 #info

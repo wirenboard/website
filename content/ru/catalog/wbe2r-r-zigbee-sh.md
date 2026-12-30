@@ -22,7 +22,7 @@ video: [
 
 Устанавливается в разъём на плате контроллера, подходит для Wiren Board 6…8. В комплекте идет [антенна](/ru/contents/product/wi-fi-2dbi-antenna), её подключение производится через разъём SMA male.
 
-Важно! Этот модуль не работает с zigbee2mqtt, используйте [WBE2R-R-ZIGBEE v.2](/ru/contents/product/WBE2R-R-ZIGBEE-v2).
+Важно! Этот модуль не работает с Zigbee2MQTT, используйте [WBE2R-R-ZIGBEE v.2](/ru/contents/product/WBE2R-R-ZIGBEE-v2).
 
 
 #info

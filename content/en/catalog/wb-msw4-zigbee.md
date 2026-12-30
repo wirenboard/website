@@ -16,13 +16,13 @@ keywords: "WB-MSW4-ZIGBEE"
 ::product
 #description
 
-Combined digital sensor for temperature, humidity, light, motion, noise, CO2 and volatile organic compounds. Has a built-in receiver and transmitter of IR signals for controlling household appliances. Uses the ZigBee wireless protocol for data transmission.
+Combined digital sensor for temperature, humidity, light, motion, noise, CO2 and volatile organic compounds. Has a built-in receiver and transmitter of IR signals for controlling household appliances. Uses the Zigbee wireless protocol for data transmission.
 
-It is used to control climate parameters as part of ZigBee networks.
+It is used to control climate parameters as part of Zigbee networks.
 
-Connects to the Wiren Board controller via ZigBee or RS-485. The connection method is selected by a switch on the board; in all cases, the device requires external power. When using ZigBee, you need to install the [WBE2R-R-ZIGBEE-V.2](/en/contents/product/WBE2R-R-ZIGBEE-v2) adapter into the controller.
+Connects to the Wiren Board controller via Zigbee or RS-485. The connection method is selected by a switch on the board; in all cases, the device requires external power. When using Zigbee, you need to install the [WBE2R-R-ZIGBEE-V.2](/en/contents/product/WBE2R-R-ZIGBEE-v2) adapter into the controller.
 
-Supported in zigbee2mqtt from version 2.13.0 and in Sprut.hub.
+Supported in Zigbee2MQTT from version 2.13.0 and in Sprut.hub.
 
 
 #info
@@ -37,7 +37,7 @@ Supported in zigbee2mqtt from version 2.13.0 and in Sprut.hub.
 }
 
 - 8 measured parameters in one housing.
-- Work via the ZigBee wireless protocol or via RS-485 using the Modbus RTU protocol
+- Work via the Zigbee wireless protocol or via RS-485 using the Modbus RTU protocol
 - Heated temperature and humidity sensor for operation in high humidity conditions.
 - Auto calibration of CO2 and VOC sensors.
 - Controlled sound and light indication.
@@ -75,16 +75,16 @@ Measured parameters:
 - Plastic case with the possibility of mounting on a socket box (80x80x19 mm).
 ::
 
-::product-section{title="ZigBee technology"}
+::product-section{title="Zigbee technology"}
 :photo{
   src="wb-msw4-zigbee/wb-msw4-zigbee-3.png"
   width="500px"
   float="right"
 }
 
-ZigBee technology is designed for use in wireless sensor networks, home automation and industrial monitoring and control systems. ZigBee networks do not require frequency resolution, provide high noise immunity and low power consumption. Thanks to their cellular topology, they have the ability to self-organize and self-heal.
+Zigbee technology is designed for use in wireless sensor networks, home automation and industrial monitoring and control systems. Zigbee networks do not require frequency resolution, provide high noise immunity and low power consumption. Thanks to their cellular topology, they have the ability to self-organize and self-heal.
 
-The built-in ZigBee module allows you to use the sensor when it is not possible to lay an RS-485 bus. And also acts as ZigBee router and can be used to expand the network in wireless smart homes.
+The built-in Zigbee module allows you to use the sensor when it is not possible to lay an RS-485 bus. And also acts as Zigbee router and can be used to expand the network in wireless smart homes.
 ::
 
 ::product-section{title="Management devices via IR"}
@@ -134,7 +134,7 @@ The VOC sensor determines the total concentration of these substances with a typ
   float="right"
 }
 
-You can configure the device in the zigbee2mqtt web interface, as well as by writing JSON commands to the MQTT-topics of the device using MQTT Explorer or wb-rules.
+You can configure the device in the Zigbee2MQTT web interface, as well as by writing JSON commands to the MQTT-topics of the device using MQTT Explorer or wb-rules.
 
 If the sensor is connected via Modbus RTU, then the configuration is performed in the controller’s web interface.
 ::
@@ -146,7 +146,7 @@ If the sensor is connected via Modbus RTU, then the configuration is performed i
   float="right"
 }
 
-The sensor can be used with the Wiren Board controller and other devices with zigbee2mqtt or Sprut.hub software installed.
+The sensor can be used with the Wiren Board controller and other devices with Zigbee2MQTT or Sprut.hub software installed.
 
 If a Wiren Board controller is used, the measured values are available in the controller's web interface and can be used in automation scripts or transferred to a higher-level system.
 
